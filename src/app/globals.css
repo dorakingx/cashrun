@@ -374,3 +374,4 @@ dialog.rules .seg { background: var(--bg); }
 .goal-add-lbl { font-size: 13px; }
 @media (prefers-color-scheme: dark) { .coin { filter: brightness(1.2); } }
 @media (max-width: 380px) { .hide-xs { display: none; } }
+.pbar-track .pbar-need { top: -16px; bottom: -16px; }
