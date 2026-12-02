@@ -228,7 +228,7 @@ export default function CashRunApp() {
   const T = parsed?.targetRaw ?? null;
   const R = plan?.R ?? null;
   const scale = R !== null && R > 0n ? (R * 16n) / 10n : 1n; // fixed per need: the needed tick sits at 62.5 %
-  const rank = (st: Status) => (st === 'ok' ? 0 : st === 'kept' || st === 'notcompared' || st === 'nothing' ? 2 : 1);
+  const rank = (st: Status) => (st === 'ok' ? 0 : st === 'unknown' || st === 'stale' ? 1 : st === 'kept' || st === 'notcompared' || st === 'nothing' ? 3 : 2);
   const list = [...rows].sort((x, y) => rank(assetStatus(x)) - rank(assetStatus(y)));
   const anyStale = rows.some((a) => assetStatus(a) === 'stale');
   const selS = selRow ? rowStatus(selRow) : null;
