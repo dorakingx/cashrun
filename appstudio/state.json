@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T20:30:00+09:00",
-  "status": "in_progress",
+  "updated": "2026-12-02T18:03:01+09:00",
+  "status": "awaiting_review",
   "headline": {
-    "en": "App works end to end (97 unit, 28 E2E). UI quality loop at iteration 7: two independent AI critics per round, lower-of-two mean 2.2 → 2.9 → 2.6 → 2.8; target (every criterion ≥ 4) not reached yet; honesty fixes from critiques are covered by tests. Nothing public yet.",
-    "ja": "アプリは端から端まで動作（ユニット97、E2E 28）。UI品質ループは第7回：毎回2名の独立AI批評、低い方の平均 2.2→2.9→2.6→2.8。目標（全項目4以上）は未達。批評で見つかった誠実さの問題はテストで担保。公開系は未実施。"
+    "en": "App works end to end (97 unit, 34 E2E tests). UI loop ran 15 iterations: AI-critic score rose from 2.2 to a best of 3.33 and has plateaued (stop target 4.5 not met). Your call: ship this UI, or try one structural redesign.",
+    "ja": "アプリは端から端まで動作（ユニット97・E2E34）。UI改善ループを15回実施し、AI批評スコアは2.2→最高3.33で頭打ち（目標4.5未達）。このUIで進めるか、構造的な作り直しを1回試すかご判断ください。"
   },
   "current_phase": "verify",
   "phases": [
@@ -201,6 +201,58 @@
       },
       "decided": "2026-12-02",
       "decision": "全て自動で実行して (→ recommended option; D2: keyless until a key is provided)"
+    },
+    {
+      "id": "D3",
+      "status": "open",
+      "title": {
+        "en": "UI quality loop has plateaued",
+        "ja": "UI品質ループが頭打ち"
+      },
+      "context": {
+        "en": "Two independent AI critics per round, lower score per criterion counted. Iterations 10–14: 3.22, 2.78, 3.22, 3.33, 3.11. Each round now finds finer issues (type sizes, chip wording, dot spacing, letter avatars). Every honesty defect they found is fixed and guarded by an E2E test. No real-user test yet.",
+        "ja": "毎回2名のAI批評者で採点し、各項目は低い方を採用。第10〜14回：3.22, 2.78, 3.22, 3.33, 3.11。指摘は細部（文字サイズ、ラベル、点の間隔、頭文字アイコン）に移っています。正直さに関わる指摘はすべて修正し、E2Eテストで保護済み。実ユーザーテストは未実施。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Freeze the UI now; re-record the demo video and README images on v4.4 and prepare the submission",
+            "ja": "UIをここで確定し、v4.4でデモ動画とREADME画像を撮り直して提出準備へ"
+          },
+          "tradeoff": {
+            "en": "Fastest; 13 days of buffer stay free. Remaining nits stay listed in docs/ui-iterations.md.",
+            "ja": "最速。締切まで13日の余裕を確保。残りの細かい指摘はdocs/ui-iterations.mdに記録。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "One structural redesign (real token logos, 3 type sizes, one connected hero), judged by the same two critics, max half a day",
+            "ja": "構造的な作り直しを1回（実トークンロゴ、文字サイズ3種、ゴールと選択売却を一体化）、同じ2名で採点、最大半日"
+          },
+          "tradeoff": {
+            "en": "Could lift Q4/Q9; may not move the score; video waits until after.",
+            "ja": "Q4/Q9が上がる可能性。スコアが動かない可能性もあり、動画はその後。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "5-person real-user test before more changes (you recruit; I prepare tasks and a script)",
+            "ja": "変更前に実ユーザー5名でテスト（募集はあなた、課題と台本は私が用意）"
+          },
+          "tradeoff": {
+            "en": "Best evidence of real quality; needs your time and contacts.",
+            "ja": "実際の品質の最良の証拠。あなたの時間と連絡が必要。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "recommendation_why": {
+        "en": "The judged criteria are product value and use of the CoinGecko API; honesty and clarity are already guarded by tests. Polishing past 3.3 on AI scores has shown diminishing returns.",
+        "ja": "審査の中心は価値とCoinGecko APIの活用で、正直さと分かりやすさはテストで保護済み。AI採点で3.3以上を目指す細部調整は効果が逓減しています。"
+      }
     }
   ],
   "changes": [
@@ -643,51 +695,43 @@
   ],
   "this_round": {
     "title": {
-      "en": "Phases 2–4 + UI quality loop (automatic)",
-      "ja": "Phase 2〜4＋UI品質ループ（自動）"
+      "en": "UI quality loop iterations 8–15 (v3.7 → v4.4)",
+      "ja": "UI品質ループ第8〜15回（v3.7→v4.4）"
     },
     "date": "2026-12-02",
     "done": [
       {
-        "en": "Design frozen, app built, live smoke with Analyst key, V1 5/5, V3 measured",
-        "ja": "設計固定、実装、Analystキーでライブ確認、V1 5/5、V3計測"
+        "en": "UI v4.4: goal ring with verdict, honest Fit-to-max preview, loading skeleton, Recorded snapshot label always on",
+        "ja": "UI v4.4：判定付きゴールリング、正直なFit-to-max予告、読み込み表示、Recorded snapshot表示を常時"
       },
       {
-        "en": "Independent code review fixed (RFQ slippage, clock, live staleness, amounts, refresh)",
-        "ja": "独立コードレビュー指摘を修正"
+        "en": "New E2E honesty checks: no dot on the wrong side of the needed line, needed line visible, no pass chip without a price",
+        "ja": "正直さのE2E追加：必要ラインの反対側に点を描かない、必要ラインが見える、価格なしで合格チップを出さない"
       },
       {
-        "en": "UI redesigned 4× from independent critiques; skill updated 3×",
-        "ja": "独立批評に基づきUIを4回改善、スキルを3回更新"
+        "en": "Skill: plateau rule and CashRun lessons added to ui-quality-loop.md (skill tests pass)",
+        "ja": "スキル：ui-quality-loop.mdに頭打ちルールと教訓を追加（スキルテスト合格）"
       }
     ],
     "not_done": [
       {
-        "en": "No deploy, no public repo, no video upload, no submission",
-        "ja": "デプロイ・公開・動画アップロード・提出は未実施"
-      },
-      {
-        "en": "No real-user test (V2 not run)",
-        "ja": "実ユーザーテスト（V2）は未実施"
-      },
-      {
-        "en": "UI target not yet reached",
-        "ja": "UI目標は未達"
+        "en": "No deploy, no public repo, no video upload, no submission; demo video and README images still show an older UI",
+        "ja": "デプロイ・公開・動画アップロード・提出は未実施。デモ動画とREADME画像は旧UIのまま"
       }
     ]
   },
   "next": {
     "proposal": {
-      "en": "Phase 2 Design: API contracts (docs/api-contracts.md), architecture and domain/state model, price-source choice (T1), freshness and request-coordinator rules, the 12 numeric cases + 3 value tests frozen as fixtures in docs/evaluation.md and committed before any run, verify commands.",
-      "ja": "Phase 2 設計：API契約（docs/api-contracts.md）、構成とdomain・状態モデル、価格ソースの選定（T1）、鮮度とrequest coordinatorの方針、12の数値ケースと3つの価値検証をdocs/evaluation.mdとfixtureに固定して初回実行前にcommit、検証コマンド。"
+      "en": "After D3: finish the UI track, re-record the video and README images, then put P1–P5 (public repo, deploy, narration, upload, submit) to you one by one.",
+      "ja": "D3の後：UI作業を締め、動画とREADME画像を撮り直し、P1〜P5（公開・デプロイ・ナレーション・アップロード・提出）を1つずつご判断いただきます。"
     },
     "needs_from_you": {
-      "en": "Approve Phase 2; answer D1 and D2; store the CoinGecko key from the organiser email in the Keychain (service COINGECKO_API_KEY) before Phase 3.",
-      "ja": "Phase 2の承認、D1・D2の回答、Phase 3までに主催者メールのCoinGeckoキーをKeychain（service名 COINGECKO_API_KEY）へ保存。"
+      "en": "Answer D3.",
+      "ja": "D3への回答。"
     },
     "reply": {
-      "en": "app-studio cashrun: Approved. Proceed to Phase 2 (design). D1 A, D2 A.",
-      "ja": "app-studio cashrun: 承認。Phase 2（設計）へ進んで。D1はA、D2はA。"
+      "en": "app-studio cashrun: D3 A",
+      "ja": "app-studio cashrun: D3 は A で進めて"
     }
   },
   "repo": {
@@ -741,6 +785,15 @@
       "summary": {
         "en": "UI loop iterations 4–7; skill: two-critic rule and lessons",
         "ja": "UIループ第4〜7回、スキルに2名批評ルールと教訓を追加"
+      },
+      "human": "世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "verify",
+      "summary": {
+        "en": "UI loop iterations 8–15; plateau at ~3.3 (best 3.33); plateau rule added to skill; D3 opened",
+        "ja": "UIループ第8〜15回。約3.3で頭打ち（最高3.33）。スキルに頭打ちルール追加。D3を提示"
       },
       "human": "世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように"
     }
