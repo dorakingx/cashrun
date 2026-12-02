@@ -101,7 +101,7 @@ export function GoalBar({ have, target, add, tone, addLabel, ghost }: { have: bi
         {arc(h, extra, add ? `goal-add ${tone ?? 'unknown'}` : 'goal-ghost')}
       </svg>
       <div className="goal-legend" aria-hidden="true">
-        <span><i className="sw have" />{usd(have, 'floor', 0)} held of 🏁 {usd(target, 'round', 0)}</span>
+        <span><i className="sw have" />{usd(have, 'floor', 0)} held · target {usd(target, 'round', 0)}</span>
         {addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}><i className={`sw ${tone ?? 'unknown'}`} />{addLabel}</span>}
       </div>
     </div>
@@ -122,7 +122,16 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
   // track (its exact amount stays in its label), so every checked amount remains visible and tappable
   const GAP = 7;
   const side = placed.filter((m) => m !== sel && sel && Math.abs(m.x - sel.x) < GAP);
-  side.forEach((m, i) => { m.x = sel!.x + GAP * (i + 1) * (m.x >= sel!.x ? 1 : -1); });
+  // a nudged dot never crosses the needed line: if moving it would put it on the wrong side, it goes to the
+  // other side of the shown marker instead (or stays put, drawn smaller under the label row)
+  const nx = need !== null ? p(need) : null;
+  side.forEach((m, i) => {
+    const dir = m.x >= sel!.x ? 1 : -1;
+    const covers = need !== null && m.at! >= need;
+    const ok = (x: number) => nx === null || (covers ? x >= nx : x < nx);
+    const a1 = sel!.x + GAP * (i + 1) * dir; const a2 = sel!.x - GAP * (i + 1) * dir;
+    m.x = ok(a1) ? a1 : ok(a2) ? a2 : m.x;
+  });
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
     <div className={`pbar${dim ? ' dim' : ''}`}>
@@ -132,7 +141,7 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m !== sel ? ' minor' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m !== sel ? ' minor' : ''}`} data-covers={need !== null && m.at! >= need ? '1' : '0'} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
           {m === sel && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>

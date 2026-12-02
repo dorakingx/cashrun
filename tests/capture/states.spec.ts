@@ -42,7 +42,7 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       await shot('06-stale');
       await page.getByRole('button', { name: 'New check' }).click();
       await page.getByRole('button', { name: 'Sample · no price' }).click();
-      await expect(page.getByTestId('mode-label')).toContainText('No price');
+      await expect(page.getByTestId('mode-label')).toContainText('Recorded');
       await page.getByRole('button', { name: /^Rules:/ }).click();
       await page.getByRole('dialog').getByText('wSOL', { exact: true }).click();
       await page.getByRole('button', { name: 'Apply' }).click();

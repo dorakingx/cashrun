@@ -17,7 +17,7 @@ async function rules(page: Page, fn: () => Promise<void>) {
 
 test('main path: one answer, picture first, numbers folded', async ({ page }) => {
   await sample(page);
-  await expect(page.getByTestId('mode-label')).toContainText('Sample');
+  await expect(page.getByTestId('mode-label')).toContainText('Recorded');
   await expect(page.getByTestId('still-needed')).toContainText('375 USDC to go');
   await expect(page.getByTestId('available')).toHaveText('125');
   await expect(token(page, 'JUP')).toContainText('Covers it');
@@ -127,3 +127,28 @@ for (const width of [320, 390, 768, 1440]) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('no checked amount is ever drawn on the wrong side of the needed line', async ({ page }) => {
+  await sample(page);
+  const bad = await page.evaluate(() => {
+    let n = 0;
+    document.querySelectorAll('.pbar').forEach((bar) => {
+      const need = bar.querySelector('.pbar-need');
+      if (!need) return;
+      const nx = need.getBoundingClientRect().left;
+      bar.querySelectorAll<HTMLElement>('.mk').forEach((mk) => {
+        const r = mk.getBoundingClientRect(); const cx = r.left + r.width / 2;
+        if (mk.dataset.covers === '1' ? cx < nx - 1 : cx > nx + 1) n++;
+      });
+    });
+    return n;
+  });
+  expect(bad).toBe(0);
+});
+
+test('a missing price never shows a rules pass chip', async ({ page }) => {
+  await sample(page, 'Sample · no price');
+  await rules(page, () => page.getByRole('dialog').getByText('wSOL', { exact: true }).click());
+  await expect(page.locator('.tri li.ok')).toHaveCount(0);
+});
+
