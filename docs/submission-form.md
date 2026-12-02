@@ -19,7 +19,7 @@ People paid in several Solana tokens often need USDC for a bill. Today they try 
 check a price site and keep a spreadsheet. CashRun takes the total USDC target and your rules (keep this token,
 sell at most half, accept at most a 2 % gap to the reference price) and shows each single-token option as a
 picture: green dots where a quote meets your conditions, red where it falls short, a dashed "?" where data is
-missing, and a refresh mark when a quote is old.
+missing, and a clock when a quote is old.
 
 **How CoinGecko is used:** reference prices (including USDC, never assumed to be $1) decide the price-gap check
 on the minimum output, size the amounts checked, and choose which tokens are compared; the wallet endpoint
@@ -30,7 +30,7 @@ qualifying sale is 21 % larger (docs/v3-coingecko.md).
 NFT-like and unverified tokens are excluded with reasons); quotes from Jupiter without a wallet, so no
 transaction is ever built.
 
-**Verification:** frozen evaluation cases (N01–N12), 97 unit tests, 28 end-to-end checks incl. accessibility,
+**Verification:** frozen evaluation cases (N01–N12), 97 unit tests, 32 end-to-end checks incl. accessibility and honesty guards,
 an independent recomputation (5/5 match) and an independent adversarial review whose findings were fixed.
 Sample mode uses a synthetic wallet with real recorded market data and is labelled as such.
 

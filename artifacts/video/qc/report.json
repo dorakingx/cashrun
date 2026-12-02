@@ -1,7 +1,7 @@
 {
  "master": "artifacts/video/cashrun.master.mp4",
- "bytes": 4696566,
- "duration_s": 165.47,
+ "bytes": 4821916,
+ "duration_s": 165.57,
  "limit_s": 180,
  "within_limit": true,
  "video": {
@@ -26,65 +26,65 @@
   {
    "id": "s1-problem",
    "start": 0,
-   "end": 14.0,
+   "end": 14.02,
    "planned_min": 14,
-   "actual": 14.0
+   "actual": 14.02
   },
   {
    "id": "s2-open",
-   "start": 14.0,
-   "end": 30.01,
+   "start": 14.02,
+   "end": 30.03,
    "planned_min": 16,
-   "actual": 16.0
+   "actual": 16.01
   },
   {
    "id": "s3-compare",
-   "start": 30.01,
-   "end": 52.01,
+   "start": 30.03,
+   "end": 52.04,
    "planned_min": 22,
    "actual": 22.0
   },
   {
    "id": "s4-reasons",
-   "start": 52.01,
-   "end": 86.01,
+   "start": 52.04,
+   "end": 86.05,
    "planned_min": 34,
-   "actual": 34.0
+   "actual": 34.01
   },
   {
    "id": "s5-change",
-   "start": 86.01,
-   "end": 110.02,
+   "start": 86.05,
+   "end": 110.05,
    "planned_min": 24,
-   "actual": 24.0
+   "actual": 24.01
   },
   {
    "id": "s6-unknown",
-   "start": 110.02,
-   "end": 128.02,
+   "start": 110.05,
+   "end": 128.06,
    "planned_min": 18,
    "actual": 18.0
   },
   {
    "id": "s7-refresh",
-   "start": 128.02,
-   "end": 144.02,
+   "start": 128.06,
+   "end": 144.06,
    "planned_min": 16,
    "actual": 16.0
   },
   {
    "id": "s8-data",
-   "start": 144.02,
-   "end": 157.03,
+   "start": 144.06,
+   "end": 157.07,
    "planned_min": 13,
    "actual": 13.0
   },
   {
    "id": "s9-close",
-   "start": 157.03,
-   "end": 165.04,
+   "start": 157.07,
+   "end": 165.07,
    "planned_min": 8,
-   "actual": 8.02
+   "actual": 8.0
   }
  ]
 }

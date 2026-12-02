@@ -22,7 +22,7 @@ test('record demo', async ({ browser }) => {
       document.getElementById('rec-label')?.remove(); document.getElementById('rec-dot')?.remove();
       document.documentElement.style.zoom = '1.25';
       const b = document.createElement('div'); b.id = 'rec-label'; b.textContent = label;
-      Object.assign(b.style, { position: 'fixed', top: '8px', right: '12px', zIndex: '9999', background: '#17201b', color: '#fff', font: '600 14px -apple-system, sans-serif', padding: '4px 10px', borderRadius: '6px', zoom: '0.8' });
+      Object.assign(b.style, { position: 'fixed', bottom: '10px', right: '12px', zIndex: '9999', background: '#17201b', color: '#fff', font: '600 14px -apple-system, sans-serif', padding: '4px 10px', borderRadius: '6px', zoom: '0.8' });
       document.body.appendChild(b);
       const d = document.createElement('div'); d.id = 'rec-dot';
       Object.assign(d.style, { position: 'fixed', width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(28,93,153,0.35)', border: '2px solid #1c5d99', pointerEvents: 'none', zIndex: '9999', left: '-50px', top: '-50px', transform: 'translate(-50%,-50%)' });

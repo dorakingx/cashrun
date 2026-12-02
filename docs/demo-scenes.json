@@ -50,7 +50,7 @@
    "kind": "app",
    "source": "production build, sample mode",
    "min_seconds": 34,
-   "text": "Each token is one row. Dots show what each checked amount gives you at least, against the line you need. JUP's dots pass. wSOL and JTO stay far short. Tap a dot: sell about 1,570 JUP, get at least 376.30 USDC, and three checks turn green: your rules, the target, and a fair price.",
+   "text": "Each token is one row. Dots show what each checked amount gives you at least, against the line you need. JUP's dots pass. wSOL and JTO stay far short. Tap a dot: sell about 1,570 JUP, get at least 376.30 USDC. It covers the target, stays within your max share, and the price is close to CoinGecko's.",
    "point": "minimum output decides; reasons per row",
    "action": "tap the first green JUP dot",
    "result": "at least 376.30 USDC; three checks",

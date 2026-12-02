@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-02T08:03:15.593Z",
+ "recordedAt": "2026-12-02T09:12:22.376Z",
  "viewport": "1920x1080",
  "deviceScaleFactor": 1,
  "zoom": 1.25,
@@ -8,7 +8,7 @@
   {
    "id": "s1-problem",
    "start": 0,
-   "end": 14.002,
+   "end": 14.023,
    "actions": [],
    "planned_min_seconds": 14,
    "mode": "Explanation",
@@ -16,15 +16,15 @@
   },
   {
    "id": "s2-open",
-   "start": 14.002,
-   "end": 30.006,
+   "start": 14.023,
+   "end": 30.034,
    "actions": [
     {
-     "at": 19.396,
+     "at": 20.53,
      "what": "Try the sample"
     },
     {
-     "at": 19.477,
+     "at": 20.933,
      "what": "point at USDC to go"
     }
    ],
@@ -34,15 +34,15 @@
   },
   {
    "id": "s3-compare",
-   "start": 30.006,
-   "end": 52.009,
+   "start": 30.034,
+   "end": 52.037,
    "actions": [
     {
-     "at": 33.638,
+     "at": 33.863,
      "what": "open rules"
     },
     {
-     "at": 39.651,
+     "at": 39.9,
      "what": "close rules"
     }
    ],
@@ -52,15 +52,15 @@
   },
   {
    "id": "s4-reasons",
-   "start": 52.009,
-   "end": 86.012,
+   "start": 52.037,
+   "end": 86.045,
    "actions": [
     {
-     "at": 52.044,
+     "at": 52.08,
      "what": "point at JUP markers"
     },
     {
-     "at": 63.694,
+     "at": 63.79,
      "what": "select first JUP marker"
     }
    ],
@@ -70,27 +70,27 @@
   },
   {
    "id": "s5-change",
-   "start": 86.012,
-   "end": 110.016,
+   "start": 86.045,
+   "end": 110.052,
    "actions": [
     {
-     "at": 86.612,
+     "at": 86.828,
      "what": "open rules"
     },
     {
-     "at": 87.214,
+     "at": 87.448,
      "what": "gap 0.5%"
     },
     {
-     "at": 87.815,
+     "at": 88.087,
      "what": "Apply"
     },
     {
-     "at": 93.612,
+     "at": 93.898,
      "what": "keep JUP"
     },
     {
-     "at": 94.214,
+     "at": 94.502,
      "what": "Apply"
     }
    ],
@@ -100,19 +100,19 @@
   },
   {
    "id": "s6-unknown",
-   "start": 110.016,
-   "end": 128.02,
+   "start": 110.052,
+   "end": 128.057,
    "actions": [
     {
-     "at": 110.621,
+     "at": 110.669,
      "what": "Start over"
     },
     {
-     "at": 110.665,
+     "at": 110.711,
      "what": "open price-removed sample"
     },
     {
-     "at": 117.515,
+     "at": 117.627,
      "what": "advance recording clock 60 s"
     }
    ],
@@ -122,11 +122,11 @@
   },
   {
    "id": "s7-refresh",
-   "start": 128.02,
-   "end": 144.023,
+   "start": 128.057,
+   "end": 144.061,
    "actions": [
     {
-     "at": 128.746,
+     "at": 128.831,
      "what": "Refresh this quote"
     }
    ],
@@ -136,8 +136,8 @@
   },
   {
    "id": "s8-data",
-   "start": 144.023,
-   "end": 157.026,
+   "start": 144.061,
+   "end": 157.066,
    "actions": [],
    "planned_min_seconds": 13,
    "mode": "Explanation",
@@ -145,8 +145,8 @@
   },
   {
    "id": "s9-close",
-   "start": 157.026,
-   "end": 165.043,
+   "start": 157.066,
+   "end": 165.07,
    "actions": [],
    "planned_min_seconds": 8,
    "mode": "Explanation",

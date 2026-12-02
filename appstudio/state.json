@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T18:03:01+09:00",
+  "updated": "2026-12-02T18:16:29+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "App works end to end (97 unit, 34 E2E tests). UI loop ran 15 iterations: AI-critic score rose from 2.2 to a best of 3.33 and has plateaued (stop target 4.5 not met). Your call: ship this UI, or try one structural redesign.",
-    "ja": "アプリは端から端まで動作（ユニット97・E2E34）。UI改善ループを15回実施し、AI批評スコアは2.2→最高3.33で頭打ち（目標4.5未達）。このUIで進めるか、構造的な作り直しを1回試すかご判断ください。"
+    "en": "UI frozen at v4.4 (your D3 = A). README images and the demo video (2:46, silent + English SRT) are re-recorded on it; 97 unit + 32 E2E tests pass. Next: your OK for each public step, starting with P1 (make the repo public).",
+    "ja": "UIはv4.4で確定（D3=A）。README画像とデモ動画（2分46秒、無音＋英語SRT）を撮り直し済み。ユニット97・E2E32合格。次は公開系の各ステップの承認で、まずP1（リポジトリ公開）から。"
   },
   "current_phase": "verify",
   "phases": [
@@ -204,7 +204,7 @@
     },
     {
       "id": "D3",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "UI quality loop has plateaued",
         "ja": "UI品質ループが頭打ち"
@@ -252,7 +252,68 @@
       "recommendation_why": {
         "en": "The judged criteria are product value and use of the CoinGecko API; honesty and clarity are already guarded by tests. Polishing past 3.3 on AI scores has shown diminishing returns.",
         "ja": "審査の中心は価値とCoinGecko APIの活用で、正直さと分かりやすさはテストで保護済み。AI採点で3.3以上を目指す細部調整は効果が逓減しています。"
-      }
+      },
+      "decision": "D3 A: freeze UI",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "D4",
+      "status": "open",
+      "title": {
+        "en": "P1 — make dorakingx/cashrun public",
+        "ja": "P1 — dorakingx/cashrun を公開する"
+      },
+      "context": {
+        "en": "The rules require a public GitHub repo at submission. Whole-history scan today: no API keys (no CG- keys), no .env (only the empty .env.example), no home paths or personal emails. History still holds ~34 MB of intermediate video from commit 9b93c16 (no secrets); .git is 29 MB.",
+        "ja": "提出時には公開リポジトリが必要です。本日の全履歴スキャン：APIキー（CG-キー）なし、.envなし（空の.env.exampleのみ）、ホームパスや個人メールなし。コミット9b93c16の中間動画（約34MB、秘密情報なし）が履歴に残っており、.gitは29MBです。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Make it public now, history as is",
+            "ja": "履歴はそのままで今すぐ公開"
+          },
+          "tradeoff": {
+            "en": "Simple and reversible (can go private again); clones are ~29 MB.",
+            "ja": "簡単で元に戻せる（非公開に戻せる）。クローンが約29MB。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Rewrite history to drop the video blobs (force push), then make it public",
+            "ja": "履歴を書き換えて動画を除去（force push）してから公開"
+          },
+          "tradeoff": {
+            "en": "Smaller repo; rewrites every commit SHA cited in the docs and dashboard; force push cannot be undone on the remote.",
+            "ja": "リポジトリが小さくなる。ドキュメントやダッシュボードのコミットSHAがすべて変わる。force pushはリモート側で元に戻せない。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "Wait — make it public just before submitting",
+            "ja": "待つ — 提出直前に公開"
+          },
+          "tradeoff": {
+            "en": "Keeps it private longer; one more step at the busiest moment.",
+            "ja": "非公開期間が長い。一番忙しい時に作業が1つ増える。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "Nothing sensitive is in the history; size is well within GitHub limits; keeping SHAs stable keeps the evidence links valid.",
+        "ja": "履歴に機微情報はなく、サイズもGitHubの制限内。SHAを変えないことで証拠リンクが有効なまま。"
+      },
+      "changes_answer": {
+        "en": "Choose B if you want the smallest possible repo; C if you prefer to stay private while improving.",
+        "ja": "最小サイズにしたいならB、改善中は非公開にしたいならC。"
+      },
+      "decision": "",
+      "decided": ""
     }
   ],
   "changes": [
@@ -370,6 +431,30 @@
       "label": "Picture-first UI + review fixes",
       "value": "9b93c16",
       "url": "https://github.com/dorakingx/cashrun/commit/9b93c16"
+    },
+    {
+      "date": "2026-12-02T18:16:29+09:00",
+      "kind": "video",
+      "label": {
+        "en": "Demo video re-recorded on UI v4.4 (silent + English SRT)",
+        "ja": "UI v4.4でデモ動画を撮り直し（無音＋英語SRT）"
+      },
+      "value": "2:46 · 24 cues"
+    },
+    {
+      "date": "2026-12-02T18:16:29+09:00",
+      "kind": "test",
+      "label": "vitest / Playwright",
+      "value": "97/97 · 32/32"
+    },
+    {
+      "date": "2026-12-02T18:16:29+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Whole-history scan: keys, .env, home paths, emails",
+        "ja": "全履歴スキャン：キー・.env・ホームパス・メール"
+      },
+      "value": "0 findings"
     }
   ],
   "checklist": [
@@ -695,43 +780,43 @@
   ],
   "this_round": {
     "title": {
-      "en": "UI quality loop iterations 8–15 (v3.7 → v4.4)",
-      "ja": "UI品質ループ第8〜15回（v3.7→v4.4）"
+      "en": "UI frozen; demo assets re-recorded",
+      "ja": "UI確定・デモ素材の撮り直し"
     },
     "date": "2026-12-02",
     "done": [
       {
-        "en": "UI v4.4: goal ring with verdict, honest Fit-to-max preview, loading skeleton, Recorded snapshot label always on",
-        "ja": "UI v4.4：判定付きゴールリング、正直なFit-to-max予告、読み込み表示、Recorded snapshot表示を常時"
+        "en": "README images (4) recaptured on UI v4.4",
+        "ja": "README画像4枚をUI v4.4で撮り直し"
       },
       {
-        "en": "New E2E honesty checks: no dot on the wrong side of the needed line, needed line visible, no pass chip without a price",
-        "ja": "正直さのE2E追加：必要ラインの反対側に点を描かない、必要ラインが見える、価格なしで合格チップを出さない"
+        "en": "Demo video re-recorded: 2:46, 1920×1080 H.264, silent AAC, English SRT (24 cues), QC pass",
+        "ja": "デモ動画を撮り直し：2分46秒、1920×1080 H.264、無音AAC、英語SRT（24キュー）、QC合格"
       },
       {
-        "en": "Skill: plateau rule and CashRun lessons added to ui-quality-loop.md (skill tests pass)",
-        "ja": "スキル：ui-quality-loop.mdに頭打ちルールと教訓を追加（スキルテスト合格）"
+        "en": "README and submission draft updated (32 E2E checks, honesty guards); whole-history secret scan clean",
+        "ja": "READMEと提出文の下書きを更新（E2E 32件、正直さのガード）。全履歴の秘密情報スキャンは問題なし"
       }
     ],
     "not_done": [
       {
-        "en": "No deploy, no public repo, no video upload, no submission; demo video and README images still show an older UI",
-        "ja": "デプロイ・公開・動画アップロード・提出は未実施。デモ動画とREADME画像は旧UIのまま"
+        "en": "Nothing public yet: repo private, no deploy, no upload, no submission",
+        "ja": "公開系は未実施：リポジトリ非公開、デプロイ・アップロード・提出なし"
       }
     ]
   },
   "next": {
     "proposal": {
-      "en": "After D3: finish the UI track, re-record the video and README images, then put P1–P5 (public repo, deploy, narration, upload, submit) to you one by one.",
-      "ja": "D3の後：UI作業を締め、動画とREADME画像を撮り直し、P1〜P5（公開・デプロイ・ナレーション・アップロード・提出）を1つずつご判断いただきます。"
+      "en": "After D4: P2 deploy the live demo (Vercel, CoinGecko key as a server secret), P3 narration choice, P4 video upload, P5 submission — each asked separately.",
+      "ja": "D4の後：P2 ライブデモのデプロイ（Vercel、CoinGeckoキーはサーバー側の秘密情報）、P3 ナレーション、P4 動画アップロード、P5 提出 — それぞれ個別に確認します。"
     },
     "needs_from_you": {
-      "en": "Answer D3.",
-      "ja": "D3への回答。"
+      "en": "Answer D4 (P1).",
+      "ja": "D4（P1）への回答。"
     },
     "reply": {
-      "en": "app-studio cashrun: D3 A",
-      "ja": "app-studio cashrun: D3 は A で進めて"
+      "en": "app-studio cashrun: D4 A",
+      "ja": "app-studio cashrun: D4 は A で進めて"
     }
   },
   "repo": {
@@ -796,6 +881,15 @@
         "ja": "UIループ第8〜15回。約3.3で頭打ち（最高3.33）。スキルに頭打ちルール追加。D3を提示"
       },
       "human": "世界で通用するほどの圧倒的なクオリティのUI/UXになるまで自己改善し続けるように"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "verify",
+      "summary": {
+        "en": "D3 = A: UI frozen at v4.4; README images and demo video re-recorded; D4 (public repo) opened",
+        "ja": "D3=A：UIをv4.4で確定。README画像とデモ動画を撮り直し。D4（リポジトリ公開）を提示"
+      },
+      "human": "D3 A: freeze UI"
     }
   ]
 }
