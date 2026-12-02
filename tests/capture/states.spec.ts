@@ -8,7 +8,7 @@ fs.mkdirSync(dir, { recursive: true });
 async function sample(page: Page, which = 'Try the sample') {
   await page.getByRole('button', { name: which }).click();
   await expect(page.getByTestId('mode-label')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /way|None work|Old quotes/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes/ })).toBeVisible();
 }
 
 for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
@@ -22,7 +22,7 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       await shot('01-start');
       await sample(page);
       await shot('03-result');
-      await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
+      await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
       await page.waitForTimeout(400);
       await shot('04-selected', false);
       if (w === 390) await page.getByRole('button', { name: 'Close', exact: true }).first().click();
@@ -43,12 +43,12 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       await shot('07-unknown');
       await page.getByRole('button', { name: 'Start over' }).click();
       await sample(page);
-      await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
+      await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
       if (w === 390) await page.waitForTimeout(400);
       if (w === 390) await page.waitForTimeout(300);
       await page.getByRole('button', { name: 'Refresh this quote' }).click();
-      await expect(page.getByTestId('refresh-notice')).toBeVisible();
-      await expect(page.getByRole('heading', { name: /way|None work/ })).toBeVisible();
+      await expect(page.getByTestId('refresh-diff')).toBeVisible();
+      await expect(page.getByRole('heading', { name: /covers it|No token covers it/ })).toBeVisible();
       await page.waitForTimeout(400);
       await shot('08-refresh', false);
       await ctx.close();

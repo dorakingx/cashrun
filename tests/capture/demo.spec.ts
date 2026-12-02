@@ -68,7 +68,7 @@ test('record demo', async ({ browser }) => {
   await page.getByTestId('asset-JUP').locator('.pbar').hover(); act('point at JUP markers'); await pause(5000);
   await page.getByTestId('asset-wSOL').hover(); await pause(3500);
   await page.getByTestId('asset-JTO').hover(); await pause(2500);
-  await click(page, page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).first(), 'select first JUP marker');
+  await click(page, page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).first(), 'select first JUP marker');
   await page.getByTestId('trade').locator('.swap').hover(); await pause(5000);
   await page.getByTestId('trade').locator('.tri').hover();
   await fill('s4-reasons');
@@ -78,7 +78,7 @@ test('record demo', async ({ browser }) => {
   await click(page, page.getByRole('button', { name: /^Rules:/ }), 'open rules');
   await click(page, page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first(), 'gap 0.5%');
   await click(page, page.getByRole('dialog').getByRole('button', { name: 'Apply' }), 'Apply');
-  await expect(page.getByRole('heading', { name: /None work/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /No token covers it/ })).toBeVisible();
   await page.getByTestId('asset-JUP').hover(); await pause(5000);
   await page.getByRole('button', { name: /^Rules:/ }).click();
   await page.getByRole('dialog').getByRole('button', { name: '2%' }).click();
@@ -106,10 +106,10 @@ test('record demo', async ({ browser }) => {
   await page.getByRole('button', { name: 'Start over' }).click();
   await page.getByRole('button', { name: 'Try the sample' }).click();
   await decorate('App recording · Recorded snapshot · synthetic wallet');
-  await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
+  await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
   await click(page, page.getByRole('button', { name: 'Refresh this quote' }), 'Refresh this quote');
-  await expect(page.getByTestId('refresh-notice')).toBeVisible();
-  await page.getByTestId('refresh-notice').hover();
+  await expect(page.getByTestId('refresh-diff')).toBeVisible();
+  await page.getByTestId('verdict').hover();
   await fill('s7-refresh');
 
   // s8 data map

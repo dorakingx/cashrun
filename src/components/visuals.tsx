@@ -1,15 +1,16 @@
 // Visual language for CashRun: one icon set (Lucide, ISC licence), coin badges, bars on a shared USDC scale,
 // a swap card, a freshness ring. Every picture has a text alternative; status = icon + colour + short word.
 import Decimal from 'decimal.js';
-import { Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, TriangleAlert, X } from 'lucide-react';
+import { Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, Minus, TriangleAlert, X } from 'lucide-react';
 import { rawToDecimal } from '@/domain/amounts';
 import { USDC_DECIMALS } from '@/domain/assets';
 
-export type Status = 'ok' | 'short' | 'price' | 'rules' | 'unknown' | 'stale' | 'kept' | 'notcompared' | 'nothing' | 'fix' | 'pending' | 'failed';
+export type Status = 'ok' | 'almost' | 'short' | 'price' | 'rules' | 'unknown' | 'stale' | 'kept' | 'notcompared' | 'nothing' | 'fix' | 'pending' | 'failed';
 export type Tone = 'ok' | 'bad' | 'unknown' | 'stale' | 'idle';
 
 export const STATUS: Record<Status, { word: string; long: string; tone: Tone }> = {
-  ok: { word: 'Meets rules', long: 'Quote meets your conditions', tone: 'ok' },
+  ok: { word: 'Covers it', long: 'Quote meets your conditions', tone: 'ok' },
+  almost: { word: 'Almost', long: 'No match among the checked amounts: the minimum is just below what is still needed', tone: 'stale' },
   short: { word: 'Too small', long: 'No match among the checked amounts: the minimum is below what is still needed', tone: 'bad' },
   price: { word: 'Price too low', long: 'No match among the checked amounts: the gap to the CoinGecko price is above your limit', tone: 'bad' },
   rules: { word: 'Breaks rules', long: 'No match among the checked amounts: the amount breaks your holding rules', tone: 'bad' },
@@ -28,6 +29,7 @@ export function StatusIcon({ s, size = 16 }: { s: Status; size?: number }) {
   switch (s) {
     case 'ok': return <Check {...p} />;
     case 'short': case 'price': case 'rules': return <X {...p} />;
+    case 'almost': return <Minus {...p} />;
     case 'unknown': return <CircleHelp {...p} />;
     case 'stale': return <Clock3 {...p} />;
     case 'kept': return <Lock {...p} />;
@@ -88,7 +90,6 @@ export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; t
       <div className="goal-track">
         <div className="goal-have" style={{ width: `${pct(have)}%` }} />
         {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }}>{addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{addLabel}</span>}</div>}
-        {add && <div className={`goal-est ${tone ?? 'unknown'}`} style={{ left: `${pct(have + add.min)}%`, width: `${Math.max(0.5, pct(have + add.exp) - pct(have + add.min))}%` }} />}
         <div className="goal-target" style={{ left: `${pct(target)}%` }} />
       </div>
       <div className="goal-scale" aria-hidden="true">
@@ -99,7 +100,7 @@ export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; t
   );
 }
 
-export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: Status; label: string; selected: boolean; caption?: string; rep?: boolean };
+export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: Status; label: string; selected: boolean; caption?: string; rep?: boolean; muted?: boolean };
 
 /** Proceeds bar on one USDC scale shared by every token. Markers = checked amounts placed at the USDC you
  * would get at least; the tick = what is still needed (left of it is short). */
@@ -119,7 +120,7 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}`} style={{ left: `${Math.max(1, m.x)}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${!m.selected && !m.rep ? ' minor' : ''}`} style={{ left: `${Math.max(1, m.x)}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
           {(m.selected || m.rep) && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>

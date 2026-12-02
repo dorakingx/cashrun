@@ -91,7 +91,8 @@ export function assessAmount(i: AssessInput): Assessment {
 
   const conds = [holding, target, price];
   let overall: Overall;
-  if (stale.length) overall = 'needs-refresh';
+  if (holding.status === 'fail') overall = 'does-not-meet'; // breaks the current rules regardless of quote age
+  else if (stale.length) overall = 'needs-refresh';
   else if (!i.quote.valid) overall = 'insufficient-data';
   else if (conds.some((c) => c.status === 'fail')) overall = 'does-not-meet';
   else if (conds.some((c) => c.status === 'unknown')) overall = 'insufficient-data';

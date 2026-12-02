@@ -5,14 +5,14 @@ async function sample(page: Page, which: 'Try the sample' | 'Sample · no price'
   await page.goto(which === 'Try the sample' ? '/' : '/?demo=1');
   await page.getByRole('button', { name: which }).click();
   await expect(page.getByTestId('mode-label')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /way|None work|Old quotes/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes/ })).toBeVisible();
 }
 const token = (page: Page, sym: string) => page.getByTestId(`asset-${sym}`);
 async function rules(page: Page, fn: () => Promise<void>) {
   await page.getByRole('button', { name: /^Rules:/ }).click();
   await fn();
   await page.getByRole('dialog').getByRole('button', { name: 'Apply' }).click();
-  await expect(page.getByRole('heading', { name: /way|None work|Old quotes/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes/ })).toBeVisible();
 }
 
 test('main path: one answer, picture first, numbers folded', async ({ page }) => {
@@ -20,7 +20,7 @@ test('main path: one answer, picture first, numbers folded', async ({ page }) =>
   await expect(page.getByTestId('mode-label')).toContainText('Sample');
   await expect(page.getByTestId('still-needed')).toContainText('375 USDC to go');
   await expect(page.getByTestId('available')).toHaveText('125');
-  await expect(token(page, 'JUP')).toContainText('Meets rules');
+  await expect(token(page, 'JUP')).toContainText('Covers it');
   await expect(token(page, 'wSOL')).toContainText('Too small');
   await expect(token(page, 'BONK')).toContainText('Not checked');
   if ((page.viewportSize()?.width ?? 1440) <= 900) await page.getByRole('button', { name: /Open the selected sale/ }).click();
@@ -36,7 +36,7 @@ test('main path: one answer, picture first, numbers folded', async ({ page }) =>
 test('tighter price gap: no way to reach it', async ({ page }) => {
   await sample(page);
   await rules(page, () => page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first().click());
-  await expect(page.getByRole('heading', { name: /None work/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /No token covers it/ })).toBeVisible();
   await expect(token(page, 'JUP')).toContainText('Price too low');
 });
 
@@ -51,24 +51,26 @@ test("missing price is \"can't tell\", never a pass", async ({ page }) => {
   await sample(page, 'Sample · no price');
   await rules(page, () => page.getByRole('dialog').getByText('wSOL', { exact: true }).click());
   await expect(token(page, 'JUP')).toContainText("Can't tell");
-  await expect(token(page, 'JUP').getByRole('button', { name: /Meets rules/ })).toHaveCount(0);
+  await expect(token(page, 'JUP').getByRole('button', { name: /Covers it/ })).toHaveCount(0);
 });
 
 test('refresh invalidates an amount above the new limit', async ({ page }) => {
   await sample(page);
-  await token(page, 'JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
+  await token(page, 'JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();
-  await expect(page.getByTestId('refresh-notice')).toContainText('over the 50% max');
+  await expect(page.getByTestId('verdict')).toContainText('Over your max sell');
   await expect(page.getByTestId('still-needed')).toContainText('360 USDC to go');
 });
 
 test('stale quotes lose their pass', async ({ page }) => {
   await page.goto('/?demo=1');
   await page.getByRole('button', { name: 'Try the sample' }).click();
-  await expect(token(page, 'JUP')).toContainText('Meets rules');
+  await expect(token(page, 'JUP')).toContainText('Covers it');
   await page.getByRole('button', { name: /let 60 seconds pass/ }).click();
   await expect(page.getByRole('heading', { name: 'Old quotes' })).toBeVisible();
-  await expect(token(page, 'JUP')).not.toContainText('Meets rules');
+  await expect(token(page, 'JUP')).toContainText('Old quote');
+  await expect(token(page, 'JUP').locator('.mk.ok')).toHaveCount(0); // no current pass mark on old data
+  await expect(token(page, 'JUP').locator('.tk-status.ok')).toHaveCount(0);
 });
 
 test('invalid address is explained and kept', async ({ page }) => {
@@ -92,7 +94,7 @@ test('accessibility: no serious or critical violations', async ({ page }) => {
   await page.goto('/');
   expect(await scan()).toEqual([]);
   await page.getByRole('button', { name: 'Try the sample' }).click();
-  await expect(token(page, 'JUP')).toContainText('Meets rules');
+  await expect(token(page, 'JUP')).toContainText('Covers it');
   expect(await scan()).toEqual([]);
   await page.getByRole('button', { name: /^Rules:/ }).click();
   expect(await scan()).toEqual([]);
