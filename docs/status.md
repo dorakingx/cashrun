@@ -10,7 +10,7 @@ Code: `cashrun` · Updated: 2026-12-02 (UI v4.2) JST · Phase: **Phases 2–5 ru
 | Quality checks | vitest 97/97, Playwright 32/32 (desktop + Pixel 7, axe, widths, honesty checks), V1 5/5, independent review fixed |
 | GitHub sync | **public** `dorakingx/cashrun` (owner approved 2026-12-02, D4 A), pushed and verified. Note: commit 9b93c16 briefly contained ~34 MB of intermediate video (no secrets); untracked in b44114d, still in history |
 | Publishing / deploy | https://cashrun.vercel.app (Vercel Hobby, owner approved D5 A, 2026-12-02); pushes to `main` redeploy production |
-| Submission | not done, not approved |
+| Submission | submitted by the owner on Superteam Earn, 2026-12-02 (form filled by Claude; text in docs/submission-form.md) |
 | Dashboard | App Studio hub, project `cashrun` |
 
 ## Environment found (2026-12-02)
@@ -59,7 +59,7 @@ creation, push, deploy, submission, questions to organisers.
 | P2 (done) | Deployed to https://cashrun.vercel.app; key set by the owner as a sensitive Vercel env var; Analyst access ends 31 Dec 2026 |
 | P3 (done) | Narration: Gemini TTS AI voice (owner decision D6, 2026-12-02; default for future demo videos); disclosed |
 | P4 (done) | Video public on YouTube: https://youtu.be/D2NpHgKo63o (English caption track, AI narration disclosed; checks: no issues) |
-| P5 | Submit on Superteam Earn with docs/submission-form.md |
+| P5 (done) | Submitted on Superteam Earn 2026-12-02 by the owner |
 
 ## Change log
 
