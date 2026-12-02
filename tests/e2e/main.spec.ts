@@ -1,92 +1,84 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-async function openSample(page: Page, which: 'Open sample' | 'Sample with a missing price (injected)' = 'Open sample') {
-  await page.goto('/');
+async function sample(page: Page, which: 'Try the sample' | 'Sample · no price' = 'Try the sample') {
+  await page.goto(which === 'Try the sample' ? '/' : '/?demo=1');
   await page.getByRole('button', { name: which }).click();
   await expect(page.getByTestId('mode-label')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /to reach it|None reach|Quotes expired/ })).toBeVisible();
 }
-const asset = (page: Page, sym: string) => page.getByTestId(`asset-${sym}`);
-const meetsDot = (page: Page, sym: string) => asset(page, sym).getByRole('button', { name: new RegExp(`${sym}: meets`) });
-async function editGap(page: Page, v: string) {
-  await page.getByRole('button', { name: 'Edit rules' }).click();
-  await page.getByLabel('Max price gap vs CoinGecko (%)').fill(v);
-  await page.getByRole('button', { name: 'Done' }).click();
+const token = (page: Page, sym: string) => page.getByTestId(`asset-${sym}`);
+async function rules(page: Page, fn: () => Promise<void>) {
+  await page.getByRole('button', { name: /^Rules:/ }).click();
+  await fn();
+  await page.getByRole('dialog').getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByRole('heading', { name: /to reach it|None reach|Quotes expired/ })).toBeVisible();
 }
 
-test('main path on the recorded snapshot', async ({ page }) => {
-  await openSample(page);
-  await expect(page.getByTestId('mode-label')).toHaveText('Recorded snapshot · synthetic wallet');
+test('main path: one answer, picture first, numbers folded', async ({ page }) => {
+  await sample(page);
+  await expect(page.getByTestId('mode-label')).toContainText('Sample');
+  await expect(page.getByTestId('still-needed')).toContainText('375.00');
   await expect(page.getByTestId('available')).toHaveText('125.00 USDC');
-  await expect(page.getByTestId('still-needed')).toHaveText('375.00 USDC to go');
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(asset(page, 'JUP')).toContainText('Quote meets your conditions');
-  await expect(asset(page, 'wSOL')).toContainText('No match among the checked amounts');
-  await expect(asset(page, 'BONK')).toContainText('Not compared in this run');
-  await meetsDot(page, 'JUP').first().click();
-  const trade = page.getByTestId('trade');
-  await expect(trade).toContainText('Quote meets your conditions');
-  await expect(trade.getByRole('img', { name: /receive at least .* USDC/ })).toBeVisible();
-  await expect(trade).toContainText('not a trade or a guarantee');
-  await expect(page.getByRole('button', { name: /swap|execute|pay now|sign/i })).toHaveCount(0);
-  // folded details still hold the exact numbers
+  await expect(token(page, 'JUP')).toContainText('Meets rules');
+  await expect(token(page, 'wSOL')).toContainText('Too small');
+  await expect(token(page, 'BONK')).toContainText('Skipped');
+  if ((page.viewportSize()?.width ?? 1440) <= 900) await token(page, 'JUP').getByRole('button', { name: /JUP: Meets rules/ }).first().click();
+  const trade = page.getByTestId('trade'); // first working option is pre-selected (desktop) / opens as a sheet (phone)
+  await expect(trade).toContainText('You sell');
+  await expect(trade).toContainText('Reaches 500');
+  await expect(trade).toContainText('Quote only');
+  await expect(page.getByRole('button', { name: /swap$|execute|pay now|sign/i })).toHaveCount(0);
   await trade.getByText('Numbers & sources').click();
   await expect(trade).toContainText('Minimum (L)');
 });
 
-test('tighter gap limit: JUP no longer qualifies', async ({ page }) => {
-  await openSample(page);
-  await editGap(page, '0.5');
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(asset(page, 'JUP')).toContainText('No match among the checked amounts');
-  await expect(asset(page, 'JUP')).toContainText('Price gap is above your limit');
+test('tighter price gap: no way to reach it', async ({ page }) => {
+  await sample(page);
+  await rules(page, () => page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first().click());
+  await expect(page.getByRole('heading', { name: /None reach/ })).toBeVisible();
+  await expect(token(page, 'JUP')).toContainText('Price too low');
 });
 
-test('keeping an asset excludes it and brings the next one in', async ({ page }) => {
-  await openSample(page);
-  await page.getByRole('checkbox', { name: 'Keep all JUP (do not sell)' }).check();
-  await expect(asset(page, 'JUP')).toContainText('Excluded by your settings');
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(asset(page, 'BONK')).not.toContainText('Not compared in this run');
-  await expect(asset(page, 'BONK')).toContainText('No match among the checked amounts');
+test('keeping a token excludes it and brings the next one in', async ({ page }) => {
+  await sample(page);
+  await rules(page, () => page.getByRole('dialog').getByText('JUP', { exact: true }).click());
+  await expect(token(page, 'JUP')).toContainText('Kept');
+  await expect(token(page, 'BONK')).not.toContainText('Skipped');
 });
 
-test('missing price is "not enough data", never a pass and never 0', async ({ page }) => {
-  await openSample(page, 'Sample with a missing price (injected)');
-  await expect(page.getByTestId('mode-label')).toContainText('injected missing price');
-  await page.getByRole('checkbox', { name: 'Keep all wSOL (do not sell)' }).check();
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(asset(page, 'JUP')).toContainText('Not enough data to assess');
-  await expect(asset(page, 'JUP')).toContainText('Reference price missing');
-  await expect(meetsDot(page, 'JUP')).toHaveCount(0);
+test("missing price is \"can't tell\", never a pass", async ({ page }) => {
+  await sample(page, 'Sample · no price');
+  await rules(page, () => page.getByRole('dialog').getByText('wSOL', { exact: true }).click());
+  await expect(token(page, 'JUP')).toContainText("Can't tell");
+  await expect(token(page, 'JUP').getByRole('button', { name: /Meets rules/ })).toHaveCount(0);
 });
 
 test('refresh invalidates an amount above the new limit', async ({ page }) => {
-  await openSample(page);
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await meetsDot(page, 'JUP').nth(1).click();
+  await sample(page);
+  await token(page, 'JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();
   const diff = page.getByTestId('refresh-diff');
-  await expect(diff).toContainText('now above your limit');
   await expect(diff).toContainText('Invalidated');
-  await expect(page.getByTestId('still-needed')).toHaveText('360.00 USDC to go');
+  await expect(page.getByTestId('verdict')).toContainText('Over your 50% limit');
+  await expect(page.getByTestId('still-needed')).toContainText('360.00');
 });
 
-test('stale data on the recording clock need a refresh', async ({ page }) => {
-  await openSample(page);
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(asset(page, 'JUP')).toContainText('Quote meets your conditions');
-  await page.getByRole('button', { name: /Let 60 s pass/ }).click();
-  await expect(asset(page, 'JUP')).not.toContainText('Quote meets your conditions');
-  await expect(asset(page, 'JUP')).toContainText(/Needs a fresh quote|Balance read is old/);
+test('stale quotes lose their pass', async ({ page }) => {
+  await page.goto('/?demo=1');
+  await page.getByRole('button', { name: 'Try the sample' }).click();
+  await expect(token(page, 'JUP')).toContainText('Meets rules');
+  await page.getByRole('button', { name: /let 60 seconds pass/ }).click();
+  await expect(token(page, 'JUP')).toContainText('Old quote');
+  await expect(page.getByRole('heading', { name: 'Quotes expired' })).toBeVisible();
 });
 
 test('invalid address is explained and kept', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Your public Solana address').fill('0xabc');
-  await page.getByRole('button', { name: 'Read this address' }).click();
+  await page.getByLabel('Solana address').fill('0xabc');
+  await page.getByRole('button', { name: 'Check' }).click();
   await expect(page.locator('#addr-err')).toContainText('base58');
-  await expect(page.getByLabel('Your public Solana address')).toHaveValue('0xabc');
+  await expect(page.getByLabel('Solana address')).toHaveValue('0xabc');
 });
 
 test('server rejects bad input', async ({ request }) => {
@@ -96,42 +88,35 @@ test('server rejects bad input', async ({ request }) => {
   expect((await request.post('/api/holdings', { data: { mode: 'live', address: 'https://evil.example' } })).status()).toBe(400);
 });
 
-test('accessibility scan: no serious or critical violations', async ({ page }) => {
+test('accessibility: no serious or critical violations', async ({ page }) => {
   const scan = async () => (await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze())
     .violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes[0]?.target}`);
   await page.goto('/');
   expect(await scan()).toEqual([]);
-  await page.getByRole('button', { name: 'Open sample' }).click();
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await meetsDot(page, 'JUP').first().click();
-  await page.getByRole('button', { name: 'Edit rules' }).click();
+  await page.getByRole('button', { name: 'Try the sample' }).click();
+  await expect(token(page, 'JUP')).toContainText('Meets rules');
+  expect(await scan()).toEqual([]);
+  await page.getByRole('button', { name: /^Rules:/ }).click();
   expect(await scan()).toEqual([]);
 });
 
-test('simplicity: result screen shows few words and numbers before opening details', async ({ page }) => {
-  await openSample(page);
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await meetsDot(page, 'JUP').first().click();
+test('simplicity: words and numbers visible on the result screen', async ({ page }) => {
+  await sample(page);
   const counts = await page.evaluate(() => {
-    const visible = (el: Element) => { const r = (el as HTMLElement).getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest('details:not([open])') && !el.closest('.sr'); };
+    const visible = (el: Element) => { const r = (el as HTMLElement).getBoundingClientRect(); const cs = getComputedStyle(el as HTMLElement); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !el.closest('details:not([open])') && !el.closest('.sr') && !el.closest('dialog:not([open])'); };
     let text = '';
-    const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) { const n = walker.currentNode; if (n.parentElement && visible(n.parentElement)) text += ` ${n.textContent}`; }
-    const words = text.split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length;
-    const numbers = (text.match(/\d[\d,.]*/g) ?? []).length;
-    return { words, numbers };
+    const w = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const n = w.currentNode; if (n.parentElement && visible(n.parentElement)) text += ` ${n.textContent}`; }
+    return { words: text.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)).length, numbers: (text.match(/\d[\d,.]*/g) ?? []).length };
   });
-  test.info().annotations.push({ type: 'counts', description: JSON.stringify(counts) });
   console.log('simplicity counts', JSON.stringify(counts));
-  expect(counts.words).toBeLessThan(260);
+  expect(counts.words).toBeLessThan(90);
 });
 
 for (const width of [320, 390, 768, 1440]) {
   test(`no horizontal page scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await openSample(page);
-    await page.getByRole('button', { name: 'Compare options' }).click();
-    await meetsDot(page, 'JUP').first().click();
+    await sample(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });

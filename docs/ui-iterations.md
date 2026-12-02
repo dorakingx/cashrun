@@ -1,0 +1,9 @@
+# UI quality loop — iterations (scores from an independent AI reviewer; no real-user test yet)
+
+Rubric: App Studio `references/ui-quality-loop.md` (Q1–Q9). Stop rule: every criterion ≥ 4 and mean ≥ 4.5 in
+two consecutive independent critiques. Screenshots: `artifacts/ui/iter-N/` (real production build, sample mode).
+
+| Iter | Version | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Mean | Main defects → changes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | v2 cards + sell tracks (9b93c16) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 2 | 2 | 2.2 | no single answer; text-heavy cards; detail far down on phones; unknown drawn solid → v3: answer row, swap card, proceeds bars, rules sheet, bottom sheet |
+| 1 | v3 first pass | 3 | 2 | 3 | 2 | 3 | 2 | 3 | 2 | 2 | 2.4 | answer shown 3×; stale state reads "impossible"; badge dots collide; ~9 type sizes; no selection cue → v3.1 (below) |

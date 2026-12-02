@@ -21,3 +21,6 @@ artifacts/video/*.webm
 artifacts/video/*.mp4
 artifacts/video/qc/frames/
 artifacts/screens/
+artifacts/ui/*/*.jpg
+!artifacts/ui/iter-*/1440-light-03-result.jpg
+!artifacts/ui/iter-*/390-light-03-result.jpg
