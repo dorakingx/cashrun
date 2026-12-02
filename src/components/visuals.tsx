@@ -1,7 +1,7 @@
 // Visual language for CashRun: one icon set (Lucide, ISC licence), coin badges, bars on a shared USDC scale,
 // a swap card, a freshness ring. Every picture has a text alternative; status = icon + colour + short word.
 import Decimal from 'decimal.js';
-import { ArrowUpToLine, Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, Minus, TriangleAlert, X } from 'lucide-react';
+import { ArrowUpToLine, Ban, Check, CircleHelp, CircleSlash, Clock3, LoaderCircle, Lock, Minus, TriangleAlert, X } from 'lucide-react';
 import { rawToDecimal } from '@/domain/amounts';
 import { USDC_DECIMALS } from '@/domain/assets';
 
@@ -38,6 +38,7 @@ export function StatusIcon({ s, size = 16 }: { s: Status; size?: number }) {
     case 'notcompared': return <CircleSlash {...p} />;
     case 'nothing': return <Ban {...p} />;
     case 'fix': case 'failed': return <TriangleAlert {...p} />;
+    case 'pending': return <LoaderCircle {...p} className="spin" />;
     default: return <Clock3 {...p} />;
   }
 }
@@ -83,22 +84,25 @@ export function UsdcCoin({ size = 36 }: { size?: number }) {
   );
 }
 
-/** Goal bar (Monzo-style), labelled directly: have, the selected sale (if any), the finish flag. */
+/** Goal ring: held + the selected sale toward the target. A ring (not a bar) so it never competes with the
+ * token rows' USDC axis, where the "needed" line lives. Labelled directly beside it. */
 export function GoalBar({ have, target, add, tone, addLabel, ghost }: { have: bigint; target: bigint; add?: { min: bigint; exp: bigint } | null; tone?: Tone; addLabel?: string; ghost?: bigint | null }) {
-  const top = (target > 0n ? target : 1n) * 13n / 10n; // fixed scale: the target always sits at the same place
-  const pct = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(top, 0)).mul(100).toNumber()));
+  const t = target > 0n ? target : 1n;
+  const frac = (v: bigint) => Math.max(0, Math.min(1, rawToDecimal(v, 0).div(rawToDecimal(t, 0)).toNumber()));
   const desc = `You have ${usd(have, 'floor', 0)} of ${usd(target, 'round', 0)} USDC.` + (add ? ` The selected sale adds at least ${usd(add.min, 'floor', 0)}, about ${usd(add.exp, 'round', 0)} — ${tone === 'ok' ? 'reaches the target' : tone === 'bad' ? 'does not reach the target' : 'not confirmed'}.` : '');
+  const r = 26; const c = 2 * Math.PI * r;
+  const h = frac(have); const extra = add ? frac(have + add.min) - h : ghost != null ? frac(have + ghost) - h : 0;
+  const arc = (from: number, len: number, cls: string) => len > 0 && <circle className={cls} cx="32" cy="32" r={r} fill="none" strokeWidth="9" strokeDasharray={`${len * c} ${c}`} strokeDashoffset={-from * c} transform="rotate(-90 32 32)" />;
   return (
-    <div className="goalbar" role="img" aria-label={desc}>
-      <div className="goal-track">
-        <div className="goal-have" style={{ width: `${pct(have)}%` }} />
-        {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }}>{addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{addLabel}</span>}</div>}
-        {!add && ghost != null && <div className="goal-ghost" style={{ left: `${pct(have)}%`, width: `${pct(have + ghost) - pct(have)}%` }} />}
-        <div className="goal-target" style={{ left: `${pct(target)}%` }} />
-      </div>
-      <div className="goal-scale" aria-hidden="true">
-        <span>{usd(have, 'floor', 0)} held</span>
-        <span className="goal-flag" style={{ left: `${pct(target)}%` }}>🏁 {usd(target, 'round', 0)} target</span>
+    <div className="goalbar ring" role="img" aria-label={desc}>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r={r} fill="none" strokeWidth="9" className="goal-rest" />
+        {arc(0, h, 'goal-have')}
+        {arc(h, extra, add ? `goal-add ${tone ?? 'unknown'}` : 'goal-ghost')}
+      </svg>
+      <div className="goal-legend" aria-hidden="true">
+        <span><i className="sw have" />{usd(have, 'floor', 0)} held of 🏁 {usd(target, 'round', 0)}</span>
+        {addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}><i className={`sw ${tone ?? 'unknown'}`} />{addLabel}</span>}
       </div>
     </div>
   );
@@ -116,7 +120,7 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
   // that would collide with it moves to the lane above, so no label is ever covered and x stays exact
   // minor dots stay on the track; one that would sit under the shown marker slides just beside it along the
   // track (its exact amount stays in its label), so every checked amount remains visible and tappable
-  const GAP = 5;
+  const GAP = 7;
   const side = placed.filter((m) => m !== sel && sel && Math.abs(m.x - sel.x) < GAP);
   side.forEach((m, i) => { m.x = sel!.x + GAP * (i + 1) * (m.x >= sel!.x ? 1 : -1); });
   const t = sel ? STATUS[sel.s].tone : 'idle';
@@ -182,7 +186,7 @@ export function ShareBar({ before, after, cap }: { before: number; after: number
   return (
     <div className="sharebar" role="img" aria-label={`Share of your holding: ${before}% before, ${after}% now; your max is ${cap}%`}>
       <div className="sb-track"><div className="sb-before" style={{ width: `${x(before)}%` }} /><div className={`sb-after${after > cap ? ' over' : ''}`} style={{ width: `${x(after)}%` }} /><div className="sb-cap" style={{ left: `${x(cap)}%` }} /></div>
-      <div className="sb-lbl" aria-hidden="true"><span>{before}% → <b>{after}%</b></span><span>max {cap}%</span></div>
+      <div className="sb-lbl" aria-hidden="true"><span>{before}% → <b>{after}%</b></span><span className="sb-cap-lbl" style={{ left: `${x(cap)}%` }}>max {cap}%</span></div>
     </div>
   );
 }
