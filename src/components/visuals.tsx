@@ -84,7 +84,7 @@ export function UsdcCoin({ size = 36 }: { size?: number }) {
 }
 
 /** Goal bar (Monzo-style), labelled directly: have, the selected sale (if any), the finish flag. */
-export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; target: bigint; add?: { min: bigint; exp: bigint } | null; tone?: Tone; addLabel?: string }) {
+export function GoalBar({ have, target, add, tone, addLabel, ghost }: { have: bigint; target: bigint; add?: { min: bigint; exp: bigint } | null; tone?: Tone; addLabel?: string; ghost?: bigint | null }) {
   const top = (target > 0n ? target : 1n) * 13n / 10n; // fixed scale: the target always sits at the same place
   const pct = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(top, 0)).mul(100).toNumber()));
   const desc = `You have ${usd(have, 'floor', 0)} of ${usd(target, 'round', 0)} USDC.` + (add ? ` The selected sale adds at least ${usd(add.min, 'floor', 0)}, about ${usd(add.exp, 'round', 0)} — ${tone === 'ok' ? 'reaches the target' : tone === 'bad' ? 'does not reach the target' : 'not confirmed'}.` : '');
@@ -93,6 +93,7 @@ export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; t
       <div className="goal-track">
         <div className="goal-have" style={{ width: `${pct(have)}%` }} />
         {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }}>{addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{addLabel}</span>}</div>}
+        {!add && ghost != null && <div className="goal-ghost" style={{ left: `${pct(have)}%`, width: `${pct(have + ghost) - pct(have)}%` }} />}
         <div className="goal-target" style={{ left: `${pct(target)}%` }} />
       </div>
       <div className="goal-scale" aria-hidden="true">
@@ -113,8 +114,11 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
   const sel = placed.find((m) => m.selected) ?? placed.find((m) => m.rep) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
   // the shown (selected/representative) marker always sits on the bar with its label below; any other marker
   // that would collide with it moves to the lane above, so no label is ever covered and x stays exact
-  const GAP = 6;
-  for (const m of placed) if (m !== sel && sel && Math.abs(m.x - sel.x) < GAP) m.lane = 1;
+  // minor dots stay on the track; one that would sit under the shown marker slides just beside it along the
+  // track (its exact amount stays in its label), so every checked amount remains visible and tappable
+  const GAP = 5;
+  const side = placed.filter((m) => m !== sel && sel && Math.abs(m.x - sel.x) < GAP);
+  side.forEach((m, i) => { m.x = sel!.x + GAP * (i + 1) * (m.x >= sel!.x ? 1 : -1); });
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
     <div className={`pbar${dim ? ' dim' : ''}`}>
@@ -124,7 +128,7 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${m !== sel ? ' minor' : ''}${m.lane ? ' up' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m !== sel ? ' minor' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
           {m === sel && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>

@@ -15,12 +15,12 @@ test('README images', async ({ page }) => {
   await rules(page, () => page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first().click());
   await expect(page.locator('.empty').first()).toBeVisible();
   await shot(page, '2-condition-change');
-  await page.getByRole('button', { name: 'Start over' }).click();
+  await page.getByRole('button', { name: 'New check' }).click();
   await page.getByRole('button', { name: 'Sample · no price' }).click();
   await rules(page, () => page.getByRole('dialog').getByText('wSOL', { exact: true }).click());
   await expect(page.getByTestId('asset-JUP')).toContainText("Can't tell");
   await shot(page, '3-missing-price');
-  await page.getByRole('button', { name: 'Start over' }).click();
+  await page.getByRole('button', { name: 'New check' }).click();
   await page.getByRole('button', { name: 'Try the sample' }).click();
   await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();

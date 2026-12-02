@@ -19,6 +19,13 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       const shot = (name: string, full = w === 390) => page.screenshot({ path: `${dir}/${w}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 72, fullPage: full });
       await page.goto('/?demo=1');
       await shot('01-start');
+      // 02-loading: hold the quote responses briefly so the loading state can be seen
+      await page.route('**/api/quote', async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.continue(); });
+      await page.getByRole('button', { name: 'Try the sample' }).click();
+      await page.waitForTimeout(500);
+      await shot('02-loading', false);
+      await page.unroute('**/api/quote');
+      await page.getByRole('button', { name: 'New check' }).click().catch(() => undefined);
       await sample(page);
       await shot('03-result');
       await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
@@ -32,7 +39,7 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: /let 60 seconds pass/ }).click();
       await shot('06-stale');
-      await page.getByRole('button', { name: 'Start over' }).click();
+      await page.getByRole('button', { name: 'New check' }).click();
       await page.getByRole('button', { name: 'Sample · no price' }).click();
       await expect(page.getByTestId('mode-label')).toContainText('No-price');
       await page.getByRole('button', { name: /^Rules:/ }).click();
@@ -40,7 +47,7 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       await page.getByRole('button', { name: 'Apply' }).click();
       await expect(page.getByTestId('asset-JUP')).toContainText("Can't tell");
       await shot('07-unknown');
-      await page.getByRole('button', { name: 'Start over' }).click();
+      await page.getByRole('button', { name: 'New check' }).click();
       await sample(page);
       await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
       if (w === 390) await page.waitForTimeout(400);

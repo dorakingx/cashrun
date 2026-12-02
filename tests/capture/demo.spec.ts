@@ -89,7 +89,7 @@ test('record demo', async ({ browser }) => {
 
   // s6 unknown + stale
   begin('s6-unknown');
-  await click(page, page.getByRole('button', { name: 'Start over' }), 'Start over');
+  await click(page, page.getByRole('button', { name: 'New check' }), 'Start over');
   await page.getByRole('button', { name: 'Sample · no price' }).click(); act('open price-removed sample');
   await decorate('App recording · Recorded snapshot · injected missing price');
   await page.getByRole('button', { name: /^Rules:/ }).click();
@@ -103,7 +103,7 @@ test('record demo', async ({ browser }) => {
 
   // s7 refresh
   begin('s7-refresh');
-  await page.getByRole('button', { name: 'Start over' }).click();
+  await page.getByRole('button', { name: 'New check' }).click();
   await page.getByRole('button', { name: 'Try the sample' }).click();
   await decorate('App recording · Recorded snapshot · synthetic wallet');
   await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
