@@ -228,7 +228,7 @@ export default function CashRunApp() {
   const C = snap?.usdcRaw == null ? null : BigInt(snap.usdcRaw);
   const T = parsed?.targetRaw ?? null;
   const R = plan?.R ?? null;
-  const scale = R !== null && R > 0n ? (R * 16n) / 10n : 1n; // fixed per need: the needed tick sits at 62.5 %
+  const scale = R !== null && R > 0n ? (R * 14n) / 10n : 1n; // fixed per need: the needed line sits at 71.4 %
   const rank = (st: Status) => (st === 'ok' ? 0 : st === 'unknown' || st === 'stale' ? 1 : st === 'kept' || st === 'notcompared' || st === 'nothing' ? 3 : 2);
   const list = [...rows].sort((x, y) => rank(assetStatus(x)) - rank(assetStatus(y)));
   const anyStale = rows.some((a) => assetStatus(a) === 'stale');
@@ -256,7 +256,7 @@ export default function CashRunApp() {
     const extra = sel?.mint === a.mint && selRow && !a.rows.some((r) => r.amount.toString() === sel.amount) ? [selRow] : [];
     const muted = assetStatus(a) === 'unknown';
     return [...a.rows, ...extra].map((r) => ({
-    key: r.amount.toString(), at: r.Leff ?? null, exp: r.result?.ok ? BigInt(r.result.quote.outRaw) : null, s: extra.includes(r) && r.assessment?.holding.status === 'fail' ? 'overmax' as Status : rowStatus(r), selected: sel?.mint === a.mint && sel.amount === r.amount.toString(),
+    key: r.amount.toString(), at: r.Leff ?? null, exp: r.result?.ok ? BigInt(r.result.quote.outRaw) : null, s: extra.includes(r) && r.assessment?.holding.status === 'fail' ? 'overmax' as Status : rowStatus(r) === 'short' && R !== null && r.Leff != null && (R - r.Leff) * 100n <= R ? 'almost' as Status : rowStatus(r), selected: sel?.mint === a.mint && sel.amount === r.amount.toString(),
     rep: sel?.mint === a.mint ? false : repOf(a) === r.amount.toString(),
     caption: r.Leff != null ? `≥${usd(r.Leff, 'floor', 0)}` : undefined,
     muted: muted && ['short', 'price', 'rules'].includes(rowStatus(r)),
@@ -287,7 +287,7 @@ export default function CashRunApp() {
             <div className="row nowrap">
               <span className={`mode ${mode === 'live' ? 'live' : 'rec'}`} data-testid="mode-label" title={MODE_LONG[mode]}>{mode === 'live' ? '● ' : ''}{MODE_LABEL[mode]}<span className="sr">. {MODE_LONG[mode]}</span></span>
               {demo && mode !== 'live' && <button className="iconbtn sm" onClick={() => setClockOffsetMs((o) => o + 60_000)} aria-label="Demo: let 60 seconds pass" title="Demo: +60 s"><FlaskConical size={17} aria-hidden="true" /></button>}
-              <button className="iconbtn sm" aria-label="Start over" title="Start over" onClick={startOver}><Home size={17} aria-hidden="true" /></button>
+              <button className="chipbtn" aria-label="Start over" title="Start over" onClick={startOver}><Home size={15} aria-hidden="true" /><span className="hide-xs">New check</span></button>
             </div>
           )}
         </div>
@@ -323,22 +323,22 @@ export default function CashRunApp() {
                   <div className="big" data-testid="still-needed">{plan?.status === 'usdc-unknown' ? 'USDC unknown' : R === 0n ? 'Target reached' : R != null ? <>{Rtxt}<small> USDC to go</small></> : '—'}</div>
                   <span className="sr" data-testid="available">{C === null ? 'unknown' : usdS(C, 'floor')}</span>
                 </div>
-                {C !== null && T !== null && <GoalBar have={C} target={T} add={goalAdd} tone={goalTone} addLabel={goalAdd && selAsset && goalTone !== 'stale' ? (goalTone === 'unknown' ? `≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol} · unconfirmed` : `+≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol}`) : undefined} />}
+                {C !== null && T !== null && <GoalBar have={C} target={T} add={goalAdd} tone={goalTone} addLabel={goalAdd && selAsset && goalTone !== 'stale' ? (goalTone === 'unknown' ? `? ${selAsset.symbol}` : `+≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol}`) : undefined} />}
               </section>
 
               <section className="section" aria-labelledby="ans-h">
                 <div className="section-head">
                   <h2 id="ans-h">{heading}{busy && <span className="pill-state">checking…</span>}{anyStale && !busy && <span className="pill-state stale"><Clock3 size={14} aria-hidden="true" />Old quotes</span>}</h2>
                   <div className="row nowrap">
-                    {anyStale && !busy && <button className="primary" onClick={() => recheck()}><RotateCw size={16} aria-hidden="true" /> Refresh all</button>}
+                    {anyStale && !busy && !selRow && <button className="primary" onClick={() => recheck()}><RotateCw size={16} aria-hidden="true" /> Refresh all</button>}
                     <button className="chipbtn rules-chip" onClick={openRules} aria-label={`Rules: sell at most ${share}% of each token, price gap at most ${settings.gapPct}%, slippage ${(settings.slippageBps / 100).toFixed(1)}%`} title={`Max sell ${share}% · max gap ${settings.gapPct}% · slippage ${(settings.slippageBps / 100).toFixed(1)}%`}>
-                      <SlidersHorizontal size={16} aria-hidden="true" /><span>Rules</span>{customRules && <span className="dot" title="Changed from the defaults" />}{customRules && <span className="sr"> (changed from the defaults)</span>}
+                      <SlidersHorizontal size={16} aria-hidden="true" /><span>Rules</span>{customRules && <span className="rules-changed">changed</span>}
                     </button>
                   </div>
                 </div>
                 {!busy && errs.length > 0 && <div className="error" role="alert">{errs[0]!.message} <button className="link" onClick={openRules}>Fix</button></div>}
                 {!busy && plan?.status === 'target-held' && <div className="empty"><Badge s="ok" big /> You already hold the target.</div>}
-                {list.length > 0 && R !== null && R > 0n && <div className="lane" aria-hidden="true"><span /><span /><div className="lane-bar"><span className="lane-need" style={{ left: '62.5%' }}>{Rtxt} needed</span></div></div>}
+                {list.length > 0 && R !== null && R > 0n && <div className="lane" aria-hidden="true"><span /><span /><div className="lane-bar"><span className="lane-need" style={{ left: `${100 / 1.4}%` }}>{Rtxt} needed</span></div></div>}
                 <ul className="tokens">
                   {list.map((a) => {
                     const base = busy && a.rows.some((r) => !r.result) ? 'pending' : assetStatus(a);
@@ -366,9 +366,8 @@ export default function CashRunApp() {
               {selRow && selAsset && selS && (
                 <div className={`peek${selS === 'stale' ? ' old' : ''}`}>
                   <button className="peek-main" onClick={() => setSheet(true)} aria-label={`Open the selected sale: ${STATUS[selS].word}`}>
-                    <TokenCoin mint={selAsset.mint} symbol={selAsset.symbol} size={28} /><span className="peek-amt">{selS === 'stale' ? 'last: ' : ''}{approx(selRow.amount, selAsset.decimals)} {selAsset.symbol} → <b>≥{selRow.Leff != null ? usd(selRow.Leff, 'floor', 0) : '—'}</b></span><Badge s={selS} /><ChevronUp size={18} aria-hidden="true" />
+                    <TokenCoin mint={selAsset.mint} symbol={selAsset.symbol} size={28} /><span className="peek-amt">{selS === 'stale' ? 'last: ' : ''}{approx(selRow.amount, selAsset.decimals)} {selAsset.symbol} → <b>≥{selRow.Leff != null ? usd(selRow.Leff, 'floor', 0) : '—'}</b> <span className="hint">est.</span></span><Badge s={selS} /><ChevronUp size={18} aria-hidden="true" />
                   </button>
-                  <span className="peek-credit">prices: <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></span>
                 </div>
               )}
               <div className="det-top"><div className="sheet-grab" aria-hidden="true" /><h2 id="det-h" className="sr">{selAsset ? `Selected sale: ${selAsset.symbol}` : 'Details'}</h2><button className="iconbtn sm sheet-close" onClick={() => setSheet(false)} aria-label="Close"><XIcon size={18} aria-hidden="true" /></button></div>
@@ -478,13 +477,13 @@ function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh,
     <div className="stack" data-testid="trade">
       <div className={`verdict ${STATUS[sv].tone}`} data-testid="verdict"><StatusIcon s={sv} size={22} /><span>{verdict}</span><span className="sr">. {STATUS[sv].long}. Still needed {Rt} USDC.</span></div>
       {before && <p className="change" data-testid="refresh-diff">Refreshed · was {STATUS[before.s].word}<span className="sr"> at {time(before.at)}</span></p>}
-      {overMax && before && <ShareBar before={before.pctBefore ?? 0} after={pctOf(row.amount, a.B)} cap={Number(before.cap ?? 0)} />}
+      {overMax && before && <><ShareBar before={before.pctBefore ?? 0} after={pctOf(row.amount, a.B)} cap={Number(before.cap ?? 0)} /><p className="change">{a.symbol} balance changed</p></>}
       {sv === 'unknown' && as?.price.status === 'unknown' && <p className="cause">No CoinGecko price for {a.symbol}, so the price can’t be checked.</p>}
-      <p className="estimate">Estimate · not advice · + network fee · prices by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
       <div className={`swap${stale ? ' dim' : ''}`} role="group" aria-label="Swap">
         <div className="swap-row"><span className="swap-k">You sell</span><span className="swap-v"><TokenCoin mint={a.mint} symbol={a.symbol} /><b>{approx(row.amount, a.decimals)}</b> {a.symbol}<span className="hint">{pctOf(row.amount, a.B)}% of {a.symbol}</span></span></div>
         <div className="swap-mid" aria-hidden="true"><ArrowDown size={18} /></div>
         <div className="swap-row"><span className="swap-k">You get</span><span className="swap-v"><UsdcCoin /><b>{row.Leff != null ? `≥ ${usd(row.Leff, 'floor')}` : '—'}</b> USDC<span className="hint">{q ? `≈ ${usd(BigInt(q.outRaw))}` : row.result && !row.result.ok ? FAILURE_TEXT[row.result.code] ?? row.result.message : 'no quote'}</span></span></div>
+        <p className="estimate" title="Quote only — not a trade and not advice. Solana network fees are not included.">Estimate · + network fee · not advice</p>
       </div>
       {as && !overMax && (
         <ul className="tri" aria-label="Checks">
@@ -493,8 +492,8 @@ function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh,
         </ul>
       )}
       <div className="row between nowrap">
-        {overMax ? <span className="hint">Your balance changed, so this amount is above your max.</span> : <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null && age <= FRESH_LIMIT_S.quote ? `${age}s` : age !== null ? 'old' : ''}</span>}
-        {overMax ? <button className="primary" onClick={onFit} disabled={busy}>Show amounts within max</button> : !listStale && <button className="primary" onClick={onRefresh} disabled={busy} aria-label="Refresh this quote"><RotateCw size={16} aria-hidden="true" /> Refresh</button>}
+        {overMax ? <span /> : <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null && age <= FRESH_LIMIT_S.quote ? `Quote ${age}s` : age !== null ? 'Quote old' : ''}</span>}
+        {overMax ? <button className="primary" onClick={onFit} disabled={busy}>Fit to max</button> : listStale ? <button className="primary" onClick={onRefresh} disabled={busy}><RotateCw size={16} aria-hidden="true" /> Refresh all</button> : <button className="primary" onClick={onRefresh} disabled={busy} aria-label="Refresh this quote"><RotateCw size={16} aria-hidden="true" /> Refresh</button>}
       </div>
       <details className="numbers">
         <summary><Info size={15} aria-hidden="true" /> Details</summary>

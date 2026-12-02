@@ -354,3 +354,23 @@ dialog.rules .seg { background: var(--bg); }
 .token.old .mk-cap, .token.old .tk-sub { color: var(--muted); }
 .token.old .pbar { filter: none; } .token.old .pbar .mk, .token.old .pbar-fill { opacity: .7; }
 @media (max-width: 900px) { main { padding-bottom: 220px; } }
+/* v3.9: compact bar — lane above (minor markers), track, label below; same height everywhere */
+.pbar { height: 64px; }
+.pbar-track { top: 28px; }
+.mk { top: 19px; }
+.mk.minor { width: 24px; height: 24px; margin-left: -12px; top: 21px; background: transparent !important; border: 0; box-shadow: none; }
+.mk.minor::before { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--surface); }
+.mk.minor.ok::before { background: var(--ok); } .mk.minor.bad::before { background: var(--bad); } .mk.minor.warn::before { background: var(--warn); }
+.mk.minor.unknown::before { background: var(--surface); border: 2px dashed var(--unknown); } .mk.minor.stale::before { background: var(--surface); border: 2px dashed var(--stale); }
+.mk.minor.muted::before { background: var(--surface); border: 2px solid var(--bad); }
+.mk.minor svg { display: none; }
+.mk.up { top: -2px; }
+.mk-cap { top: 30px; font-size: 13px; }
+.pbar-need { top: 12px; bottom: 12px; z-index: 1; width: 0; border-left: 2px dashed var(--ink); background: none; box-shadow: none; }
+.lane { height: 18px; }
+.rules-changed { font-size: 13px; color: var(--muted); background: var(--idle-soft); border-radius: 999px; padding: 0 8px; }
+.estimate { margin: 4px 0 0; }
+.fresh { font-size: 13px; }
+.goal-add-lbl { font-size: 13px; }
+@media (prefers-color-scheme: dark) { .coin { filter: brightness(1.2); } }
+@media (max-width: 380px) { .hide-xs { display: none; } }

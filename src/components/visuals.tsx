@@ -61,14 +61,14 @@ export const usd = (raw: bigint, mode: keyof typeof RM = 'round', dp = 2) => {
 
 function hue(mint: string): number { let h = 0; for (let i = 0; i < mint.length; i++) h = (h * 31 + mint.charCodeAt(i)) % 360; return h; }
 
-const PALETTE: Record<string, string> = { JUP: '#0f8f7e', JTO: '#2f5d3a', BONK: '#d9822b', wSOL: '#6c3fc4', PYTH: '#7a3db8', WIF: '#a8743a', RAY: '#3657c9', W: '#222' };
+const PALETTE: Record<string, string> = { JUP: '#0f8f7e', JTO: '#3f7a4c', BONK: '#c96f1c', wSOL: '#6c3fc4', PYTH: '#7a3db8', WIF: '#a8743a', RAY: '#3657c9', W: '#222' };
 export function TokenCoin({ mint, symbol, size = 36 }: { mint: string; symbol: string; size?: number }) {
   const fill = PALETTE[symbol] ?? `hsl(${hue(mint)} 55% 42%)`;
   const label = symbol.replace(/[^A-Za-z]/g, '').slice(0, 2).replace(/^(.)(.)$/, (_, a: string, b: string) => a.toUpperCase() + b.toLowerCase()) || '?';
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="coin">
       <circle cx="20" cy="20" r="20" fill={fill} />
-      <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="1.5" />
+      <circle cx="20" cy="20" r="19" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="1.5" />
       <text x="20" y="25.5" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="-apple-system, sans-serif">{label}</text>
     </svg>
   );
@@ -110,9 +110,11 @@ export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: St
 export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { markers: Marker[]; need: bigint | null; scale: bigint; onPick: (k: string) => void; dim?: boolean }) {
   const p = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(scale > 0n ? scale : 1n, 0)).mul(100).toNumber()));
   const placed = markers.filter((m) => m.at !== null).map((m) => ({ ...m, x: p(m.at!), lane: 0 })).sort((a, b) => a.x - b.x);
-  const GAP = 6; // closer than this → stack the next marker below instead of moving it sideways (x stays exact)
-  for (let i = 1; i < placed.length; i++) if (placed[i]!.x - placed[i - 1]!.x < GAP) placed[i]!.lane = placed[i - 1]!.lane === 0 ? 1 : 0;
   const sel = placed.find((m) => m.selected) ?? placed.find((m) => m.rep) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
+  // the shown (selected/representative) marker always sits on the bar with its label below; any other marker
+  // that would collide with it moves to the lane above, so no label is ever covered and x stays exact
+  const GAP = 6;
+  for (const m of placed) if (m !== sel && sel && Math.abs(m.x - sel.x) < GAP) m.lane = 1;
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
     <div className={`pbar${dim ? ' dim' : ''}`}>
@@ -122,9 +124,9 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${!m.selected && !m.rep ? ' minor' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%`, top: m.lane ? 0 : undefined }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${m !== sel ? ' minor' : ''}${m.lane ? ' up' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
-          {(m.selected || m.rep || m.muted) && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
+          {m === sel && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>
       ))}
     </div>
