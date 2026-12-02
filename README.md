@@ -52,10 +52,14 @@ result screen, widths 320/390/768/1440). Live smoke: `npm run smoke:live` (print
 6. **Refresh this quote** re-reads USDC, the token balance and the reference price, recomputes R and
    q_max, and re-quotes the same amount only if it still fits — otherwise it says why it no longer applies.
 
-On screen this is a picture, not a table: a bar from what you have to the target, one card per token with
-dots on its sell track (✓ meets, ✕ does not, dashed ? can't tell, ↻ stale), a shared-scale bar of "at least –
-estimate" USDC against what is needed, and the selected sale drawn as token → USDC with three checks.
-Exact values, sources and times are one tap away under "Numbers & sources".
+On screen it is a picture, not a table (patterns from Wise, Uniswap, Monzo and Apple's HIG; see
+docs/ui-iterations.md):
+- a **goal bar** from what you hold to the 🏁 target, with the selected sale drawn on it (solid = at least, light = estimate);
+- one **row per token**: a status badge (icon + 1–2 words: Meets rules · Too small · Price too low · Can't tell · Old quote ·
+  Kept · Skipped) and a bar of "USDC you get at least" with a dot per checked amount and a tick at what is needed;
+- a **You sell → You get** card for the selected dot with three check tiles (Rules · Target · Fair price) and a freshness ring;
+- rules behind one gear button (max sell %, max gap vs CoinGecko, slippage, tokens to keep);
+- exact values, sources, times and limits one tap away under "Numbers & sources".
 
 ![Rule change: with a 0.5 % gap limit JUP no longer qualifies — same tokens, different answer](docs/images/2-condition-change.png)
 

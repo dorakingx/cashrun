@@ -59,7 +59,7 @@ test('refresh invalidates an amount above the new limit', async ({ page }) => {
   await token(page, 'JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();
   const diff = page.getByTestId('refresh-diff');
-  await expect(diff).toContainText('Invalidated');
+  await expect(diff).toContainText('was');
   await expect(page.getByTestId('verdict')).toContainText('Over your 50% limit');
   await expect(page.getByTestId('still-needed')).toContainText('360.00');
 });

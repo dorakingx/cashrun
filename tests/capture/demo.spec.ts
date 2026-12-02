@@ -1,6 +1,7 @@
 // Records the demo from the production build at 1920x1080 (recording context only adds: zoom,
 // a top-right mode label and a cursor dot — none of this is in the product code).
 import { test, expect, type Page } from '@playwright/test';
+export type { Page };
 import fs from 'node:fs';
 import scenes from '../../docs/demo-scenes.json';
 
@@ -45,72 +46,70 @@ test('record demo', async ({ browser }) => {
 
   // s2 open sample
   begin('s2-open');
-  await page.goto('/'); await decorate('App recording · Recorded snapshot · synthetic wallet');
+  await page.goto('/?demo=1'); await decorate('App recording · Recorded snapshot · synthetic wallet');
   await pause(2500);
-  await click(page, page.getByRole('button', { name: 'Open sample' }), 'Open sample');
-  await expect(page.getByTestId('still-needed')).toHaveText('375.00 USDC to go');
+  await page.getByLabel('Target in USDC').hover(); await pause(2000);
+  await click(page, page.getByRole('button', { name: 'Try the sample' }), 'Try the sample');
+  await expect(page.getByTestId('still-needed')).toContainText('375.00');
   await page.getByTestId('still-needed').hover(); act('point at USDC to go');
   await fill('s2-open');
 
   // s3 rules + compare
   begin('s3-compare');
-  await page.getByLabel('Your rules').hover(); await pause(6000);
-  await click(page, page.getByRole('button', { name: 'Compare options' }), 'Compare options');
-  await expect(page.getByTestId('asset-JUP')).toContainText('Quote meets your conditions');
+  await page.getByRole('button', { name: /^Rules:/ }).hover(); await pause(3000);
+  await click(page, page.getByRole('button', { name: /^Rules:/ }), 'open rules');
+  await pause(6000);
+  await page.keyboard.press('Escape'); act('close rules');
   await page.getByTestId('asset-JUP').hover();
   await fill('s3-compare');
 
   // s4 reasons + select
   begin('s4-reasons');
-  await page.getByTestId('asset-JUP').locator('.track-wrap').hover(); act('point at JUP dots'); await pause(5000);
+  await page.getByTestId('asset-JUP').locator('.pbar').hover(); act('point at JUP markers'); await pause(5000);
   await page.getByTestId('asset-wSOL').hover(); await pause(3500);
-  await page.getByTestId('asset-JTO').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JTO').hover(); await pause(2500);
-  await page.getByTestId('asset-JUP').scrollIntoViewIfNeeded();
-  await click(page, page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: meets/ }).first(), 'tap first green JUP dot');
-  await expect(page.getByTestId('trade')).toContainText('Quote meets your conditions');
-  await page.getByTestId('trade').locator('.trade').hover(); await pause(5000);
-  await page.getByTestId('trade').locator('.checks').hover();
+  await page.getByTestId('asset-JTO').hover(); await pause(2500);
+  await click(page, page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).first(), 'select first JUP marker');
+  await page.getByTestId('trade').locator('.swap').hover(); await pause(5000);
+  await page.getByTestId('trade').locator('.tri').hover();
   await fill('s4-reasons');
 
   // s5 rule change
   begin('s5-change');
-  await click(page, page.getByRole('button', { name: 'Edit rules' }), 'Edit rules');
-  const gap = page.getByLabel('Max price gap vs CoinGecko (%)');
-  await gap.hover(); await gap.fill('0.5'); act('gap 2 → 0.5');
-  await click(page, page.getByRole('button', { name: 'Done' }), 'Done');
-  await click(page, page.getByRole('button', { name: 'Compare options' }), 'Compare options');
-  await expect(page.getByTestId('asset-JUP')).toContainText('No match among the checked amounts');
+  await click(page, page.getByRole('button', { name: /^Rules:/ }), 'open rules');
+  await click(page, page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first(), 'gap 0.5%');
+  await click(page, page.getByRole('dialog').getByRole('button', { name: 'Apply' }), 'Apply');
+  await expect(page.getByRole('heading', { name: /None reach/ })).toBeVisible();
   await page.getByTestId('asset-JUP').hover(); await pause(5000);
-  await page.getByRole('button', { name: 'Edit rules' }).click(); await gap.fill('2'); await page.getByRole('button', { name: 'Done' }).click(); act('gap back to 2');
-  await click(page, page.getByRole('checkbox', { name: 'Keep all JUP (do not sell)' }), 'Keep all JUP');
-  await click(page, page.getByRole('button', { name: 'Compare options' }), 'Compare options');
-  await page.getByTestId('asset-BONK').scrollIntoViewIfNeeded(); await page.getByTestId('asset-BONK').hover();
+  await page.getByRole('button', { name: /^Rules:/ }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '2%' }).click();
+  await click(page, page.getByRole('dialog').getByText('JUP', { exact: true }), 'keep JUP');
+  await click(page, page.getByRole('dialog').getByRole('button', { name: 'Apply' }), 'Apply');
+  await page.getByTestId('asset-BONK').hover();
   await fill('s5-change');
 
   // s6 unknown + stale
   begin('s6-unknown');
-  await page.getByRole('button', { name: 'Start over' }).scrollIntoViewIfNeeded();
   await click(page, page.getByRole('button', { name: 'Start over' }), 'Start over');
-  await page.getByRole('button', { name: 'Sample with a missing price (injected)' }).click(); act('open injected sample');
+  await page.getByRole('button', { name: 'Sample · no price' }).click(); act('open price-removed sample');
   await decorate('App recording · Recorded snapshot · injected missing price');
-  await page.getByRole('checkbox', { name: 'Keep all wSOL (do not sell)' }).click();
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(page.getByTestId('asset-JUP')).toContainText('Not enough data to assess');
-  await page.getByTestId('asset-JUP').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JUP').hover(); await pause(6000);
-  await click(page, page.getByRole('button', { name: /Let 60 s pass/ }), 'advance recording clock 60 s');
-  await page.getByTestId('asset-JTO').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JTO').hover();
+  await page.getByRole('button', { name: /^Rules:/ }).click();
+  await page.getByRole('dialog').getByText('wSOL', { exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByTestId('asset-JUP')).toContainText("Can't tell");
+  await page.getByTestId('asset-JUP').hover(); await pause(6000);
+  await click(page, page.getByRole('button', { name: /let 60 seconds pass/ }), 'advance recording clock 60 s');
+  await page.getByRole('heading', { name: 'Quotes expired' }).hover();
   await fill('s6-unknown');
 
   // s7 refresh
   begin('s7-refresh');
   await page.getByRole('button', { name: 'Start over' }).click();
-  await page.getByRole('button', { name: 'Open sample' }).click();
+  await page.getByRole('button', { name: 'Try the sample' }).click();
   await decorate('App recording · Recorded snapshot · synthetic wallet');
-  await page.getByRole('button', { name: 'Compare options' }).click();
-  await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: meets/ }).nth(1).click();
+  await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
   await click(page, page.getByRole('button', { name: 'Refresh this quote' }), 'Refresh this quote');
-  await expect(page.getByTestId('refresh-diff')).toContainText('Invalidated');
-  await page.getByTestId('refresh-diff').scrollIntoViewIfNeeded(); await page.getByTestId('refresh-diff').hover();
+  await expect(page.getByTestId('verdict')).toContainText('Over your');
+  await page.getByTestId('verdict').hover();
   await fill('s7-refresh');
 
   // s8 data map

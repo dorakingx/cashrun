@@ -199,8 +199,10 @@ export default function CashRunApp() {
       setSnap(h.snapshot); setPrices(pm); setPhase(nextPhase); setClockOffsetMs(0);
       setBefore({ s: s0, at: new Date().toISOString(), invalid: out.state === 'invalidated', limitPct: share,
         outcome: out.state === 'invalidated' ? `Over your ${share}% limit now` : out.state === 'target-held' ? 'Target already held' : out.state === 'input-error' ? 'Rule no longer fits' : failure ?? 'Re-quoted' });
-      setBusy(null);
       setAnnounce('Refreshed.');
+      // re-check the whole list against the new balances, keeping the refresh result visible
+      const kept = new Map(quotes);
+      void run(mode, snap.owner, settings, nextPhase, kept, true);
     } catch (e) { if ((e as Error).name !== 'AbortError') setLoadError((e as Error).message); setBusy(null); }
   };
 
@@ -240,7 +242,7 @@ export default function CashRunApp() {
             <div className="row nowrap">
               <span className={`mode ${mode === 'live' ? 'live' : 'rec'}`} data-testid="mode-label" title={MODE_LONG[mode]}>{mode === 'live' ? '● ' : ''}{MODE_LABEL[mode]}<span className="sr">. {MODE_LONG[mode]}</span></span>
               {demo && mode !== 'live' && <button className="chipbtn" onClick={() => setClockOffsetMs((o) => o + 60_000)} aria-label="Demo: let 60 seconds pass">+60 s</button>}
-              <button className="iconbtn" aria-label="Start over" title="Start over" onClick={() => { cancelRun(); setSnap(null); setQuotes(new Map()); setSel(null); setBefore(null); setBusy(null); setSheet(false); }}><Home size={18} aria-hidden="true" /></button>
+              <button className="iconbtn" aria-label="Start over" title="Start over" onClick={() => { cancelRun(); setSnap(null); setQuotes(new Map()); setSel(null); setBefore(null); setBusy(null); setSheet(false); setSettings(DEFAULT_SETTINGS); setShare(DEFAULT_RULE.maxSharePct); }}><Home size={18} aria-hidden="true" /></button>
             </div>
           )}
         </div>
@@ -417,7 +419,7 @@ function Detail({ a, row, s, R, T, G, prices, snap, nowMs, busy, before, onRefre
           <li className={tone(as.price.status)} title={as.price.reason}><Scale size={22} aria-hidden="true" /><span><StatusIcon s={ic(as.price.status)} size={12} /> {as.gMinimum ? `−${gapPct(as.gMinimum)}` : 'Price'}</span><span className="sr">: {as.price.status}. Gap on the minimum vs CoinGecko {gapPct(as.gMinimum)}, limit {G ? `${G.mul(100).toFixed(2)}%` : '?'}</span></li>
         </ul>
       )}
-      {before && <div className="after" data-testid="refresh-diff"><Badge s={before.s} /><span aria-hidden="true">→</span>{before.invalid ? <span className="badge bad"><StatusIcon s="rules" size={14} />Invalidated</span> : <Badge s={s} />}<span className="hint">{time(before.at)}</span></div>}
+      {before && <div className="after" data-testid="refresh-diff"><span className="hint">Refreshed {time(before.at)} · was</span><Badge s={before.s} />{before.invalid && <span className="sr">Invalidated: now above your limit.</span>}</div>}
       <div className="row between nowrap">
         <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null ? (age > FRESH_LIMIT_S.quote ? 'old' : `${age}s`) : ''}</span>
         {rate && <span className="rate">1 {a.symbol} ≈ {rate.toSignificantDigits(4).toString()}</span>}
