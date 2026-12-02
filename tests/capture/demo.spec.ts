@@ -98,7 +98,7 @@ test('record demo', async ({ browser }) => {
   await expect(page.getByTestId('asset-JUP')).toContainText("Can't tell");
   await page.getByTestId('asset-JUP').hover(); await pause(6000);
   await click(page, page.getByRole('button', { name: /let 60 seconds pass/ }), 'advance recording clock 60 s');
-  await page.getByRole('heading', { name: 'Old quotes' }).hover();
+  await page.getByText('Old quotes', { exact: true }).hover();
   await fill('s6-unknown');
 
   // s7 refresh

@@ -6,12 +6,12 @@ import { rawToDecimal } from '@/domain/amounts';
 import { USDC_DECIMALS } from '@/domain/assets';
 
 export type Status = 'ok' | 'overmax' | 'almost' | 'short' | 'price' | 'rules' | 'unknown' | 'stale' | 'kept' | 'notcompared' | 'nothing' | 'fix' | 'pending' | 'failed';
-export type Tone = 'ok' | 'bad' | 'unknown' | 'stale' | 'idle';
+export type Tone = 'ok' | 'bad' | 'unknown' | 'stale' | 'idle' | 'warn';
 
 export const STATUS: Record<Status, { word: string; long: string; tone: Tone }> = {
   ok: { word: 'Covers it', long: 'Quote meets your conditions', tone: 'ok' },
-  overmax: { word: 'Over max', long: 'Over your max sell: this amount breaks your holding rule now', tone: 'stale' },
-  almost: { word: 'Almost', long: 'No match among the checked amounts: the minimum is just below what is still needed', tone: 'stale' },
+  overmax: { word: 'Over max', long: 'Over your max sell: this amount breaks your holding rule now', tone: 'warn' },
+  almost: { word: 'Almost', long: 'No match among the checked amounts: the minimum is just below what is still needed', tone: 'warn' },
   short: { word: 'Too small', long: 'No match among the checked amounts: the minimum is below what is still needed', tone: 'bad' },
   price: { word: 'Price too low', long: 'No match among the checked amounts: the gap to the CoinGecko price is above your limit', tone: 'bad' },
   rules: { word: 'Breaks rules', long: 'No match among the checked amounts: the amount breaks your holding rules', tone: 'bad' },
@@ -113,17 +113,16 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
   const GAP = 6; // closer than this → stack the next marker below instead of moving it sideways (x stays exact)
   for (let i = 1; i < placed.length; i++) if (placed[i]!.x - placed[i - 1]!.x < GAP) placed[i]!.lane = placed[i - 1]!.lane === 0 ? 1 : 0;
   const sel = placed.find((m) => m.selected) ?? placed.find((m) => m.rep) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
-  const stacked = placed.some((m) => m.lane);
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
-    <div className={`pbar${dim ? ' dim' : ''}${stacked ? ' stacked' : ''}`}>
+    <div className={`pbar${dim ? ' dim' : ''}`}>
       <div className="pbar-track" aria-hidden="true">
         {sel && p(sel.at!) >= 4 && <div className={`pbar-fill ${t}`} style={{ width: `${p(sel.at!)}%` }} />}
         {sel && sel.exp !== null && <div className={`pbar-est ${t}`} style={{ left: `${p(sel.at!)}%`, width: `${Math.max(0.5, p(sel.exp) - p(sel.at!))}%` }} />}
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${!m.selected && !m.rep ? ' minor' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%`, top: m.lane ? 30 : undefined }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${!m.selected && !m.rep ? ' minor' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%`, top: m.lane ? 0 : undefined }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
           {(m.selected || m.rep || m.muted) && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>

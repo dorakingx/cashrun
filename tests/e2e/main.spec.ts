@@ -73,7 +73,7 @@ test('stale quotes lose their pass', async ({ page }) => {
   await page.getByRole('button', { name: 'Try the sample' }).click();
   await expect(token(page, 'JUP')).toContainText('Covers it');
   await page.getByRole('button', { name: /let 60 seconds pass/ }).click();
-  await expect(page.getByRole('heading', { name: 'Old quotes' })).toBeVisible();
+  await expect(page.getByText('Old quotes', { exact: true })).toBeVisible();
   await expect(token(page, 'JUP')).toContainText('Old quote');
   await expect(token(page, 'JUP').locator('.mk.ok')).toHaveCount(0); // no current pass mark on old data
   await expect(token(page, 'JUP').locator('.tk-status.ok')).toHaveCount(0);

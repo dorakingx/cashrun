@@ -244,7 +244,7 @@ export default function CashRunApp() {
   const Rtxt = R !== null ? usdS(R, 'ceil') : '';
   const firstSym = first?.a.symbol ?? '';
   const couldCover = rows.filter((a) => assetStatus(a) === 'unknown' && R !== null && a.rows.some((r) => r.Leff != null && r.Leff >= R));
-  const heading = busy ? 'Checking' : anyStale ? 'Old quotes' : 'Your tokens';
+  const heading = 'Your tokens';
   void firstSym;
   const noneWork = !busy && !anyStale && nWays === 0 && couldCover.length === 0 && rows.length > 0 && plan?.status === 'needs-usdc';
   const rulesBlock = rows.some((a) => ['short', 'price', 'rules', 'nothing'].includes(assetStatus(a)));
@@ -269,11 +269,11 @@ export default function CashRunApp() {
     const show = selHere ?? best;
     if (s === 'ok' && show) return selHere ? '' : `${approx(show.amount, a.decimals)} ${a.symbol}`;
     if (s === 'overmax') return `${pctOf(BigInt(sel!.amount), a.B)}% · max ${share}%`;
-    if (s === 'short' || s === 'almost') { const m = [...a.rows].reverse().find((r) => r.Leff != null); return m && R !== null ? `${usdS(R - m.Leff!, 'ceil')} short` : ''; }
+    if (s === 'short' || s === 'almost') { const m = [...a.rows].reverse().find((r) => r.Leff != null); return m && R !== null ? `≈${usd(R - m.Leff!, 'ceil', 0)} short` : ''; }
     if (s === 'price') return `gap over ${settings.gapPct}%`;
-    if (s === 'unknown') return a.rows.some((r) => r.assessment?.price.status === 'unknown') ? 'no ref price' : 'data incomplete';
+    if (s === 'unknown') return a.rows.some((r) => r.assessment?.price.status === 'unknown') ? 'no CoinGecko price' : 'data incomplete';
     if (s === 'failed') { const f = a.rows.find((r) => r.result && !r.result.ok)?.result; return f && !f.ok && f.code === 'no-route' ? 'no route' : ''; }
-    if (s === 'notcompared') return 'only 3 checked';
+    if (s === 'notcompared') return 'limit 3 per run';
     return '';
   };
 
@@ -323,12 +323,12 @@ export default function CashRunApp() {
                   <div className="big" data-testid="still-needed">{plan?.status === 'usdc-unknown' ? 'USDC unknown' : R === 0n ? 'Target reached' : R != null ? <>{Rtxt}<small> USDC to go</small></> : '—'}</div>
                   <span className="sr" data-testid="available">{C === null ? 'unknown' : usdS(C, 'floor')}</span>
                 </div>
-                {C !== null && T !== null && <GoalBar have={C} target={T} add={goalAdd} tone={goalTone} addLabel={goalAdd && selAsset && goalTone !== 'stale' ? `+≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol}` : undefined} />}
+                {C !== null && T !== null && <GoalBar have={C} target={T} add={goalAdd} tone={goalTone} addLabel={goalAdd && selAsset && goalTone !== 'stale' ? (goalTone === 'unknown' ? `≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol} · unconfirmed` : `+≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol}`) : undefined} />}
               </section>
 
               <section className="section" aria-labelledby="ans-h">
                 <div className="section-head">
-                  <h2 id="ans-h" className={anyStale && !busy ? 'stale-h' : ''}>{anyStale && !busy && <Clock3 size={20} aria-hidden="true" />}{heading}</h2>
+                  <h2 id="ans-h">{heading}{busy && <span className="pill-state">checking…</span>}{anyStale && !busy && <span className="pill-state stale"><Clock3 size={14} aria-hidden="true" />Old quotes</span>}</h2>
                   <div className="row nowrap">
                     {anyStale && !busy && <button className="primary" onClick={() => recheck()}><RotateCw size={16} aria-hidden="true" /> Refresh all</button>}
                     <button className="chipbtn rules-chip" onClick={openRules} aria-label={`Rules: sell at most ${share}% of each token, price gap at most ${settings.gapPct}%, slippage ${(settings.slippageBps / 100).toFixed(1)}%`} title={`Max sell ${share}% · max gap ${settings.gapPct}% · slippage ${(settings.slippageBps / 100).toFixed(1)}%`}>
@@ -351,7 +351,7 @@ export default function CashRunApp() {
                     const sub = was ? `last: ${STATUS[was].word}` : subFor(showRow, shown);
                     return (
                     <li key={a.mint} className={`token ${STATUS[shown].tone}${now === 'stale' ? ' old' : ''}${sel?.mint === a.mint ? ' sel' : ''}`} data-testid={`asset-${a.symbol}`}>
-                      <span className="tk-coin"><TokenCoin mint={a.mint} symbol={a.symbol} size={32} />{now === 'stale' && <span className="clock-badge" aria-hidden="true"><Clock3 size={12} /></span>}</span>
+                      <span className="tk-coin"><TokenCoin mint={a.mint} symbol={a.symbol} size={32} /></span>
                       <span className="tk-name"><b>{a.symbol}</b><span className={`tk-status ${STATUS[shown].tone}`} title={STATUS[shown].long}><StatusIcon s={shown} size={13} />{STATUS[shown].word}{sub ? <span className="tk-sub"> · {sub}</span> : null}<span className="sr">. {now === 'stale' ? `Old quote; this was the result at ${time(new Date(quoteTime ?? 0).toISOString())}. ` : ''}{STATUS[shown].long}</span></span></span>
                       <div className="tk-bar">{now === 'pending' ? <div className="shimmer" aria-hidden="true" /> : showRow.rows.some((r) => r.result) ? <ProceedsBar markers={was ? markersFor(showRow).map((m) => ({ ...m, s: 'stale' as Status, label: `${m.label} (old quote)` })) : markersFor(showRow)} need={R} scale={scale} onPick={(k) => pick(a.mint, BigInt(k))} dim={now === 'stale'} /> : null}</div>
                     </li>
@@ -373,7 +373,7 @@ export default function CashRunApp() {
               )}
               <div className="det-top"><div className="sheet-grab" aria-hidden="true" /><h2 id="det-h" className="sr">{selAsset ? `Selected sale: ${selAsset.symbol}` : 'Details'}</h2><button className="iconbtn sm sheet-close" onClick={() => setSheet(false)} aria-label="Close"><XIcon size={18} aria-hidden="true" /></button></div>
               {selRow && selAsset ? (
-                <Detail a={selAsset} row={selRow} s={selS!} R={R} G={parsed?.G ?? null} prices={prices} snap={snap} nowMs={nowMs} busy={!!busy} before={before} onRefresh={() => (anyStale ? recheck() : void refresh())} mode={mode} notUsed={notUsed} stale={anyStale} />
+                <Detail a={selAsset} row={selRow} s={selS!} R={R} G={parsed?.G ?? null} prices={prices} snap={snap} nowMs={nowMs} busy={!!busy} before={before} onRefresh={() => (anyStale ? recheck() : void refresh())} onFit={() => { setBefore(null); setSel(null); }} mode={mode} notUsed={notUsed} stale={anyStale} />
               ) : busy ? (
                 <div className="shimmer tall" role="status" aria-label="Checking" />
               ) : noneWork ? (
@@ -456,9 +456,9 @@ function About({ snap, mode, notUsed, bare = false }: { snap: BalanceSnapshot; m
   return <details className="numbers"><summary><Info size={15} aria-hidden="true" /> Details</summary>{items}</details>;
 }
 
-function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh, mode, notUsed, stale: listStale }: {
+function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh, onFit, mode, notUsed, stale: listStale }: {
   a: { mint: string; symbol: string; decimals: number; B: bigint; qMax: bigint | null }; row: AmountRow; s: Status; R: bigint | null; G: Decimal | null;
-  prices: Map<string, ReferencePrice>; snap: BalanceSnapshot; nowMs: number; busy: boolean; before: Before | null; onRefresh: () => void; mode: Mode; notUsed: AssetHolding[]; stale: boolean;
+  prices: Map<string, ReferencePrice>; snap: BalanceSnapshot; nowMs: number; busy: boolean; before: Before | null; onRefresh: () => void; onFit: () => void; mode: Mode; notUsed: AssetHolding[]; stale: boolean;
 }) {
   const q = row.result?.ok ? row.result.quote : null;
   const as = row.assessment;
@@ -477,26 +477,25 @@ function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh,
   return (
     <div className="stack" data-testid="trade">
       <div className={`verdict ${STATUS[sv].tone}`} data-testid="verdict"><StatusIcon s={sv} size={22} /><span>{verdict}</span><span className="sr">. {STATUS[sv].long}. Still needed {Rt} USDC.</span></div>
-      {before && <div className="vs" data-testid="refresh-diff"><Badge s={before.s} /><span aria-hidden="true">→</span><Badge s={sv} /><span className="sr">after refresh at {time(before.at)}</span></div>}
+      {before && <p className="change" data-testid="refresh-diff">Refreshed · was {STATUS[before.s].word}<span className="sr"> at {time(before.at)}</span></p>}
       {overMax && before && <ShareBar before={before.pctBefore ?? 0} after={pctOf(row.amount, a.B)} cap={Number(before.cap ?? 0)} />}
       {sv === 'unknown' && as?.price.status === 'unknown' && <p className="cause">No CoinGecko price for {a.symbol}, so the price can’t be checked.</p>}
-      <p className="estimate">Estimate · not advice</p>
+      <p className="estimate">Estimate · not advice · + network fee · prices by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
       <div className={`swap${stale ? ' dim' : ''}`} role="group" aria-label="Swap">
         <div className="swap-row"><span className="swap-k">You sell</span><span className="swap-v"><TokenCoin mint={a.mint} symbol={a.symbol} /><b>{approx(row.amount, a.decimals)}</b> {a.symbol}<span className="hint">{pctOf(row.amount, a.B)}% of {a.symbol}</span></span></div>
         <div className="swap-mid" aria-hidden="true"><ArrowDown size={18} /></div>
         <div className="swap-row"><span className="swap-k">You get</span><span className="swap-v"><UsdcCoin /><b>{row.Leff != null ? `≥ ${usd(row.Leff, 'floor')}` : '—'}</b> USDC<span className="hint">{q ? `≈ ${usd(BigInt(q.outRaw))}` : row.result && !row.result.ok ? FAILURE_TEXT[row.result.code] ?? row.result.message : 'no quote'}</span></span></div>
       </div>
-      {as && (
+      {as && !overMax && (
         <ul className="tri" aria-label="Checks">
           <li className={stale ? 'idle' : overMax ? 'stale' : tone(as.holding.status)} title={as.holding.reason}><ShieldCheck size={18} aria-hidden="true" /><span>{stale ? 'was in rules' : as.holding.status === 'pass' ? 'In rules' : 'Over max'}</span><span className="sr">: {as.holding.status}. {as.holding.reason}</span></li>
           <li className={stale ? 'idle' : tone(as.price.status)} title={as.price.reason}><Scale size={18} aria-hidden="true" /><span>{as.gMinimum ? `${stale ? 'was ' : ''}−${gapPct(as.gMinimum)} vs CoinGecko` : 'No CoinGecko price'}</span><span className="sr">: {as.price.status}. Gap on the minimum vs CoinGecko {gapPct(as.gMinimum)}, limit {G ? `${G.mul(100).toFixed(2)}%` : '?'}</span></li>
         </ul>
       )}
       <div className="row between nowrap">
-        <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{overMax ? 'quote not refreshed (over max)' : <>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null && age <= FRESH_LIMIT_S.quote ? `${age}s` : age !== null ? 'old' : ''}</>}</span>
-        <button className={listStale ? 'ghost' : 'primary'} onClick={onRefresh} disabled={busy} aria-label="Refresh this quote"><RotateCw size={16} aria-hidden="true" /> Refresh</button>
+        {overMax ? <span className="hint">Your balance changed, so this amount is above your max.</span> : <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null && age <= FRESH_LIMIT_S.quote ? `${age}s` : age !== null ? 'old' : ''}</span>}
+        {overMax ? <button className="primary" onClick={onFit} disabled={busy}>Show amounts within max</button> : !listStale && <button className="primary" onClick={onRefresh} disabled={busy} aria-label="Refresh this quote"><RotateCw size={16} aria-hidden="true" /> Refresh</button>}
       </div>
-      <p className="limits" title="This is a quote, not a trade. Solana network, priority and rent fees are not included and are not determined in quote-only mode."><Info size={14} aria-hidden="true" /> + network fee</p>
       <details className="numbers">
         <summary><Info size={15} aria-hidden="true" /> Details</summary>
         <dl className="kv">

@@ -333,3 +333,24 @@ dialog.rules .seg { background: var(--bg); }
 @media (max-width: 900px) { .detail:not(.open) .peek { flex-direction: column; align-items: stretch; padding: 0; min-height: 0; } }
 .pbar-need { z-index: 3; width: 2px; margin-left: -1px; top: -10px; bottom: -10px; background: var(--ink); box-shadow: 0 0 0 1px var(--surface); }
 .pbar.stacked .pbar-need { bottom: 12px; }
+/* v3.8: fixed bar geometry — stacked markers above the track, labels below, same height in every state */
+.pbar { height: 80px; }
+.pbar-track { top: 37px; }
+.mk { top: 28px; } .mk.minor { top: 30px; }
+.mk-cap { top: 30px; }
+.pbar-need { top: 22px; bottom: 22px; z-index: 1; width: 2px; box-shadow: none; }
+.pbar.stacked { height: 80px; }
+.change { font-size: 13px; color: var(--muted); margin: -8px 0 0; }
+.changed { color: var(--muted); background: var(--idle-soft); border-radius: 999px; padding: 0 8px; font-weight: 650; }
+.pill-state { margin-left: 10px; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--idle-soft); color: var(--idle); vertical-align: middle; display: inline-flex; align-items: center; gap: 4px; }
+.pill-state.stale { background: var(--idle-soft); color: var(--ink); }
+/* tones: stale = neutral (clock + fade); warn = amber for rule breaches and near misses */
+:root { --stale: #5c6670; --stale-soft: #e9ecef; --warn: #8a4f00; --warn-soft: #fbefd6; }
+@media (prefers-color-scheme: dark) { :root { --stale: #b4bec7; --stale-soft: #262e35; --warn: #f2b75b; --warn-soft: #3a2c12; } }
+.badge.warn, .verdict.warn, .tk-status.warn, .tri li.warn { color: var(--warn); } .badge.warn, .tri li.warn { background: var(--warn-soft); }
+.mk.warn { background: var(--warn); color: #fff; } .pbar-fill.warn { background: var(--warn); } .goal-add.warn { background: var(--warn); }
+.sb-after.over { background: var(--warn); } .sb-lbl b { color: var(--warn); }
+.mk.stale { color: var(--stale); border-color: var(--stale); }
+.token.old .mk-cap, .token.old .tk-sub { color: var(--muted); }
+.token.old .pbar { filter: none; } .token.old .pbar .mk, .token.old .pbar-fill { opacity: .7; }
+@media (max-width: 900px) { main { padding-bottom: 220px; } }
