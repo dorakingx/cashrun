@@ -490,7 +490,7 @@ function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh,
       </div>
       {as && (
         <ul className="tri" aria-label="Checks">
-          <li className={stale ? 'idle' : overMax ? 'stale' : tone(as.holding.status)} title={as.holding.reason}><ShieldCheck size={18} aria-hidden="true" /><span>{stale ? 'was in rules' : as.holding.status === 'pass' ? 'In rules' : 'Over max'}</span><span className="sr">: {as.holding.status}. {as.holding.reason}</span></li>
+          <li className={stale ? 'idle' : overMax ? 'warn' : tone(as.holding.status)} title={as.holding.reason}><ShieldCheck size={18} aria-hidden="true" /><span>{stale ? 'was in rules' : as.holding.status === 'pass' ? 'In rules' : 'Over max'}</span><span className="sr">: {as.holding.status}. {as.holding.reason}</span></li>
           <li className={stale ? 'idle' : tone(as.price.status)} title={as.price.reason}><Scale size={18} aria-hidden="true" /><span>{as.gMinimum ? `${stale ? 'was ' : ''}−${gapPct(as.gMinimum)} vs CoinGecko` : 'No CoinGecko price'}</span><span className="sr">: {as.price.status}. Gap on the minimum vs CoinGecko {gapPct(as.gMinimum)}, limit {G ? `${G.mul(100).toFixed(2)}%` : '?'}</span></li>
         </ul>
       )}
