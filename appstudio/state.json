@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T18:23:30+09:00",
+  "updated": "2026-12-02T18:49:46+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "Repo is public (D4 A). UI frozen at v4.4, demo video and README images re-recorded, 97 unit + 32 E2E tests pass. Next: D5 — deploy a live demo.",
-    "ja": "リポジトリを公開しました（D4 A）。UIはv4.4で確定、デモ動画とREADME画像は撮り直し済み、ユニット97・E2E32合格。次はD5：ライブデモのデプロイ。"
+    "en": "Live demo is up at cashrun.vercel.app (live CoinGecko Analyst prices verified) and the repo is public. Next: D6 — narration for the video, then upload and submission.",
+    "ja": "ライブデモを cashrun.vercel.app で公開（CoinGecko Analyst価格をライブ確認済み）、リポジトリも公開済み。次はD6：動画のナレーション、その後アップロードと提出。"
   },
   "current_phase": "verify",
   "phases": [
@@ -84,6 +84,11 @@
     }
   ],
   "links": [
+    {
+      "kind": "demo",
+      "label": "cashrun.vercel.app",
+      "url": "https://cashrun.vercel.app"
+    },
     {
       "kind": "repo",
       "label": "dorakingx/cashrun",
@@ -317,7 +322,7 @@
     },
     {
       "id": "D5",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "P2 — deploy the live demo",
         "ja": "P2 — ライブデモのデプロイ"
@@ -371,6 +376,65 @@
         "en": "B if you prefer not to put the key on any hosted service.",
         "ja": "キーを外部ホスティングに置きたくなければB。"
       },
+      "decision": "D5 A: Vercel + key",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "D6",
+      "status": "open",
+      "title": {
+        "en": "P3 — narration for the demo video",
+        "ja": "P3 — デモ動画のナレーション"
+      },
+      "context": {
+        "en": "The video (2:46) is silent with English captions as an external SRT. The official rules say nothing about AI-generated voice. A Gemini key exists in the Keychain, but using AI voice without a rule basis is a risk only you can accept.",
+        "ja": "動画（2分46秒）は無音で、英語字幕は外部SRTです。公式ルールにはAI音声についての記載がありません。KeychainにGeminiキーはありますが、ルールの裏付けなしにAI音声を使うリスクを受け入れるかはご本人の判断です。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Ship silent + captions (no narration)",
+            "ja": "無音＋字幕のまま提出"
+          },
+          "tradeoff": {
+            "en": "No rule risk and nothing more to do; judges must read captions.",
+            "ja": "ルール上のリスクなし、追加作業なし。審査員は字幕を読む必要あり。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "You record your own voice from docs/demo-script.md (I time it to the scenes and mix it in)",
+            "ja": "docs/demo-script.md を元にご自身の声で録音（シーンへの合わせ込みとミックスは私）"
+          },
+          "tradeoff": {
+            "en": "Clearest demo, no AI-voice question; ~20 minutes of your time.",
+            "ja": "最も伝わりやすく、AI音声の問題なし。ご本人の作業は約20分。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "Ask the organisers whether AI voice is allowed, then decide (I draft the message; you send it)",
+            "ja": "主催者にAI音声の可否を問い合わせてから判断（文面は私が作成、送信はご本人）"
+          },
+          "tradeoff": {
+            "en": "Settles the rule; the answer may come late.",
+            "ja": "ルールが確定する。回答が遅れる可能性。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "Captions already carry the full script, and the rules give no basis for AI voice; a silent video with captions is the safe default.",
+        "ja": "字幕に台本全文が入っており、AI音声にはルール上の根拠がないため、無音＋字幕が安全な既定値です。"
+      },
+      "changes_answer": {
+        "en": "B if you are happy to record; C if you want AI narration and an answer from the organisers first.",
+        "ja": "録音してよければB、AIナレーションを使いたく主催者の回答を先に得たいならC。"
+      },
       "decision": "",
       "decided": ""
     }
@@ -391,6 +455,18 @@
   ],
   "risks": [
     {
+      "severity": "low",
+      "blocker": false,
+      "text": {
+        "en": "Every push to main now redeploys production automatically.",
+        "ja": "mainへのpushで本番が自動再デプロイされます。"
+      },
+      "mitigation": {
+        "en": "Run tests before each push; Vercel keeps earlier deployments for instant rollback.",
+        "ja": "push前にテストを実行。Vercelは過去のデプロイを保持しており即時ロールバック可能。"
+      }
+    },
+    {
       "severity": "medium",
       "blocker": false,
       "text": {
@@ -400,18 +476,6 @@
       "mitigation": {
         "en": "Continue the loop; report scores as AI-reviewed only.",
         "ja": "ループ継続。AI採点であることを明記。"
-      }
-    },
-    {
-      "severity": "medium",
-      "blocker": false,
-      "text": {
-        "en": "Repo, demo deploy, video upload and submission need your explicit OK (each).",
-        "ja": "リポジトリ公開・デモ公開・動画アップロード・提出は個別に明示OKが必要。"
-      },
-      "mitigation": {
-        "en": "Prepared locally; decision cards when the UI loop ends.",
-        "ja": "ローカルで準備済み。UIループ終了時に判断カードを提示。"
       }
     },
     {
@@ -524,6 +588,34 @@
       },
       "value": "HTTP 200",
       "url": "https://github.com/dorakingx/cashrun"
+    },
+    {
+      "date": "2026-12-02T18:49:46+09:00",
+      "kind": "url",
+      "label": {
+        "en": "Production deploy (Vercel) — page 200, CSP headers",
+        "ja": "本番デプロイ（Vercel）— ページ200、CSPヘッダー"
+      },
+      "value": "cashrun.vercel.app",
+      "url": "https://cashrun.vercel.app"
+    },
+    {
+      "date": "2026-12-02T18:49:46+09:00",
+      "kind": "check",
+      "label": {
+        "en": "From production: live CoinGecko prices (Analyst key), Solana RPC read, Jupiter quote 1,000 JUP → 238.03 USDC, sample loads in a browser",
+        "ja": "本番から：CoinGeckoライブ価格（Analystキー）、Solana RPC読み取り、Jupiter見積 1,000 JUP → 238.03 USDC、ブラウザでサンプル表示"
+      },
+      "value": "all OK"
+    },
+    {
+      "date": "2026-12-02T18:49:46+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Client bundle scan for the key (CG- pattern, header and env names)",
+        "ja": "クライアントJSのキー漏えい検査（CG-形式、ヘッダー名、環境変数名）"
+      },
+      "value": "0 findings"
     }
   ],
   "checklist": [
@@ -876,16 +968,16 @@
   },
   "next": {
     "proposal": {
-      "en": "After D5: deploy and check every link logged out; then P3 narration, P4 video upload, P5 submission — each asked separately.",
-      "ja": "D5の後：デプロイしてログアウト状態で全リンクを確認。その後P3ナレーション、P4動画アップロード、P5提出を個別に確認します。"
+      "en": "After D6: P4 upload the video (YouTube, with the SRT as a caption track) and P5 submit on Superteam Earn — each asked separately.",
+      "ja": "D6の後：P4 動画のアップロード（YouTube、SRTを字幕トラックとして登録）、P5 Superteam Earnでの提出 — それぞれ個別に確認します。"
     },
     "needs_from_you": {
-      "en": "Answer D5 (P2).",
-      "ja": "D5（P2）への回答。"
+      "en": "Answer D6 (P3).",
+      "ja": "D6（P3）への回答。"
     },
     "reply": {
-      "en": "app-studio cashrun: D5 A",
-      "ja": "app-studio cashrun: D5 は A で進めて"
+      "en": "app-studio cashrun: D6 A",
+      "ja": "app-studio cashrun: D6 は A で進めて"
     }
   },
   "repo": {
@@ -968,6 +1060,15 @@
         "ja": "D4=A：リポジトリを公開。D5（デプロイ）を提示"
       },
       "human": "D4 A: public now"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "ship",
+      "summary": {
+        "en": "D5 = A: deployed to cashrun.vercel.app with the key set by the owner; verified live; D6 (narration) opened",
+        "ja": "D5=A：cashrun.vercel.appにデプロイ（キーはご本人が設定）、ライブ確認済み。D6（ナレーション）を提示"
+      },
+      "human": "D5 A: Vercel + key"
     }
   ]
 }

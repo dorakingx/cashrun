@@ -4,7 +4,10 @@
 bring your _total_ USDC to a target while keeping what you want to keep — with the reason each option
 qualifies, fails, or cannot be judged.** Read-only: no wallet connection, no signing, no swaps.
 
-![Result: 375 USDC to go. JUP meets your rules (green ✓ markers past the 375 needed line); wSOL and JTO are too small; the panel shows You sell 1,570 JUP → You get ≥ 376.30 USDC, in rules, −0.66% vs CoinGecko](docs/images/1-compare.png)
+**Live demo: https://cashrun.vercel.app** — press "Try the sample" for a recorded snapshot (synthetic wallet, real
+recorded market data), or paste any public Solana address for live CoinGecko prices and Jupiter quotes.
+
+![Result: 375 USDC to go. JUP meets your rules (green ✓ markers past the 375 needed line); wSOL and JTO are too small; the panel shows You sell 1,570 JUP → You get ≥ 376.30 USDC, 39% · max 50%, −0.66% vs CoinGecko](docs/images/1-compare.png)
 
 Built for **Long Tail — Trading & Financial Markets** (CoinGecko API × Superteam, 1–15 Dec 2026).
 New project: first commit 2 Dec 2026; everything here was built during the hackathon.
