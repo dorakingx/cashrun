@@ -102,7 +102,7 @@ export function GoalBar({ have, target, add, tone, addLabel, ghost }: { have: bi
       </svg>
       <div className="goal-legend" aria-hidden="true">
         <span><i className="sw have" />{usd(have, 'floor', 0)} held · target {usd(target, 'round', 0)}</span>
-        {addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}><i className={`sw ${tone ?? 'unknown'}`} />{addLabel}</span>}
+        {addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{tone === 'ok' ? <Check size={18} strokeWidth={3} /> : tone === 'bad' ? <X size={18} strokeWidth={3} /> : <CircleHelp size={18} />}{addLabel}</span>}
       </div>
     </div>
   );
@@ -141,7 +141,7 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m !== sel ? ' minor' : ''}`} data-covers={need !== null && m.at! >= need ? '1' : '0'} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m !== sel ? ' minor' : ''}${m !== sel && (t === 'unknown' || t === 'stale') ? ' muted' : ''}`} data-covers={need !== null && m.at! >= need ? '1' : '0'} style={{ left: `${Math.max(1, Math.min(99, m.x))}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
           {m === sel && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>

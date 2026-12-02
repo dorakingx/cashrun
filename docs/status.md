@@ -1,13 +1,13 @@
 # CashRun — status
 
-Code: `cashrun` · Updated: 2026-12-02 16:20 JST · Phase: **Phases 2–5 running automatically (owner: "全て自動で実行して")**
+Code: `cashrun` · Updated: 2026-12-02 (UI v4.2) JST · Phase: **Phases 2–5 running automatically (owner: "全て自動で実行して")**
 
 ## Where things are
 
 | Track | State |
 |---|---|
 | Production | App built (Next.js 15.5): domain, adapters, shared queue, API routes, recorded sample, picture-first UI. UI quality loop running. |
-| Quality checks | vitest 97/97, Playwright 28/28 (desktop + Pixel 7, axe, widths), V1 5/5, independent review fixed |
+| Quality checks | vitest 97/97, Playwright 32/32 (desktop + Pixel 7, axe, widths, honesty checks), V1 5/5, independent review fixed |
 | GitHub sync | private `dorakingx/cashrun`, pushed and verified. Note: commit 9b93c16 briefly contained ~34 MB of intermediate video (no secrets); untracked in b44114d, still in history |
 | Publishing / deploy | not done, not approved |
 | Submission | not done, not approved |
@@ -68,3 +68,4 @@ creation, push, deploy, submission, questions to organisers.
   list), API docs summarised, canonical USDC mint verified on-chain, SPEC drafted.
 - 2026-12-02 Phases 2–3: design frozen (926f202), live probes, app built, sample recorded (Analyst key), tests.
 - 2026-12-02 Phase 4: independent review (12 findings) fixed; V1/V3 done; UI redesigned picture-first after owner request; skill updated (key dialog, UI/UX rules, UI quality loop).
+- 2026-12-02 UI loop iterations 11–13 (v4.0→v4.2): goal ring, honest fit preview, dots never cross the needed line, Recorded snapshot label always shown; AI-critic lower-of-two mean 2.78 → 3.22 (stop rule ≥4.5 not met; plateau rule added to the skill).

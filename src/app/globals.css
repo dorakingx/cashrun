@@ -448,3 +448,17 @@ circle.goal-ghost { stroke: var(--muted); stroke-opacity: .35; }
 .marks span:nth-child(1) { left: 0%; transform: none; } .marks span:nth-child(2) { left: 21.05%; } .marks span:nth-child(3) { left: 47.37%; } .marks span:nth-child(4) { left: 73.68%; } .marks span:nth-child(5) { left: 100%; transform: translateX(-100%); }
 .mode, .chipbtn { white-space: nowrap; }
 @media (max-width: 560px) { .mode.rec2 { display: none; } .chipbtn span:not(.hide-sm) { display: none; } }
+/* v4.3 */
+:root { --warn: #8a4f00; --have: #7d8a94; }
+@media (prefers-color-scheme: dark) { :root { --warn: #f5bd66; --have: #8e9aa4; } }
+.pbar-track .pbar-need { z-index: 1; border-left: 0; }
+.mk.sel { z-index: 4; box-shadow: 0 0 0 3px var(--surface); }
+.swap.dim .swap-v b { text-decoration: none; color: var(--stale); }
+.goal-legend .goal-add-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 750; }
+.goal-legend .goal-add-lbl.unknown { color: var(--unknown); }
+.mk.minor.muted { background: var(--surface) !important; border: 2px solid var(--stale); color: transparent; }
+.seg button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-weight: 750; }
+details.numbers > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+@media (max-width: 900px) { .det-top { position: absolute; right: 8px; top: 8px; min-height: 0; } .detail .sheet-close { position: static; } }
+.mk.minor { z-index: 5; }
+@media (max-width: 380px) { .hide-xs { display: none; } }
