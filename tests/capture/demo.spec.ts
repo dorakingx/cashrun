@@ -48,9 +48,9 @@ test('record demo', async ({ browser }) => {
   begin('s2-open');
   await page.goto('/?demo=1'); await decorate('App recording · Recorded snapshot · synthetic wallet');
   await pause(2500);
-  await page.getByLabel('Target in USDC').hover(); await pause(2000);
+  await page.getByLabel('Target', { exact: true }).hover(); await pause(2000);
   await click(page, page.getByRole('button', { name: 'Try the sample' }), 'Try the sample');
-  await expect(page.getByTestId('still-needed')).toContainText('375.00');
+  await expect(page.getByTestId('still-needed')).toContainText('375 USDC to go');
   await page.getByTestId('still-needed').hover(); act('point at USDC to go');
   await fill('s2-open');
 
@@ -78,7 +78,7 @@ test('record demo', async ({ browser }) => {
   await click(page, page.getByRole('button', { name: /^Rules:/ }), 'open rules');
   await click(page, page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first(), 'gap 0.5%');
   await click(page, page.getByRole('dialog').getByRole('button', { name: 'Apply' }), 'Apply');
-  await expect(page.getByRole('heading', { name: /None reach/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /None cover/ })).toBeVisible();
   await page.getByTestId('asset-JUP').hover(); await pause(5000);
   await page.getByRole('button', { name: /^Rules:/ }).click();
   await page.getByRole('dialog').getByRole('button', { name: '2%' }).click();
@@ -98,7 +98,7 @@ test('record demo', async ({ browser }) => {
   await expect(page.getByTestId('asset-JUP')).toContainText("Can't tell");
   await page.getByTestId('asset-JUP').hover(); await pause(6000);
   await click(page, page.getByRole('button', { name: /let 60 seconds pass/ }), 'advance recording clock 60 s');
-  await page.getByRole('heading', { name: 'Quotes expired' }).hover();
+  await page.getByRole('heading', { name: 'Old quotes' }).hover();
   await fill('s6-unknown');
 
   // s7 refresh
@@ -108,7 +108,7 @@ test('record demo', async ({ browser }) => {
   await decorate('App recording · Recorded snapshot · synthetic wallet');
   await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
   await click(page, page.getByRole('button', { name: 'Refresh this quote' }), 'Refresh this quote');
-  await expect(page.getByTestId('verdict')).toContainText('Over your');
+  await expect(page.getByTestId('verdict')).toContainText('Over 50%');
   await page.getByTestId('verdict').hover();
   await fill('s7-refresh');
 

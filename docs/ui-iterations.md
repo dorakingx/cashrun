@@ -7,3 +7,4 @@ two consecutive independent critiques. Screenshots: `artifacts/ui/iter-N/` (real
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | v2 cards + sell tracks (9b93c16) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 2 | 2 | 2.2 | no single answer; text-heavy cards; detail far down on phones; unknown drawn solid → v3: answer row, swap card, proceeds bars, rules sheet, bottom sheet |
 | 1 | v3 first pass | 3 | 2 | 3 | 2 | 3 | 2 | 3 | 2 | 2 | 2.4 | answer shown 3×; stale state reads "impossible"; badge dots collide; ~9 type sizes; no selection cue → v3.1 (below) |
+| 2 | v3.1 one answer surface (2ac43a2) | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 2 | 3 | 3.0 | bar markers labelled in tokens on a USDC axis; 3 refresh controls; goal shown 4 ways; mobile sheet/dialog overlaps; column jumps; stale reused can't-tell purple → v3.2 |

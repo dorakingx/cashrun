@@ -8,7 +8,7 @@ fs.mkdirSync(dir, { recursive: true });
 async function sample(page: Page, which = 'Try the sample') {
   await page.getByRole('button', { name: which }).click();
   await expect(page.getByTestId('mode-label')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /to reach it|None reach|Quotes expired/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /to cover|None cover|Old quotes/ })).toBeVisible();
 }
 
 for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
@@ -45,7 +45,7 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       if (w === 390) await page.waitForTimeout(400);
       await page.getByRole('button', { name: /Refresh this quote/ }).click();
       await expect(page.getByTestId('refresh-diff')).toBeVisible();
-      await expect(page.getByRole('heading', { name: /to reach it|None reach/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /to cover|None cover/ })).toBeVisible();
       await page.waitForTimeout(400);
       await shot('08-refresh', false);
       await ctx.close();

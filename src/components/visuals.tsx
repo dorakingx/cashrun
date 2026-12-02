@@ -103,7 +103,7 @@ export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: St
 
 /** Proceeds bar on one USDC scale shared by every token. Markers = checked amounts placed at the USDC you
  * would get at least; the tick = what is still needed (left of it is short). */
-export function ProceedsBar({ markers, need, scale, onPick }: { markers: Marker[]; need: bigint | null; scale: bigint; onPick: (k: string) => void }) {
+export function ProceedsBar({ markers, need, scale, onPick, needLabel }: { markers: Marker[]; need: bigint | null; scale: bigint; onPick: (k: string) => void; needLabel?: string }) {
   const p = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(scale > 0n ? scale : 1n, 0)).mul(100).toNumber()));
   const placed = markers.filter((m) => m.at !== null).map((m) => ({ ...m, x: p(m.at!) })).sort((a, b) => a.x - b.x);
   const GAP = 11;
@@ -116,12 +116,12 @@ export function ProceedsBar({ markers, need, scale, onPick }: { markers: Marker[
       <div className="pbar-track" aria-hidden="true">
         {sel && <div className={`pbar-fill ${t}`} style={{ width: `${p(sel.at!)}%` }} />}
         {sel && sel.exp !== null && <div className={`pbar-est ${t}`} style={{ left: `${p(sel.at!)}%`, width: `${Math.max(0.5, p(sel.exp) - p(sel.at!))}%` }} />}
-        {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
+        {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }}>{needLabel && <span className="need-tag">{needLabel}</span>}</div>}
       </div>
       {placed.map((m) => (
         <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}`} style={{ left: `${Math.max(1, m.x)}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
-          {m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
+          {m.selected && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>
       ))}
     </div>
@@ -129,11 +129,11 @@ export function ProceedsBar({ markers, need, scale, onPick }: { markers: Marker[
 }
 
 /** Freshness ring: share of the 30 s window that is left. */
-export function FreshRing({ age, limit }: { age: number; limit: number }) {
+export function FreshRing({ age, limit, size = 22 }: { age: number; limit: number; size?: number }) {
   const left = Math.max(0, Math.min(1, 1 - age / limit));
   const r = 8; const c = 2 * Math.PI * r;
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" className={`ring ${left > 0 ? '' : 'old'}`}>
+    <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true" className={`ring ${left > 0 ? '' : 'old'}`}>
       <circle cx="11" cy="11" r={r} fill="none" stroke="var(--line)" strokeWidth="3" />
       <circle cx="11" cy="11" r={r} fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray={`${c * left} ${c}`} transform="rotate(-90 11 11)" strokeLinecap="round" />
     </svg>
