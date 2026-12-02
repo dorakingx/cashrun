@@ -51,14 +51,14 @@ export function buildHoldings(accounts: TokenAccountRow[], mints: Map<string, Mi
 } {
   const seen = new Set<string>();
   let duplicates = 0;
-  const byMint = new Map<string, { avail: bigint; frozen: bigint; accounts: number; rows: TokenAccountRow[] }>();
+  const byMint = new Map<string, { avail: bigint; frozen: bigint; accounts: number; largest: bigint; rows: TokenAccountRow[] }>();
   for (const a of accounts) {
     if (seen.has(a.pubkey)) { duplicates++; continue; }
     seen.add(a.pubkey);
-    const e = byMint.get(a.mint) ?? { avail: 0n, frozen: 0n, accounts: 0, rows: [] };
+    const e = byMint.get(a.mint) ?? { avail: 0n, frozen: 0n, accounts: 0, largest: 0n, rows: [] };
     e.accounts++;
     e.rows.push(a);
-    if (a.state === 'frozen') e.frozen += BigInt(a.raw); else if (a.state === 'initialized') e.avail += BigInt(a.raw);
+    if (a.state === 'frozen') e.frozen += BigInt(a.raw); else if (a.state === 'initialized') { e.avail += BigInt(a.raw); if (BigInt(a.raw) > e.largest) e.largest = BigInt(a.raw); }
     byMint.set(a.mint, e);
   }
   const holdings: AssetHolding[] = [];
@@ -81,14 +81,14 @@ export function buildHoldings(accounts: TokenAccountRow[], mints: Map<string, Mi
     const notes: string[] = [];
     if (cls.reason) notes.push(cls.reason);
     if (e.frozen > 0n && !allFrozen) notes.push('Part of the balance is in a frozen account and is excluded');
-    if (e.accounts > 1) notes.push(`${e.accounts} token accounts for this mint; a swap may use only the main account`);
+    if (e.accounts > 1) notes.push(`${e.accounts} token accounts for this mint; sales are capped at the largest single account`);
     if (!info) notes.push('Mint account not read');
     holdings.push({
       network: 'solana-mainnet', kind: 'spl-token', mint,
       symbol: mint === USDC_MINT ? 'USDC' : verified?.symbol ?? `${mint.slice(0, 4)}…${mint.slice(-4)}`,
       name: mint === USDC_MINT ? 'USD Coin (canonical)' : verified?.name ?? 'Unverified token',
       decimals: info?.decimals ?? first.decimals,
-      raw: e.avail.toString(), frozenRaw: e.frozen.toString(), accounts: e.accounts,
+      raw: e.avail.toString(), frozenRaw: e.frozen.toString(), accounts: e.accounts, largestAccountRaw: e.largest.toString(),
       attribute: mint === USDC_MINT ? 'supported' : cls.status,
       reason: notes.length ? notes.join('. ') : null,
       candidate: mint !== USDC_MINT && cls.status === 'supported' && e.avail > 0n && !!info,
@@ -97,7 +97,7 @@ export function buildHoldings(accounts: TokenAccountRow[], mints: Map<string, Mi
   if (nativeLamports !== null) {
     holdings.push({
       network: 'solana-mainnet', kind: 'native-sol', mint: null, symbol: 'SOL', name: 'Native SOL', decimals: 9,
-      raw: nativeLamports, frozenRaw: '0', accounts: 1, attribute: 'unsupported',
+      raw: nativeLamports, frozenRaw: '0', accounts: 1, largestAccountRaw: nativeLamports, attribute: 'unsupported',
       reason: 'Native SOL is not a sale candidate in this version (no verified reserve rule). wSOL is listed separately.',
       candidate: false,
     });

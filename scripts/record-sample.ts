@@ -49,6 +49,7 @@ const SCENARIOS: Settings[] = [
   { ...DEFAULT_SETTINGS, rules: { [M.BONK]: { ...DEFAULT_RULE, maxSharePct: '80' }, [M.WSOL]: { ...DEFAULT_RULE, keep: true } } },
   { ...DEFAULT_SETTINGS, rules: { [M.JUP]: { ...DEFAULT_RULE, keep: true } } },
   { ...DEFAULT_SETTINGS, rules: { [M.JUP]: { ...DEFAULT_RULE, maxSharePct: '45' } } },
+  { ...DEFAULT_SETTINGS, gapPct: '0.5' },
 ];
 
 async function main() {
@@ -67,7 +68,7 @@ async function main() {
     const snap: BalanceSnapshot = { id: phase, mode: 'sample', owner: OWNER, slot, commitment: 'confirmed', fetchedAt, source: 'synthetic', usdcRaw: built.usdcRaw, holdings: built.holdings, coverage: { usdc: 'confirmed', allHoldings: 'complete', notes: [] } };
     (rec.prices as Record<string, unknown>)[phase] = prices;
     const pm = new Map(prices.map((p) => [p.mint, p]));
-    const pmMissing = new Map(prices.map((p) => [p.mint, p.mint === M.BONK ? { ...p, usd: null, status: 'price-missing' as const } : p]));
+    const pmMissing = new Map(prices.map((p) => [p.mint, p.mint === M.JUP ? { ...p, usd: null, status: 'price-missing' as const } : p]));
     const wanted = new Map<string, { mint: string; amount: string }>();
     for (const priceMap of [pm, pmMissing]) for (const s of SCENARIOS) {
       const plan = planComparison(snap, priceMap, parseSettings(s, built.holdings));

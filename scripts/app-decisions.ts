@@ -1,0 +1,20 @@
+// Prints the app's decisions for the default sample (input for scripts/v1_hand_check.py).
+import recording from '../fixtures/sample/recording.json';
+import { buildHoldings } from '../src/domain/holdings';
+import { DEFAULT_SETTINGS, parseSettings, planComparison } from '../src/domain/plan';
+import { evaluate } from '../src/domain/evaluate';
+import { USDC_MINT } from '../src/domain/assets';
+import type { BalanceSnapshot, MintInfo, QuoteResult, ReferencePrice, TokenAccountRow } from '../src/domain/types';
+const rec = recording as unknown as { wallet: { initial: { owner: string; fetchedAt: string; slot: number; nativeLamports: string; accounts: TokenAccountRow[]; mints: MintInfo[] } }; prices: { initial: ReferencePrice[] }; quotes: { initial: Record<string, QuoteResult> } };
+const w = rec.wallet.initial;
+const b = buildHoldings(w.accounts, new Map(w.mints.map((m) => [m.mint, m])), w.nativeLamports);
+const snap: BalanceSnapshot = { id: 's', mode: 'sample', owner: w.owner, slot: w.slot, commitment: 'confirmed', fetchedAt: w.fetchedAt, source: 's', usdcRaw: b.usdcRaw, holdings: b.holdings, coverage: { usdc: 'confirmed', allHoldings: 'complete', notes: [] } };
+const prices = new Map(rec.prices.initial.map((p) => [p.mint, p]));
+const parsed = parseSettings(DEFAULT_SETTINGS, b.holdings);
+const plan = planComparison(snap, prices, parsed);
+const quotes = new Map(Object.entries(rec.quotes.initial));
+const times = [...quotes.values()].flatMap((q) => (q.ok ? [Date.parse(q.quote.fetchedAt)] : []));
+const rows = evaluate({ snap, prices, parsed, plan, quotes, slippageBps: 50, nowMs: Math.max(...times), usdcMint: USDC_MINT });
+const out: Record<string, { overall: string; gMinimum: string | null }> = {};
+for (const r of rows) for (const x of r.rows) if (x.assessment) out[x.key] = { overall: x.assessment.overall, gMinimum: x.assessment.gMinimum?.toString() ?? null };
+console.log(JSON.stringify(out));

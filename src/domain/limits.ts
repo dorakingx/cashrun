@@ -52,3 +52,20 @@ export function amountSet(q0: bigint | null, qMaxRaw: bigint): bigint[] {
   for (const q of list) if (q > 0n && q <= qMaxRaw && !out.includes(q)) out.push(q);
   return out;
 }
+
+/** q_G = ceil(R × p_USDC / (p_i × (1 − G)) × 10^d): the amount for which "gap on L ≤ G" already
+ * implies L ≥ R. Used as the first checked amount (review finding 5: q0 assumed a zero gap). */
+export function amountForGap(Rraw: bigint, pUsdc: Dec | null, pI: Dec | null, G: Dec, decimals: number): bigint | null {
+  if (!pUsdc || !pI || !pUsdc.isFinite() || !pI.isFinite() || pUsdc.lte(0) || pI.lte(0) || G.lt(0) || G.gte(1)) return null;
+  const R = rawToDecimal(Rraw, USDC_DECIMALS);
+  return ceilToBigInt(R.mul(pUsdc).div(pI.mul(new D(1).minus(G))).mul(new D(10).pow(decimals)));
+}
+
+/** Checked amounts with prices: q at half the gap limit, q at the gap limit, and q_max (≤ 3, ≤ q_max). */
+export function amountSetForGap(qHalf: bigint | null, qG: bigint | null, qMaxRaw: bigint): bigint[] {
+  if (qMaxRaw <= 0n) return [];
+  if (qHalf === null || qG === null) return amountSet(null, qMaxRaw);
+  const out: bigint[] = [];
+  for (const q of [qHalf, qG, qMaxRaw]) if (q > 0n && q <= qMaxRaw && !out.includes(q)) out.push(q);
+  return out.length ? out : [qMaxRaw];
+}

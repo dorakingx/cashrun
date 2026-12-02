@@ -102,3 +102,17 @@ Summaries: `artifacts/runs/2026-12-02-probe-live.json`, `artifacts/runs/2026-12-
 | CoinGecko keyless | `simple/token_price` keyless allows **1 address per request** (error 10012 for 9); on-chain price keyless → 401 | without the Analyst key: one aggregated-price request per mint, no on-chain fallback; with the key: batched |
 | USDC price | 0.99959 USD, `last_updated_at` 1796191429 | confirms USDC must not be assumed to be 1 USD |
 | SOL costs in quote-only | lamport fields 0 with `gasless` true/false; no taker → not determined for execution | shown as "not determined (quote-only)" |
+
+## 7. Changes after the independent review (2026-12-02, before submission)
+
+| Finding | Change |
+|---|---|
+| RFQ (JupiterZ) quotes return 0 bps slippage, so L = Q | L_eff = min(L, floor(Q × (10000 − requested bps) / 10000)); shown as "after your slippage" |
+| Browser clock vs server time; NaN/future times counted fresh | server sends `serverTime`; live clock is aligned to it; unreadable or > 5 s future times are stale; numeric `expireAt` parsed as unix seconds |
+| Live compare went stale (balances read long before quotes) | Compare re-reads balances and prices right before quoting; balance freshness 60 s **and** balance/quote read within 30 s of each other (was: balance 30 s from now) |
+| First amount assumed a zero gap and almost always failed | amounts = q at G/2, q at G (`ceil(R·p_USDC/(p_i·(1−G)))`), q_max |
+| Multiple accounts | sells capped at the largest single token account |
+| "No match" shown from a partial picture | asset state: meets > pending > needs-refresh > not-enough-data > no-match (only when all checked rows fail) |
+| Coverage claimed complete with > 100 mints | marked partial |
+| Open proxy | quote input mint restricted to the verified list; per-client limit (40 live requests/min); body size checked before reading |
+| Fee wording | "fee already taken — verified on metis routes" |

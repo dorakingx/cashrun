@@ -3,7 +3,7 @@
 import { D, type Dec, parseHumanAmount, percentToRatio, rawToDecimal, toDec } from './amounts';
 import { MAX_CANDIDATE_ASSETS, USDC_DECIMALS, USDC_MINT } from './assets';
 import { validateGapLimit } from './assess';
-import { amountSet, firstAmount, qMax, stillNeeded, type HoldingRule, type TargetStatus } from './limits';
+import { amountForGap, amountSetForGap, qMax, stillNeeded, type HoldingRule, type TargetStatus } from './limits';
 import type { AssetHolding, BalanceSnapshot, ReferencePrice } from './types';
 
 export type RuleInput = { keep: boolean; minKeep: string; maxSharePct: string; maxAmount: string };
@@ -52,7 +52,7 @@ export function parseSettings(s: Settings, holdings: AssetHolding[]): ParsedSett
 
 export type PlannedAsset = {
   mint: string; symbol: string; name: string; decimals: number; B: bigint;
-  qMax: bigint | null; q0: bigint | null; amounts: bigint[];
+  qMax: bigint | null; q0: bigint | null; amounts: bigint[]; note: string | null;
   state: 'quote' | 'excluded' | 'not-compared' | 'no-amount' | 'input-error';
   reason: string | null;
   refValueUsd: Dec | null;
@@ -80,19 +80,23 @@ export function planComparison(snap: BalanceSnapshot, prices: Map<string, Refere
   let compared = 0;
   const assets: PlannedAsset[] = withValue.map(({ h, p, v }) => {
     const B = BigInt(h.raw);
-    const base = { mint: h.mint!, symbol: h.symbol, name: h.name, decimals: h.decimals, B, refValueUsd: v, priceUsable: !!p && !!pUsdc };
+    const base = { mint: h.mint!, symbol: h.symbol, name: h.name, decimals: h.decimals, B, refValueUsd: v, priceUsable: !!p && !!pUsdc, note: h.reason };
     const rule = parsed.rules.get(h.mint!);
     if (!rule) return { ...base, qMax: null, q0: null, amounts: [], state: 'input-error', reason: 'Fix this asset\'s rule first' };
-    const lim = qMax(B, rule);
-    if (!lim.ok) return { ...base, qMax: null, q0: null, amounts: [], state: 'input-error', reason: lim.error };
+    const lim0 = qMax(B, rule);
+    if (!lim0.ok) return { ...base, qMax: null, q0: null, amounts: [], state: 'input-error', reason: lim0.error };
+    const largest = BigInt(h.largestAccountRaw);
+    const lim = { ok: true as const, qMax: lim0.qMax > largest ? largest : lim0.qMax };
     if (rule.keep) return { ...base, qMax: 0n, q0: null, amounts: [], state: 'excluded', reason: 'You chose to keep this asset' };
     if (t.R === null || t.R === 0n) return { ...base, qMax: lim.qMax, q0: null, amounts: [], state: 'no-amount', reason: t.R === null ? 'USDC balance not confirmed' : 'Target already held' };
     if (compared >= MAX_CANDIDATE_ASSETS) return { ...base, qMax: lim.qMax, q0: null, amounts: [], state: 'not-compared', reason: `Only ${MAX_CANDIDATE_ASSETS} assets are compared per run (highest reference value first). Keep another asset to compare this one.` };
-    const q0 = firstAmount(t.R, pUsdc, p, h.decimals);
-    const amounts = amountSet(q0, lim.qMax);
+    const G = parsed.G;
+    const q0 = G ? amountForGap(t.R, pUsdc, p, G, h.decimals) : null;
+    const qHalf = G ? amountForGap(t.R, pUsdc, p, G.div(2), h.decimals) : null;
+    const amounts = amountSetForGap(qHalf, q0, lim.qMax);
     if (!amounts.length) return { ...base, qMax: lim.qMax, q0, amounts, state: 'no-amount', reason: 'Your limits leave nothing to sell' };
     compared++;
-    return { ...base, qMax: lim.qMax, q0, amounts, state: 'quote', reason: q0 === null ? 'No usable reference price: checking half and all of your limit; price condition will be unknown' : q0 > lim.qMax ? 'The estimated amount needed is above your limit; only the limit is checked' : null };
+    return { ...base, qMax: lim.qMax, q0, amounts, state: 'quote', reason: q0 === null ? 'No usable reference price: checking half and all of your limit; price condition will be unknown' : q0 > lim.qMax ? 'Your sell limit is below the amount likely needed' : null };
   });
   return { R: t.R, status: t.status, assets, pUsdc };
 }

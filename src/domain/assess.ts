@@ -107,12 +107,23 @@ export function assessAmount(i: AssessInput): Assessment {
   };
 }
 
-const RANK: Record<Overall, number> = { 'meets-quote-conditions': 0, 'does-not-meet': 1, 'insufficient-data': 2, 'needs-refresh': 3, excluded: 4 };
-
-/** Asset-level state from its checked amounts: the best-ranked state among them. */
-export function assetOverall(states: Overall[]): Overall {
+/** Asset-level state. "No match" only when every checked amount was assessed and failed;
+ * otherwise stale or unknown rows decide, so a partial picture is never shown as a confirmed no. */
+export function assetOverall(states: Overall[], pending = 0): Overall | 'pending' {
+  if (states.includes('meets-quote-conditions')) return 'meets-quote-conditions';
+  if (pending > 0) return 'pending';
   if (!states.length) return 'insufficient-data';
-  return [...states].sort((a, b) => RANK[a] - RANK[b])[0]!;
+  if (states.includes('needs-refresh')) return 'needs-refresh';
+  if (states.every((s) => s === 'does-not-meet')) return 'does-not-meet';
+  return 'insufficient-data';
+}
+
+/** RFQ quotes may return 0 bps slippage (L = Q) even when the user asked for more. The user's
+ * tolerance still applies: L_eff = min(L, floor(Q × (10000 − requested) / 10000)). */
+export function applySlippageFloor(Q: bigint, L: bigint, requestedBps: number, returnedBps: number): { L: bigint; adjusted: boolean } {
+  if (returnedBps >= requestedBps) return { L, adjusted: false };
+  const floor = (Q * BigInt(10000 - requestedBps)) / 10000n;
+  return floor < L ? { L: floor, adjusted: true } : { L, adjusted: false };
 }
 
 export const OVERALL_LABEL: Record<Overall, string> = {

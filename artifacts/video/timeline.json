@@ -1,0 +1,148 @@
+{
+ "recordedAt": "2026-12-02T06:26:45.391Z",
+ "viewport": "1920x1080",
+ "deviceScaleFactor": 1,
+ "zoom": 1.25,
+ "narration": "none (pending decision on AI voice)",
+ "scenes": [
+  {
+   "id": "s1-problem",
+   "start": 0,
+   "end": 14.005,
+   "actions": [],
+   "planned_min_seconds": 14,
+   "mode": "Explanation",
+   "data": "none"
+  },
+  {
+   "id": "s2-open",
+   "start": 14.005,
+   "end": 32.009,
+   "actions": [
+    {
+     "at": 17.321,
+     "what": "Open sample"
+    },
+    {
+     "at": 20.511,
+     "what": "point at Still needed"
+    }
+   ],
+   "planned_min_seconds": 18,
+   "mode": "App recording",
+   "data": "Recorded snapshot · synthetic wallet"
+  },
+  {
+   "id": "s3-compare",
+   "start": 32.009,
+   "end": 62.014,
+   "actions": [
+    {
+     "at": 39.68,
+     "what": "Compare options"
+    }
+   ],
+   "planned_min_seconds": 30,
+   "mode": "App recording",
+   "data": "Recorded snapshot · synthetic wallet"
+  },
+  {
+   "id": "s4-reasons",
+   "start": 62.014,
+   "end": 94.015,
+   "actions": [
+    {
+     "at": 62.057,
+     "what": "point at first-row reason"
+    },
+    {
+     "at": 73.771,
+     "what": "Select 1,776.91 JUP"
+    }
+   ],
+   "planned_min_seconds": 32,
+   "mode": "App recording",
+   "data": "Recorded snapshot · synthetic wallet"
+  },
+  {
+   "id": "s5-change",
+   "start": 94.015,
+   "end": 118.02,
+   "actions": [
+    {
+     "at": 94.14,
+     "what": "gap 2 → 0.5"
+    },
+    {
+     "at": 100.246,
+     "what": "gap back to 2"
+    },
+    {
+     "at": 100.844,
+     "what": "Keep all JUP"
+    },
+    {
+     "at": 101.443,
+     "what": "Compare options"
+    }
+   ],
+   "planned_min_seconds": 24,
+   "mode": "App recording",
+   "data": "Recorded snapshot · synthetic wallet"
+  },
+  {
+   "id": "s6-unknown",
+   "start": 118.021,
+   "end": 134.022,
+   "actions": [
+    {
+     "at": 118.609,
+     "what": "Start over"
+    },
+    {
+     "at": 118.641,
+     "what": "open injected sample"
+    },
+    {
+     "at": 124.428,
+     "what": "advance recording clock 60 s"
+    }
+   ],
+   "planned_min_seconds": 16,
+   "mode": "App recording",
+   "data": "Recorded snapshot · injected missing price"
+  },
+  {
+   "id": "s7-refresh",
+   "start": 134.022,
+   "end": 150.022,
+   "actions": [
+    {
+     "at": 134.809,
+     "what": "Refresh this quote"
+    }
+   ],
+   "planned_min_seconds": 16,
+   "mode": "App recording",
+   "data": "Recorded snapshot · synthetic wallet"
+  },
+  {
+   "id": "s8-data",
+   "start": 150.022,
+   "end": 162.027,
+   "actions": [],
+   "planned_min_seconds": 12,
+   "mode": "Explanation",
+   "data": "none"
+  },
+  {
+   "id": "s9-close",
+   "start": 162.027,
+   "end": 170.028,
+   "actions": [],
+   "planned_min_seconds": 8,
+   "mode": "Explanation",
+   "data": "none"
+  }
+ ]
+}

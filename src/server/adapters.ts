@@ -47,7 +47,8 @@ export async function readWallet(owner: string, counter: Counter, signal?: Abort
       accounts.push({ pubkey: a.pubkey, mint: info.mint, program, raw: info.tokenAmount.amount, decimals: info.tokenAmount.decimals, state: info.state });
     }
   }
-  const mintList = [...new Set(accounts.map((a) => a.mint))].slice(0, 100);
+  const allMints = [...new Set(accounts.map((a) => a.mint))];
+  const mintList = allMints.slice(0, 100);
   const mints = new Map<string, MintInfo>();
   let mintSlot: number | null = null;
   if (mintList.length) {
@@ -67,7 +68,7 @@ export async function readWallet(owner: string, counter: Counter, signal?: Abort
     mints,
     splOk: spl.ok,
     t22Ok: t22.ok,
-    mintsOk: mintList.length === 0 || mintSlot !== null,
+    mintsOk: (mintList.length === 0 || mintSlot !== null) && allMints.length <= 100,
     slots: [lamports, spl, t22].map((x) => (x.ok ? x.slot : null)).filter((x): x is number => x !== null).concat(mintSlot ?? []),
     errors: [lamports, spl, t22].filter((x): x is { ok: false; message: string } => !x.ok).map((x) => x.message),
   };

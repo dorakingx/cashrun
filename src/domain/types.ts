@@ -31,6 +31,7 @@ export type AssetHolding = {
   raw: string; // available balance (frozen accounts excluded)
   frozenRaw: string;
   accounts: number;
+  largestAccountRaw: string; // a swap draws on one account: sells are capped at this
   attribute: AttributeStatus;
   reason: string | null; // why unsupported/frozen, or a note
   candidate: boolean;

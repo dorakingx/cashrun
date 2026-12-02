@@ -11,12 +11,13 @@ import recording from '../../fixtures/sample/recording.json';
 export const ModeSchema = z.enum(['live', 'sample', 'sample-missing-price']);
 export const PhaseSchema = z.enum(['initial', 'refresh']);
 const mintSchema = z.string().refine(isAddress, 'invalid mint');
+const verifiedMint = z.string().refine((m) => VERIFIED_BY_MINT.has(m), 'mint is not in the verified token list');
 
 export const HoldingsBody = z.object({ mode: ModeSchema, phase: PhaseSchema.default('initial'), address: z.string().max(64) }).strict();
 export const PricesBody = z.object({ mode: ModeSchema, phase: PhaseSchema.default('initial'), mints: z.array(mintSchema).min(1).max(8) }).strict();
 export const QuoteBody = z.object({
   mode: ModeSchema, phase: PhaseSchema.default('initial'), runId: z.string().max(64),
-  inputMint: mintSchema, amounts: z.array(z.string().regex(/^[1-9]\d{0,39}$/)).min(1).max(3),
+  inputMint: verifiedMint, amounts: z.array(z.string().regex(/^[1-9]\d{0,39}$/)).min(1).max(3),
   slippageBps: z.number().int().min(0).max(500),
 }).strict();
 
@@ -81,7 +82,7 @@ export async function pricesService(body: z.infer<typeof PricesBody>, signal?: A
     const prices = mints.map((m) => {
       const p = rec.find((x) => x.mint === m);
       if (!p) return { mint: m, usd: null, unit: 'usd-per-whole-token', sourceAsOf: null, sourceAsOfMeaning: null, fetchedAt: REC.recordedAt, source: 'recording', status: 'price-missing', error: 'not recorded' } as ReferencePrice;
-      if (body.mode === 'sample-missing-price' && VERIFIED_BY_MINT.get(m)?.symbol === 'BONK') return { ...p, usd: null, status: 'price-missing', error: 'injected: price removed on purpose for the demo' } as ReferencePrice;
+      if (body.mode === 'sample-missing-price' && VERIFIED_BY_MINT.get(m)?.symbol === 'JUP') return { ...p, usd: null, status: 'price-missing', error: 'injected: price removed on purpose for the demo' } as ReferencePrice;
       return p;
     });
     return { prices, meta: meta(body.mode, 'recording', c, t0) };
