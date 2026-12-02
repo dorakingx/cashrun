@@ -1,7 +1,6 @@
 # Submission draft — Long Tail · Trading & Financial Markets (NOT SUBMITTED)
 
-Status: draft. Nothing has been submitted, published or uploaded. Every external step (making the repo public,
-deploying the demo, uploading the video, submitting on Superteam Earn) waits for the owner's explicit OK.
+Status: draft. Nothing has been submitted or uploaded. The repo is public (owner approved 2026-12-02). Every other external step (deploying the demo, uploading the video, submitting on Superteam Earn) waits for the owner's explicit OK.
 Deadline: 15 December 2026, 23:59 UTC = 2026-12-16 08:59 JST.
 
 | Field | Draft |
@@ -9,7 +8,7 @@ Deadline: 15 December 2026, 23:59 UTC = 2026-12-16 08:59 JST.
 | Project name | CashRun |
 | One-liner | Compare token sales that would bring your total USDC to a target — with the reason each option qualifies, fails, or can't be judged. Read-only. |
 | Live app / demo | _to be created after approval (no public URL yet)_ |
-| GitHub (public) | https://github.com/dorakingx/cashrun — currently **private**; must be made public before submission |
+| GitHub (public) | https://github.com/dorakingx/cashrun — public since 2026-12-02 (owner approved) |
 | Demo video (≤ 3 min) | _to be uploaded after approval_ |
 | Track | Trading & Financial Markets (one project, one track) |
 

@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T18:16:29+09:00",
+  "updated": "2026-12-02T18:23:30+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "UI frozen at v4.4 (your D3 = A). README images and the demo video (2:46, silent + English SRT) are re-recorded on it; 97 unit + 32 E2E tests pass. Next: your OK for each public step, starting with P1 (make the repo public).",
-    "ja": "UIはv4.4で確定（D3=A）。README画像とデモ動画（2分46秒、無音＋英語SRT）を撮り直し済み。ユニット97・E2E32合格。次は公開系の各ステップの承認で、まずP1（リポジトリ公開）から。"
+    "en": "Repo is public (D4 A). UI frozen at v4.4, demo video and README images re-recorded, 97 unit + 32 E2E tests pass. Next: D5 — deploy a live demo.",
+    "ja": "リポジトリを公開しました（D4 A）。UIはv4.4で確定、デモ動画とREADME画像は撮り直し済み、ユニット97・E2E32合格。次はD5：ライブデモのデプロイ。"
   },
   "current_phase": "verify",
   "phases": [
@@ -86,7 +86,7 @@
   "links": [
     {
       "kind": "repo",
-      "label": "dorakingx/cashrun (private)",
+      "label": "dorakingx/cashrun",
       "url": "https://github.com/dorakingx/cashrun"
     },
     {
@@ -258,7 +258,7 @@
     },
     {
       "id": "D4",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "P1 — make dorakingx/cashrun public",
         "ja": "P1 — dorakingx/cashrun を公開する"
@@ -311,6 +311,65 @@
       "changes_answer": {
         "en": "Choose B if you want the smallest possible repo; C if you prefer to stay private while improving.",
         "ja": "最小サイズにしたいならB、改善中は非公開にしたいならC。"
+      },
+      "decision": "D4 A: public now",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "D5",
+      "status": "open",
+      "title": {
+        "en": "P2 — deploy the live demo",
+        "ja": "P2 — ライブデモのデプロイ"
+      },
+      "context": {
+        "en": "The submission asks for a live app link. CashRun needs a server (Next.js API routes) to keep the CoinGecko key off the client. The free Analyst access ends 31 Dec 2026; after that live mode falls back to keyless and the recorded sample keeps working. A public URL is a first-time external deploy, so it needs your OK. Vercel login and setting the key as an environment variable are steps only you can do (I never handle the key value).",
+        "ja": "提出にはライブアプリのリンクが必要です。CashRunはCoinGeckoキーをブラウザに出さないためサーバー（Next.jsのAPIルート）が必要です。無料Analystアクセスは2026年12月31日まで。その後もライブはキーなしで動き、記録サンプルは動き続けます。公開URLは初回の外部デプロイなので承認が必要です。Vercelへのログインとキーの環境変数設定はご本人の操作です（キーの値は扱いません）。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Deploy to Vercel (Hobby, free) with the CoinGecko key as a server env var you set; I prepare the project, you log in and paste the key in Vercel's settings",
+            "ja": "Vercel（無料Hobby）にデプロイ。CoinGeckoキーはご本人がVercelの設定に貼る環境変数。プロジェクト準備は私、ログインとキー貼付はご本人"
+          },
+          "tradeoff": {
+            "en": "Full live demo with batched CoinGecko prices; needs ~5 minutes of your time.",
+            "ja": "CoinGeckoのバッチ価格まで使えるフルのライブデモ。ご本人の作業は約5分。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Deploy without any key (keyless CoinGecko, 1 address per request) — sample mode is the main demo",
+            "ja": "キーなしでデプロイ（CoinGeckoキーなし、1リクエスト1アドレス）。記録サンプルを主なデモに"
+          },
+          "tradeoff": {
+            "en": "No key handling; live mode is slower and shows fewer CoinGecko features.",
+            "ja": "キーを扱わない。ライブは遅く、CoinGeckoの機能が一部しか見えない。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "No public demo; submit the repo and video only",
+            "ja": "公開デモなし。リポジトリと動画のみで提出"
+          },
+          "tradeoff": {
+            "en": "Judges cannot try it; weaker entry.",
+            "ja": "審査員が試せず、作品として弱くなる。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "The track is about using CoinGecko data; a live demo with the Analyst key shows it best. Per-client rate limits and the 40 req/min cap are already in the server.",
+        "ja": "このトラックはCoinGeckoデータの活用が主題で、Analystキー付きのライブデモが最もよく示せます。クライアント単位の制限（40回/分）はサーバーに実装済み。"
+      },
+      "changes_answer": {
+        "en": "B if you prefer not to put the key on any hosted service.",
+        "ja": "キーを外部ホスティングに置きたくなければB。"
       },
       "decision": "",
       "decided": ""
@@ -455,6 +514,16 @@
         "ja": "全履歴スキャン：キー・.env・ホームパス・メール"
       },
       "value": "0 findings"
+    },
+    {
+      "date": "2026-12-02T18:23:30+09:00",
+      "kind": "url",
+      "label": {
+        "en": "Repository made public (owner approved, D4 A); logged-out check",
+        "ja": "リポジトリ公開（D4 Aで承認）。ログアウト状態で確認"
+      },
+      "value": "HTTP 200",
+      "url": "https://github.com/dorakingx/cashrun"
     }
   ],
   "checklist": [
@@ -807,22 +876,22 @@
   },
   "next": {
     "proposal": {
-      "en": "After D4: P2 deploy the live demo (Vercel, CoinGecko key as a server secret), P3 narration choice, P4 video upload, P5 submission — each asked separately.",
-      "ja": "D4の後：P2 ライブデモのデプロイ（Vercel、CoinGeckoキーはサーバー側の秘密情報）、P3 ナレーション、P4 動画アップロード、P5 提出 — それぞれ個別に確認します。"
+      "en": "After D5: deploy and check every link logged out; then P3 narration, P4 video upload, P5 submission — each asked separately.",
+      "ja": "D5の後：デプロイしてログアウト状態で全リンクを確認。その後P3ナレーション、P4動画アップロード、P5提出を個別に確認します。"
     },
     "needs_from_you": {
-      "en": "Answer D4 (P1).",
-      "ja": "D4（P1）への回答。"
+      "en": "Answer D5 (P2).",
+      "ja": "D5（P2）への回答。"
     },
     "reply": {
-      "en": "app-studio cashrun: D4 A",
-      "ja": "app-studio cashrun: D4 は A で進めて"
+      "en": "app-studio cashrun: D5 A",
+      "ja": "app-studio cashrun: D5 は A で進めて"
     }
   },
   "repo": {
     "github": "dorakingx/cashrun",
-    "visibility": "private",
-    "public_approved": false,
+    "visibility": "public",
+    "public_approved": true,
     "pushed": "verified",
     "head": "94bbe16",
     "read_only": false
@@ -890,6 +959,15 @@
         "ja": "D3=A：UIをv4.4で確定。README画像とデモ動画を撮り直し。D4（リポジトリ公開）を提示"
       },
       "human": "D3 A: freeze UI"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "ship",
+      "summary": {
+        "en": "D4 = A: repository made public; D5 (deploy) opened",
+        "ja": "D4=A：リポジトリを公開。D5（デプロイ）を提示"
+      },
+      "human": "D4 A: public now"
     }
   ]
 }
