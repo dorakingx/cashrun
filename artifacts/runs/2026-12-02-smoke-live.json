@@ -1,0 +1,54 @@
+[keys] COINGECKO_API_KEY: loaded from Keychain
+[keys] JUPITER_API_KEY: not set (keyless/default)
+[keys] SOLANA_RPC_URL: not set (keyless/default)
+{
+ "at": "2026-12-02T06:21:52.054Z",
+ "durationMs": 2446,
+ "holdings": {
+  "count": 60,
+  "candidates": 2,
+  "coverage": "complete",
+  "usdc": "confirmed",
+  "rpcRequests": 5,
+  "notes": [
+   "Read at slots #–# (separate reads, not one atomic snapshot)",
+   "CoinGecko wallet list: 34 tokens over 1 page(s) (complete); 1 not seen by RPC",
+   "CoinGecko network last_updated_at 2026-12-02T06:19:16Z (meaning not documented; not a price time)"
+  ]
+ },
+ "prices": {
+  "requested": 3,
+  "ok": 3,
+  "withSourceTime": 3,
+  "requests": 1,
+  "source": "CoinGecko API (Analyst key)"
+ },
+ "plan": [
+  {
+   "symbol": "JUP",
+   "state": "quote",
+   "amounts": 1
+  },
+  {
+   "symbol": "RAY",
+   "state": "no-amount",
+   "amounts": 0
+  }
+ ],
+ "quotes": {
+  "requests": 1,
+  "results": [
+   "ok:okx:slip50"
+  ]
+ },
+ "states": [
+  {
+   "symbol": "JUP",
+   "display": "does-not-meet"
+  },
+  {
+   "symbol": "RAY",
+   "display": "no-amount"
+  }
+ ]
+}

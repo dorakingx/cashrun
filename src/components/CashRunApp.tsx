@@ -453,11 +453,11 @@ function AssetBlock({ a, selected, onSelect }: { a: AssetRow; selected: Selected
                 const st: AssetState = r.assessment ? r.assessment.overall : r.result && !r.result.ok ? 'insufficient-data' : 'pending';
                 return (
                   <tr key={r.key} className={isSel ? 'selected' : ''}>
-                    <td>{tok(r.amount, a.decimals, a.symbol)}</td>
-                    <td className="num">{q ? usdc(q.outRaw) : '—'}</td>
-                    <td className="num">{q ? usdc(q.minOutRaw) : '—'}</td>
-                    <td className="num">{r.assessment ? pct(r.assessment.gMinimum) : '—'}</td>
-                    <td>
+                    <td data-label="Sell">{tok(r.amount, a.decimals, a.symbol)}</td>
+                    <td data-label="Expected (Q)" className="num">{q ? usdc(q.outRaw) : '—'}</td>
+                    <td data-label="Minimum (L)" className="num">{q ? usdc(q.minOutRaw) : '—'}</td>
+                    <td data-label="Gap on L" className="num">{r.assessment ? pct(r.assessment.gMinimum) : '—'}</td>
+                    <td data-label="Result">
                       <StateBadge s={st} row />
                       {r.result && !r.result.ok && <div className="small">{FAILURE_TEXT[r.result.code] ?? r.result.message}</div>}
                       {r.assessment && r.assessment.overall !== 'meets-quote-conditions' && (
