@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T16:05:00+09:00",
+  "updated": "2026-12-02T18:30:00+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "Built and tested (97 unit, 28 E2E); independent review fixed; UI redesigned picture-first. Now studying top apps' UI to push icons/illustrations further, then demo video.",
-    "ja": "実装・テスト済み（ユニット97、E2E 28）、独立レビュー指摘を修正、UIを図中心に再設計。優れたアプリのUIを調査してアイコン・イラスト化をさらに進め、その後デモ動画。"
+    "en": "App works end to end (97 unit, 28 E2E). UI quality loop running: independent AI scores 2.2 → 2.4 → 3.0 → 2.7 (iter 3) → iter 4 under review; target ≥ 4 on every criterion. Nothing public yet.",
+    "ja": "アプリは端から端まで動作（ユニット97、E2E 28）。UI品質ループ実行中：独立AI採点 2.2→2.4→3.0→2.7（第3回）→第4回採点中、目標は全項目4以上。公開系は未実施。"
   },
   "current_phase": "verify",
   "phases": [
@@ -205,69 +205,65 @@
   ],
   "changes": [
     {
-      "en": "New local repository created (no existing CashRun project found); GitHub repo not created.",
-      "ja": "新規ローカルリポジトリを作成（既存CashRunなし）。GitHubリポジトリは未作成。"
+      "en": "Skill: Keychain key dialog; UI/UX rules from research and benchmark apps; UI quality loop (independent critique until all criteria ≥ 4)",
+      "ja": "スキル：Keychainキー保存ダイアログ、調査とベンチマークに基づくUI/UXルール、UI品質ループ（全項目4以上まで独立批評）"
     },
     {
-      "en": "Official pages re-read: no conflict with the handover. New details: Analyst = 500k calls / 500 RPM, attribution text \"Data by Coingecko API\", an excluded-countries list exists.",
-      "ja": "公式ページを再確認：引継ぎ内容と矛盾なし。新規情報：Analyst=50万コール/500RPM、帰属表記「Data by Coingecko API」、対象外国リストの存在。"
+      "en": "Product: picture-first UI v3.3 (goal bar, token rows with proceeds bars, You sell → You get, rules sheet, phone peek sheet)",
+      "ja": "プロダクト：図中心のUI v3.3（ゴールバー、受取額バー付きトークン行、売る→受け取る、ルールシート、スマホのピーク表示）"
     },
     {
-      "en": "CoinGecko Analyst key email arrived today (04:59 UTC); the key is not yet in the Keychain.",
-      "ja": "CoinGecko Analystキーのメールが本日到着（04:59 UTC）。キーは未だKeychainに未登録。"
-    },
-    {
-      "en": "Canonical USDC mint verified on-chain: 6 decimals, classic SPL Token program.",
-      "ja": "正規USDC mintをオンチェーンで照合：decimals 6、通常SPL Tokenプログラム。"
+      "en": "Independent code review: 12 findings fixed with regression tests",
+      "ja": "独立コードレビュー：12件の指摘を回帰テスト付きで修正"
     }
   ],
   "risks": [
     {
-      "severity": "high",
+      "severity": "medium",
       "blocker": false,
       "text": {
-        "en": "No live CoinGecko or Jupiter request made yet; the meaning of L (fee inclusion in outAmount) is unconfirmed.",
-        "ja": "CoinGecko・Jupiterへの実リクエストは未実施。L（outAmountの手数料包含）の意味は未確認。"
+        "en": "UI target (all criteria ≥ 4 from an independent AI critic) not reached yet; AI scores vary between reviewers; no real-user test.",
+        "ja": "UI目標（独立AI批評で全項目4以上）は未達。AI採点はレビュアー間でばらつく。実ユーザーテストは未実施。"
       },
       "mitigation": {
-        "en": "First step of Phase 3: small live reads on 2–3 assets; if meanings don't line up, narrow scope instead of faking values.",
-        "ja": "Phase 3冒頭で2〜3資産の小さな実読取り。意味が揃わなければ値を偽らず対応範囲を絞る。"
+        "en": "Continue the loop; report scores as AI-reviewed only.",
+        "ja": "ループ継続。AI採点であることを明記。"
       }
     },
     {
       "severity": "medium",
       "blocker": false,
       "text": {
-        "en": "CoinGecko key not in the Keychain yet.",
-        "ja": "CoinGeckoキーがKeychain未登録。"
+        "en": "Repo, demo deploy, video upload and submission need your explicit OK (each).",
+        "ja": "リポジトリ公開・デモ公開・動画アップロード・提出は個別に明示OKが必要。"
       },
       "mitigation": {
-        "en": "You store it (service COINGECKO_API_KEY); recorded snapshots let design/build proceed meanwhile.",
-        "ja": "ご本人が保存（service COINGECKO_API_KEY）。それまでは記録済みsnapshotで設計・実装を進行可。"
-      }
-    },
-    {
-      "severity": "medium",
-      "blocker": false,
-      "text": {
-        "en": "AI voice, video language, repo-public timing and edits after submission are not stated in the rules.",
-        "ja": "AI音声、動画言語、リポジトリ公開時期、提出後の編集可否が公式に未記載。"
-      },
-      "mitigation": {
-        "en": "Kept as open items; decide in Phase 5 (own voice is the safe fallback).",
-        "ja": "未決事項として保持し、Phase 5で判断（本人録音が安全な代替）。"
+        "en": "Prepared locally; decision cards when the UI loop ends.",
+        "ja": "ローカルで準備済み。UIループ終了時に判断カードを提示。"
       }
     },
     {
       "severity": "low",
       "blocker": false,
       "text": {
-        "en": "Free Analyst access ends 31 Dec 2026; the live demo stops working with live data after that.",
-        "ja": "無料Analystアクセスは2026年12月31日終了。以後ライブデータでのデモは停止。"
+        "en": "AI narration is not covered by the official rules.",
+        "ja": "AIナレーションは公式ルールに記載なし。"
       },
       "mitigation": {
-        "en": "Ship a recorded-snapshot mode clearly labelled as such.",
-        "ja": "明示ラベル付きの記録済みsnapshotモードを用意。"
+        "en": "Video ships with captions (external SRT); narration only after your decision.",
+        "ja": "字幕（外部SRT）で納品、ナレーションは判断後。"
+      }
+    },
+    {
+      "severity": "low",
+      "blocker": false,
+      "text": {
+        "en": "Free Analyst access ends 31 Dec 2026.",
+        "ja": "無料Analystアクセスは2026年12月31日まで。"
+      },
+      "mitigation": {
+        "en": "Recorded sample mode keeps working.",
+        "ja": "記録済みサンプルは継続動作。"
       }
     }
   ],
@@ -530,8 +526,8 @@
         "ja": "セキュリティ基本確認（OWASP ASVS L1 相当、依存の脆弱性）",
         "en": "Security basics (OWASP ASVS L1-level, dependency audit)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "server-only keys; verified-mint allowlist; per-client live limit; body size check; CSP headers",
       "required": true
     },
     {
@@ -564,7 +560,7 @@
         "en": "README: overview, demo/video links, architecture, verified run steps"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": "README drafted; final screenshots after the UI loop",
       "required": true
     },
     {
@@ -575,7 +571,7 @@
         "en": "Demo video within the limit, problem + user in the first 30 s, captions as external SRT (never burned in)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": "pipeline works (165 s, 1920×1080, SRT); re-record after final UI; no narration (AI voice not covered by rules)",
       "required": true
     },
     {
@@ -647,12 +643,38 @@
   ],
   "this_round": {
     "title": {
-      "en": "Phases 2–5 (automatic)",
-      "ja": "Phase 2〜5（自動実行）"
+      "en": "Phases 2–4 + UI quality loop (automatic)",
+      "ja": "Phase 2〜4＋UI品質ループ（自動）"
     },
     "date": "2026-12-02",
-    "done": [],
-    "not_done": []
+    "done": [
+      {
+        "en": "Design frozen, app built, live smoke with Analyst key, V1 5/5, V3 measured",
+        "ja": "設計固定、実装、Analystキーでライブ確認、V1 5/5、V3計測"
+      },
+      {
+        "en": "Independent code review fixed (RFQ slippage, clock, live staleness, amounts, refresh)",
+        "ja": "独立コードレビュー指摘を修正"
+      },
+      {
+        "en": "UI redesigned 4× from independent critiques; skill updated 3×",
+        "ja": "独立批評に基づきUIを4回改善、スキルを3回更新"
+      }
+    ],
+    "not_done": [
+      {
+        "en": "No deploy, no public repo, no video upload, no submission",
+        "ja": "デプロイ・公開・動画アップロード・提出は未実施"
+      },
+      {
+        "en": "No real-user test (V2 not run)",
+        "ja": "実ユーザーテスト（V2）は未実施"
+      },
+      {
+        "en": "UI target not yet reached",
+        "ja": "UI目標は未達"
+      }
+    ]
   },
   "next": {
     "proposal": {
@@ -673,7 +695,7 @@
     "visibility": "private",
     "public_approved": false,
     "pushed": "verified",
-    "head": "b44114d",
+    "head": "3246bb5",
     "read_only": false
   },
   "log": [
