@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "cashrun", "runtimeExecutable": "bash", "runtimeArgs": ["scripts/dev-with-keychain.sh", "next", "start", "-p", "3210"], "port": 3210 }
+  ]
+}

@@ -1,0 +1,346 @@
+[keys] COINGECKO_API_KEY: not set (keyless/default)
+[keys] JUPITER_API_KEY: not set (keyless/default)
+[keys] SOLANA_RPC_URL: not set (keyless/default)
+{
+ "at": "2026-12-02T06:03:41.541Z",
+ "rpc": {
+  "slot": 476460815,
+  "mints": {
+   "JUP": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "ext": []
+   },
+   "BONK": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 5,
+    "ext": []
+   },
+   "JTO": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 9,
+    "ext": []
+   },
+   "PYTH": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "ext": []
+   },
+   "WIF": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "ext": []
+   },
+   "RAY": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "ext": []
+   },
+   "W": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "ext": []
+   },
+   "WSOL": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 9,
+    "ext": []
+   },
+   "USDC": {
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "ext": []
+   }
+  }
+ },
+ "coingecko": {
+  "keyed": false,
+  "simple": {
+   "status": 400,
+   "keys": 3,
+   "sample": {
+    "JUP": null,
+    "BONK": null,
+    "JTO": null,
+    "PYTH": null,
+    "WIF": null,
+    "RAY": null,
+    "W": null,
+    "WSOL": null,
+    "USDC": null
+   }
+  },
+  "onchain": {
+   "status": 401,
+   "attrs": null,
+   "prices": null
+  }
+ },
+ "jupiter": {
+  "keyed": false,
+  "quotes": [
+   {
+    "sym": "JUP",
+    "status": 200,
+    "ms": 473,
+    "inAmount": "100000000",
+    "outAmount": "24072828",
+    "otherAmountThreshold": "24072828",
+    "slippageBps": 0,
+    "swapMode": "ExactIn",
+    "mode": "ultra",
+    "router": "jupiterz",
+    "feeBps": 10,
+    "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "platformFee": {
+     "feeBps": 10,
+     "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    "priceImpact": -0.09997418833804742,
+    "priceImpactPct": "-0.0009997418833804742",
+    "transaction": null,
+    "gasless": true,
+    "sigFee": 0,
+    "prio": 0,
+    "rent": 0,
+    "routeSteps": 1,
+    "routeUsdcOutSum": "24072828",
+    "routePercents": [
+     100
+    ],
+    "topKeys": [
+     "inputMint",
+     "outputMint",
+     "inAmount",
+     "outAmount",
+     "otherAmountThreshold",
+     "swapMode",
+     "slippageBps",
+     "priceImpactPct",
+     "routePlan",
+     "feeMint",
+     "feeBps",
+     "transaction",
+     "gasless",
+     "jitOptimized",
+     "signatureFeeLamports",
+     "signatureFeePayer",
+     "prioritizationFeeLamports",
+     "prioritizationFeePayer",
+     "rentFeeLamports",
+     "rentFeePayer",
+     "requestId",
+     "swapType",
+     "router",
+     "guaranteedPrice",
+     "quoteId",
+     "maker",
+     "taker",
+     "platformFee",
+     "inUsdValue",
+     "outUsdValue",
+     "swapUsdValue",
+     "priceImpact",
+     "mode",
+     "totalTime"
+    ]
+   },
+   {
+    "sym": "BONK",
+    "status": 200,
+    "ms": 293,
+    "inAmount": "100000000000",
+    "outAmount": "2142656",
+    "otherAmountThreshold": "2142656",
+    "slippageBps": 0,
+    "swapMode": "ExactIn",
+    "mode": "ultra",
+    "router": "metis",
+    "feeBps": 10,
+    "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "platformFee": {
+     "feeBps": 10,
+     "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    "priceImpact": -0.22323644616903648,
+    "priceImpactPct": "-0.002232364461690365",
+    "transaction": null,
+    "gasless": false,
+    "sigFee": 0,
+    "prio": 0,
+    "rent": 0,
+    "routeSteps": 1,
+    "routeUsdcOutSum": "2144800",
+    "routePercents": [
+     100
+    ],
+    "topKeys": [
+     "swapType",
+     "inAmount",
+     "outAmount",
+     "otherAmountThreshold",
+     "swapMode",
+     "slippageBps",
+     "priceImpactPct",
+     "routePlan",
+     "feeMint",
+     "feeBps",
+     "platformFee",
+     "signatureFeeLamports",
+     "signatureFeePayer",
+     "prioritizationFeeLamports",
+     "prioritizationFeePayer",
+     "rentFeeLamports",
+     "rentFeePayer",
+     "transaction",
+     "gasless",
+     "jitOptimized",
+     "taker",
+     "inputMint",
+     "outputMint",
+     "router",
+     "guaranteedPrice",
+     "requestId",
+     "inUsdValue",
+     "outUsdValue",
+     "swapUsdValue",
+     "priceImpact",
+     "mode",
+     "totalTime"
+    ]
+   },
+   {
+    "sym": "JTO",
+    "status": 200,
+    "ms": 273,
+    "inAmount": "50000000000",
+    "outAmount": "11464577",
+    "otherAmountThreshold": "11464577",
+    "slippageBps": 0,
+    "swapMode": "ExactIn",
+    "mode": "ultra",
+    "router": "metis",
+    "feeBps": 10,
+    "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "platformFee": {
+     "feeBps": 10,
+     "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    "priceImpact": -0.31698264749820454,
+    "priceImpactPct": "-0.0031698264749820456",
+    "transaction": null,
+    "gasless": false,
+    "sigFee": 0,
+    "prio": 0,
+    "rent": 0,
+    "routeSteps": 3,
+    "routeUsdcOutSum": "11476053",
+    "routePercents": [
+     8.71,
+     100,
+     91.29
+    ],
+    "topKeys": [
+     "swapType",
+     "inAmount",
+     "outAmount",
+     "otherAmountThreshold",
+     "swapMode",
+     "slippageBps",
+     "priceImpactPct",
+     "routePlan",
+     "feeMint",
+     "feeBps",
+     "platformFee",
+     "signatureFeeLamports",
+     "signatureFeePayer",
+     "prioritizationFeeLamports",
+     "prioritizationFeePayer",
+     "rentFeeLamports",
+     "rentFeePayer",
+     "transaction",
+     "gasless",
+     "jitOptimized",
+     "taker",
+     "inputMint",
+     "outputMint",
+     "router",
+     "guaranteedPrice",
+     "requestId",
+     "inUsdValue",
+     "outUsdValue",
+     "swapUsdValue",
+     "priceImpact",
+     "mode",
+     "totalTime"
+    ]
+   },
+   {
+    "sym": "WSOL",
+    "status": 200,
+    "ms": 327,
+    "inAmount": "500000000",
+    "outAmount": "36137966",
+    "otherAmountThreshold": "36137966",
+    "slippageBps": 0,
+    "swapMode": "ExactIn",
+    "mode": "ultra",
+    "router": "jupiterz",
+    "feeBps": 2,
+    "feeMint": "So11111111111111111111111111111111111111112",
+    "platformFee": {
+     "feeBps": 2,
+     "feeMint": "So11111111111111111111111111111111111111112"
+    },
+    "priceImpact": -0.017718605696083443,
+    "priceImpactPct": "-0.00017718605696083443",
+    "transaction": null,
+    "gasless": true,
+    "sigFee": 0,
+    "prio": 0,
+    "rent": 0,
+    "routeSteps": 1,
+    "routeUsdcOutSum": "36137966",
+    "routePercents": [
+     100
+    ],
+    "topKeys": [
+     "inputMint",
+     "outputMint",
+     "inAmount",
+     "outAmount",
+     "otherAmountThreshold",
+     "swapMode",
+     "slippageBps",
+     "priceImpactPct",
+     "routePlan",
+     "feeMint",
+     "feeBps",
+     "transaction",
+     "gasless",
+     "jitOptimized",
+     "signatureFeeLamports",
+     "signatureFeePayer",
+     "prioritizationFeeLamports",
+     "prioritizationFeePayer",
+     "rentFeeLamports",
+     "rentFeePayer",
+     "requestId",
+     "swapType",
+     "router",
+     "guaranteedPrice",
+     "quoteId",
+     "maker",
+     "taker",
+     "platformFee",
+     "inUsdValue",
+     "outUsdValue",
+     "swapUsdValue",
+     "priceImpact",
+     "mode",
+     "totalTime"
+    ]
+   }
+  ]
+ }
+}

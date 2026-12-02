@@ -56,7 +56,7 @@ Validation (any failure → `invalid-response` with the field named):
   with their payer fields. Lamport fields describe SOL costs, never subtracted from Q or L.
 - `transaction` must be `null`; anything else is rejected (we never accept a transaction).
 
-Fee inclusion (T2): until Phase 3 evidence confirms that `outAmount` / `otherAmountThreshold` are
+Fee inclusion (T2) — resolved in §6 (confirmed net). Original rule: until Phase 3 evidence confirms that `outAmount` / `otherAmountThreshold` are
 already net of `platformFee` (fee mint = output mint), the constant `FEE_NET_CONFIRMED=false`
 makes the target condition `unknown` with reason `fee-inclusion-unconfirmed`. CashRun never
 deducts the fee itself.
@@ -86,3 +86,19 @@ host the per-instance limit must be divided — recorded as a known limit.
 
 Stale data turns a "meets" row into `needs-refresh`. Replayed recordings keep their recorded
 times and run on a recording clock; nothing is re-stamped.
+
+## 6. Phase 3 live findings (2026-12-02 06:03–06:05 UTC, keyless; raw files in artifacts/raw, not committed)
+
+Summaries: `artifacts/runs/2026-12-02-probe-live.json`, `artifacts/runs/2026-12-02-probe-live-2.json`.
+
+| Question | Observation | Decision |
+|---|---|---|
+| Mint attributes | JUP 6, BONK 5, JTO 9, PYTH 6, WIF 6, RAY 6, W 6, wSOL 9, USDC 6 decimals; all owned by the classic Token program, no extensions (slot 476460815) | verified list = these mints; decimals re-checked at runtime |
+| Is `outAmount` net of the platform fee? | BONK (metis): route USDC out 2144800 → `outAmount` 2142656 (−2144 = 10 bps = `feeBps`); JTO (metis): route USDC out 11476053 → 11464577 (−11476 ≈ 10 bps). wSOL: fee mint = input mint, route out = `outAmount`. | `outAmount` is already net of Jupiter's fee → `FEE_NET_CONFIRMED = true`; CashRun never deducts it again |
+| Meaning of `otherAmountThreshold` without `taker` | No `slippageBps` sent → `slippageBps` 0 and L = Q (all 4 quotes). With `slippageBps=50`, metis: L 2135620 = floor(Q 2146352 × 0.995); JupiterZ (RFQ): `slippageBps` 0 and L = Q even when 50 requested | CashRun sends an explicit `slippageBps` (user setting, default 50 bps) and shows the **returned** value; RFQ quotes show 0 bps and L = Q |
+| Expiry | `expireAt` null on all quotes | 30 s app policy stays |
+| No route / bad mint | amount 1 BONK unit → 400 "Failed to get quotes"; invalid mint → 400 "…is not a valid token mint" | `no-route` / `bad-request` |
+| Rate-limit headers | `x-ratelimit-remaining` 18 → 16 across calls | keyless spacing 2000 ms kept |
+| CoinGecko keyless | `simple/token_price` keyless allows **1 address per request** (error 10012 for 9); on-chain price keyless → 401 | without the Analyst key: one aggregated-price request per mint, no on-chain fallback; with the key: batched |
+| USDC price | 0.99959 USD, `last_updated_at` 1796191429 | confirms USDC must not be assumed to be 1 USD |
+| SOL costs in quote-only | lamport fields 0 with `gasless` true/false; no taker → not determined for execution | shown as "not determined (quote-only)" |

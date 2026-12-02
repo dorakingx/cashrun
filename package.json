@@ -1,0 +1,40 @@
+{
+  "name": "cashrun",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "bash scripts/dev-with-keychain.sh next dev -p 3210",
+    "build": "next build",
+    "start": "next start -p 3210",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "smoke:live": "bash scripts/dev-with-keychain.sh tsx scripts/smoke-live.ts",
+    "record:sample": "bash scripts/dev-with-keychain.sh tsx scripts/record-sample.ts"
+  },
+  "dependencies": {
+    "decimal.js": "10.6.0",
+    "next": "15.5.29",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@eslint/eslintrc": "3.3.1",
+    "@playwright/test": "1.56.1",
+    "@types/node": "20.19.25",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
+    "eslint": "9.38.0",
+    "eslint-config-next": "15.5.29",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

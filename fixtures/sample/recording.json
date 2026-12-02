@@ -1,0 +1,1078 @@
+{
+ "recordedAt": "2026-12-02T06:11:43.294Z",
+ "label": "Recorded snapshot: real CoinGecko prices, Jupiter quotes and on-chain mint attributes; SYNTHETIC wallet balances",
+ "wallet": {
+  "initial": {
+   "owner": "Samp1eWa11et111111111111111111111111111111",
+   "fetchedAt": "2026-12-02T06:11:43.416Z",
+   "slot": 476463060,
+   "nativeLamports": "800000000",
+   "accounts": [
+    {
+     "pubkey": "SampAcctUsdc1111111111111111111111111111111",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "program": "spl-token",
+     "raw": "125000000",
+     "decimals": 6,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctJup11111111111111111111111111111111",
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "program": "spl-token",
+     "raw": "4000000000",
+     "decimals": 6,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctBonk1111111111111111111111111111111",
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "program": "spl-token",
+     "raw": "3000000000000",
+     "decimals": 5,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctJto11111111111111111111111111111111",
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "program": "spl-token",
+     "raw": "300000000000",
+     "decimals": 9,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctWso11111111111111111111111111111111",
+     "mint": "So11111111111111111111111111111111111111112",
+     "program": "spl-token",
+     "raw": "1500000000",
+     "decimals": 9,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctW111111111111111111111111111111111",
+     "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+     "program": "spl-token",
+     "raw": "1000000000",
+     "decimals": 6,
+     "state": "frozen"
+    },
+    {
+     "pubkey": "SampAcctPyusd111111111111111111111111111111",
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "program": "token-2022",
+     "raw": "50000000",
+     "decimals": 6,
+     "state": "initialized"
+    }
+   ],
+   "mints": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "program": "spl-token",
+     "decimals": 6,
+     "supply": "8388564773888520",
+     "extensions": []
+    },
+    {
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "program": "spl-token",
+     "decimals": 6,
+     "supply": "6861485401304511",
+     "extensions": []
+    },
+    {
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "program": "spl-token",
+     "decimals": 5,
+     "supply": "8799426444485262303",
+     "extensions": []
+    },
+    {
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "program": "spl-token",
+     "decimals": 9,
+     "supply": "985840287621827647",
+     "extensions": []
+    },
+    {
+     "mint": "So11111111111111111111111111111111111111112",
+     "program": "spl-token",
+     "decimals": 9,
+     "supply": "0",
+     "extensions": []
+    },
+    {
+     "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+     "program": "spl-token",
+     "decimals": 6,
+     "supply": "9999956783914072",
+     "extensions": []
+    },
+    {
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "program": "token-2022",
+     "decimals": 6,
+     "supply": "736727705597289",
+     "extensions": [
+      "mintCloseAuthority",
+      "permanentDelegate",
+      "transferFeeConfig",
+      "confidentialTransferMint",
+      "confidentialTransferFeeConfig",
+      "transferHook",
+      "metadataPointer",
+      "tokenMetadata"
+     ]
+    }
+   ]
+  },
+  "refresh": {
+   "owner": "Samp1eWa11et111111111111111111111111111111",
+   "fetchedAt": "2026-12-02T06:12:40.010Z",
+   "slot": 476463321,
+   "nativeLamports": "800000000",
+   "accounts": [
+    {
+     "pubkey": "SampAcctUsdc1111111111111111111111111111111",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "program": "spl-token",
+     "raw": "140000000",
+     "decimals": 6,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctJup11111111111111111111111111111111",
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "program": "spl-token",
+     "raw": "3000000000",
+     "decimals": 6,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctBonk1111111111111111111111111111111",
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "program": "spl-token",
+     "raw": "3000000000000",
+     "decimals": 5,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctJto11111111111111111111111111111111",
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "program": "spl-token",
+     "raw": "300000000000",
+     "decimals": 9,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctWso11111111111111111111111111111111",
+     "mint": "So11111111111111111111111111111111111111112",
+     "program": "spl-token",
+     "raw": "1500000000",
+     "decimals": 9,
+     "state": "initialized"
+    },
+    {
+     "pubkey": "SampAcctW111111111111111111111111111111111",
+     "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+     "program": "spl-token",
+     "raw": "1000000000",
+     "decimals": 6,
+     "state": "frozen"
+    },
+    {
+     "pubkey": "SampAcctPyusd111111111111111111111111111111",
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "program": "token-2022",
+     "raw": "50000000",
+     "decimals": 6,
+     "state": "initialized"
+    }
+   ],
+   "mints": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "program": "spl-token",
+     "decimals": 6,
+     "supply": "8388561342981689",
+     "extensions": []
+    },
+    {
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "program": "spl-token",
+     "decimals": 6,
+     "supply": "6861485401304511",
+     "extensions": []
+    },
+    {
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "program": "spl-token",
+     "decimals": 5,
+     "supply": "8799426444485262303",
+     "extensions": []
+    },
+    {
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "program": "spl-token",
+     "decimals": 9,
+     "supply": "985840287621827647",
+     "extensions": []
+    },
+    {
+     "mint": "So11111111111111111111111111111111111111112",
+     "program": "spl-token",
+     "decimals": 9,
+     "supply": "0",
+     "extensions": []
+    },
+    {
+     "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+     "program": "spl-token",
+     "decimals": 6,
+     "supply": "9999956783914072",
+     "extensions": []
+    },
+    {
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "program": "token-2022",
+     "decimals": 6,
+     "supply": "736727705597289",
+     "extensions": [
+      "mintCloseAuthority",
+      "permanentDelegate",
+      "transferFeeConfig",
+      "confidentialTransferMint",
+      "confidentialTransferFeeConfig",
+      "transferHook",
+      "metadataPointer",
+      "tokenMetadata"
+     ]
+    }
+   ]
+  }
+ },
+ "prices": {
+  "initial": [
+   {
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "usd": "0.99959",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:36.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:11:43.423Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "usd": "0.00000215",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:36.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:11:43.686Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "usd": "0.230328",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:28.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:11:46.153Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "usd": "0.241242",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:28.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:11:48.642Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "So11111111111111111111111111111111111111112",
+    "usd": "72.33",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:48.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:11:51.148Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   }
+  ],
+  "refresh": [
+   {
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "usd": "0.99959",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:36.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:12:40.010Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "usd": "0.00000215",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:36.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:12:40.061Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "usd": "0.230328",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:28.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:12:42.536Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "usd": "0.241242",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:28.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:12:45.034Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   },
+   {
+    "mint": "So11111111111111111111111111111111111111112",
+    "usd": "72.33",
+    "unit": "usd-per-whole-token",
+    "sourceAsOf": "2026-12-02T06:11:48.000Z",
+    "sourceAsOfMeaning": "CoinGecko last_updated_at for this price",
+    "fetchedAt": "2026-12-02T06:12:47.542Z",
+    "source": "CoinGecko public API (keyless, 1 address per request) · aggregated price",
+    "status": "ok"
+   }
+  ]
+ },
+ "quotes": {
+  "initial": {
+   "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|1553818365|50": {
+    "ok": true,
+    "amount": "1553818365",
+    "quote": {
+     "appRequestId": "rec-initial-0",
+     "providerRequestId": "01a23561-86f0-714f-812b-c4ba5949f4f5",
+     "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1553818365",
+     "outRaw": "374127611",
+     "minOutRaw": "372256972",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "Phoenix",
+      "Phoenix",
+      "Obsidian"
+     ],
+     "priceImpact": {
+      "value": -0.20058203626608603,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:11:53.996Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|1776909183|50": {
+    "ok": true,
+    "amount": "1776909183",
+    "quote": {
+     "appRequestId": "rec-initial-1",
+     "providerRequestId": "01a23561-8e7f-71af-bc46-2cb65b155028",
+     "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1776909183",
+     "outRaw": "427884955",
+     "minOutRaw": "425745530",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Whirlpool",
+      "Obsidian",
+      "JupiterRfqV2"
+     ],
+     "priceImpact": {
+      "value": -0.1908671328976983,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:11:55.932Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|2000000000|50": {
+    "ok": true,
+    "amount": "2000000000",
+    "quote": {
+     "appRequestId": "rec-initial-2",
+     "providerRequestId": "01a23561-9650-7446-8a76-c552b3f11bc6",
+     "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "2000000000",
+     "outRaw": "481542182",
+     "minOutRaw": "479134471",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "Obsidian",
+      "Phoenix"
+     ],
+     "priceImpact": {
+      "value": -0.2040679674252285,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:11:57.931Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "So11111111111111111111111111111111111111112|750000000|50": {
+    "ok": true,
+    "amount": "750000000",
+    "quote": {
+     "appRequestId": "rec-initial-3",
+     "providerRequestId": "01a23561-9e22-70be-a52a-fd272d1a3d06",
+     "inputMint": "So11111111111111111111111111111111111111112",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "750000000",
+     "outRaw": "54243968",
+     "minOutRaw": "54243968",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 0,
+     "router": "jupiterz",
+     "routeLabels": [
+      "JupiterZ"
+     ],
+     "priceImpact": {
+      "value": -0.005610986397695767,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 2,
+      "feeMint": "So11111111111111111111111111111111111111112",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:11:59.933Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL|150000000000|50": {
+    "ok": true,
+    "amount": "150000000000",
+    "quote": {
+     "appRequestId": "rec-initial-4",
+     "providerRequestId": "01a23561-a5f2-7576-b60e-949f7966f05e",
+     "inputMint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "150000000000",
+     "outRaw": "34394444",
+     "minOutRaw": "34222471",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Obsidian",
+      "Meteora DLMM"
+     ],
+     "priceImpact": {
+      "value": -0.5111473395214948,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:01.925Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|1500000000000|50": {
+    "ok": true,
+    "amount": "1500000000000",
+    "quote": {
+     "appRequestId": "rec-initial-5",
+     "providerRequestId": "01a23561-adc2-772e-bc23-f12b9d58550d",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1500000000000",
+     "outRaw": "32251234",
+     "minOutRaw": "32089977",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Obsidian"
+     ],
+     "priceImpact": {
+      "value": -0.1867313287988161,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:03.933Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|750000000000|50": {
+    "ok": true,
+    "amount": "750000000000",
+    "quote": {
+     "appRequestId": "rec-initial-6",
+     "providerRequestId": "01a23561-b592-73eb-ba1a-5016f8f3b67f",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "750000000000",
+     "outRaw": "16127180",
+     "minOutRaw": "16046544",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Obsidian"
+     ],
+     "priceImpact": {
+      "value": -0.27502562053495566,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:05.936Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|2400000000000|50": {
+    "ok": true,
+    "amount": "2400000000000",
+    "quote": {
+     "appRequestId": "rec-initial-7",
+     "providerRequestId": "01a23561-bd67-759c-97c2-6b73d951c686",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "2400000000000",
+     "outRaw": "51607162",
+     "minOutRaw": "51349126",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "HumidiFi"
+     ],
+     "priceImpact": {
+      "value": -0.274666195382168,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:07.948Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|1200000000000|50": {
+    "ok": true,
+    "amount": "1200000000000",
+    "quote": {
+     "appRequestId": "rec-initial-8",
+     "providerRequestId": "01a23561-c535-708d-acc1-da1dacacf0ef",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1200000000000",
+     "outRaw": "25802922",
+     "minOutRaw": "25673907",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Scorch",
+      "Flint",
+      "HumidiFi"
+     ],
+     "priceImpact": {
+      "value": -0.2772130897445117,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:09.952Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   }
+  },
+  "refresh": {
+   "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|1491665631|50": {
+    "ok": true,
+    "amount": "1491665631",
+    "quote": {
+     "appRequestId": "rec-refresh-0",
+     "providerRequestId": "01a23562-6322-732c-b174-2e3bf1530f64",
+     "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1491665631",
+     "outRaw": "358669871",
+     "minOutRaw": "358669871",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 0,
+     "router": "jupiterz",
+     "routeLabels": [
+      "JupiterZ"
+     ],
+     "priceImpact": {
+      "value": -0.24061107169676713,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:50.371Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|1495832816|50": {
+    "ok": true,
+    "amount": "1495832816",
+    "quote": {
+     "appRequestId": "rec-refresh-1",
+     "providerRequestId": "01a23562-6ad3-717e-b9d1-8f7b6646b0c9",
+     "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1495832816",
+     "outRaw": "359671763",
+     "minOutRaw": "359671763",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 0,
+     "router": "jupiterz",
+     "routeLabels": [
+      "JupiterZ"
+     ],
+     "priceImpact": {
+      "value": -0.24064004953204704,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:52.336Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|1500000000|50": {
+    "ok": true,
+    "amount": "1500000000",
+    "quote": {
+     "appRequestId": "rec-refresh-2",
+     "providerRequestId": "01a23562-72a9-718e-8ffa-66e5553f749c",
+     "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1500000000",
+     "outRaw": "360673662",
+     "minOutRaw": "360673662",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 0,
+     "router": "jupiterz",
+     "routeLabels": [
+      "JupiterZ"
+     ],
+     "priceImpact": {
+      "value": -0.24066686371136373,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:54.346Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "So11111111111111111111111111111111111111112|750000000|50": {
+    "ok": true,
+    "amount": "750000000",
+    "quote": {
+     "appRequestId": "rec-refresh-3",
+     "providerRequestId": "01a23562-7a78-703f-9166-2b47d33b8f26",
+     "inputMint": "So11111111111111111111111111111111111111112",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "750000000",
+     "outRaw": "54215974",
+     "minOutRaw": "53944894",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Obsidian"
+     ],
+     "priceImpact": {
+      "value": -0.02536614299717285,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 2,
+      "feeMint": "So11111111111111111111111111111111111111112",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:56.341Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL|150000000000|50": {
+    "ok": true,
+    "amount": "150000000000",
+    "quote": {
+     "appRequestId": "rec-refresh-4",
+     "providerRequestId": "01a23562-8245-716b-b06e-93f80cd6a9a1",
+     "inputMint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "150000000000",
+     "outRaw": "34393435",
+     "minOutRaw": "34221467",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Byreal",
+      "Flint",
+      "Meteora DLMM"
+     ],
+     "priceImpact": {
+      "value": -0.5147532685666709,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:12:58.311Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|1500000000000|50": {
+    "ok": true,
+    "amount": "1500000000000",
+    "quote": {
+     "appRequestId": "rec-refresh-5",
+     "providerRequestId": "01a23562-8a1a-77e2-98cd-ca6b59c05352",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1500000000000",
+     "outRaw": "32250416",
+     "minOutRaw": "32089164",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "okx",
+     "routeLabels": [
+      "OKX DEX Router"
+     ],
+     "priceImpact": {
+      "value": -0.14237012787099831,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:13:00.347Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|750000000000|50": {
+    "ok": true,
+    "amount": "750000000000",
+    "quote": {
+     "appRequestId": "rec-refresh-6",
+     "providerRequestId": "01a23562-91e8-718f-982b-4f3fde9665de",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "750000000000",
+     "outRaw": "16118537",
+     "minOutRaw": "16037944",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Whirlpool",
+      "Manifest",
+      "ZeroFi"
+     ],
+     "priceImpact": {
+      "value": -0.1836812383309055,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:13:02.347Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|2400000000000|50": {
+    "ok": true,
+    "amount": "2400000000000",
+    "quote": {
+     "appRequestId": "rec-refresh-7",
+     "providerRequestId": "01a23562-99b7-77c6-9c27-7f630bfe42d7",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "2400000000000",
+     "outRaw": "51579143",
+     "minOutRaw": "51579143",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 0,
+     "router": "jupiterz",
+     "routeLabels": [
+      "JupiterZ"
+     ],
+     "priceImpact": {
+      "value": -0.1840206724850179,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:13:04.343Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   },
+   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|1200000000000|50": {
+    "ok": true,
+    "amount": "1200000000000",
+    "quote": {
+     "appRequestId": "rec-refresh-8",
+     "providerRequestId": "01a23562-a188-7610-989d-dd6c052c3081",
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inRaw": "1200000000000",
+     "outRaw": "25788937",
+     "minOutRaw": "25659992",
+     "slippageBpsRequested": 50,
+     "slippageBpsReturned": 50,
+     "router": "metis",
+     "routeLabels": [
+      "Whirlpool",
+      "Phoenix",
+      "ZeroFi",
+      "Whirlpool",
+      "Manifest"
+     ],
+     "priceImpact": {
+      "value": -0.18830169864095447,
+      "unit": "percentage-points"
+     },
+     "fee": {
+      "feeBps": 10,
+      "feeMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "platformFeeRaw": null,
+      "netOfFee": "confirmed"
+     },
+     "solCosts": {
+      "signatureLamports": 0,
+      "prioritizationLamports": 0,
+      "rentLamports": 0,
+      "note": "Quote only (no taker): SOL costs are not determined for execution"
+     },
+     "fetchedAt": "2026-12-02T06:13:06.348Z",
+     "expireAt": null,
+     "source": "Jupiter Swap API v2 /order (keyless, quote only)"
+    }
+   }
+  }
+ }
+}
