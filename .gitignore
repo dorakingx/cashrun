@@ -24,3 +24,6 @@ artifacts/screens/
 artifacts/ui/*/*.jpg
 !artifacts/ui/iter-*/1440-light-03-result.jpg
 !artifacts/ui/iter-*/390-light-03-result.jpg
+
+# Vercel local link
+.vercel
