@@ -4,7 +4,7 @@
 bring your _total_ USDC to a target while keeping what you want to keep — with the reason each option
 qualifies, fails, or cannot be judged.** Read-only: no wallet connection, no signing, no swaps.
 
-![Result screen: 375 USDC to go; JUP meets your conditions (green dots on its sell track), wSOL and JTO fall short; the selected sale is drawn as JUP → USDC with three checks](docs/images/1-compare.png)
+![Result: 375 USDC to go. JUP meets your rules (green ✓ markers past the 375 needed line); wSOL and JTO are too small; the panel shows You sell 1,570 JUP → You get ≥ 376.30 USDC, in rules, −0.66% vs CoinGecko](docs/images/1-compare.png)
 
 Built for **Long Tail — Trading & Financial Markets** (CoinGecko API × Superteam, 1–15 Dec 2026).
 New project: first commit 2 Dec 2026; everything here was built during the hackathon.
@@ -55,13 +55,15 @@ result screen, widths 320/390/768/1440). Live smoke: `npm run smoke:live` (print
 On screen it is a picture, not a table (patterns from Wise, Uniswap, Monzo and Apple's HIG; see
 docs/ui-iterations.md):
 - a **goal bar** from what you hold to the 🏁 target, with the selected sale drawn on it (solid = at least, light = estimate);
-- one **row per token**: a status badge (icon + 1–2 words: Meets rules · Too small · Price too low · Can't tell · Old quote ·
-  Kept · Skipped) and a bar of "USDC you get at least" with a dot per checked amount and a tick at what is needed;
-- a **You sell → You get** card for the selected dot with three check tiles (Rules · Target · Fair price) and a freshness ring;
-- rules behind one gear button (max sell %, max gap vs CoinGecko, slippage, tokens to keep);
-- exact values, sources, times and limits one tap away under "Numbers & sources".
+- one **row per token**: its verdict as icon + 1–2 words (Meets rules · Too small · Price too low · Can't tell · Old quote ·
+  Kept · Not checked) and a bar of "USDC you get at least" with a marker per checked amount and one shared "needed" line;
+- the selected sale: verdict first ("Covers it"), **You sell → You get** (minimum ≥ and estimate ≈), two check chips
+  (in rules · gap vs CoinGecko) and a freshness ring with Refresh; on phones a slim strip that expands into a sheet;
+- rules behind one button (max sell %, max price gap, slippage, tokens to keep);
+- exact values, sources, times and limits one tap away under "Details".
+The UI went through an independent critique loop (docs/ui-iterations.md); scores are AI-reviewed, not user-tested.
 
-![Rule change: with a 0.5 % gap limit JUP no longer qualifies — same tokens, different answer](docs/images/2-condition-change.png)
+![Rule change: with a 0.5 % max price gap, none work — JUP's row turns red with "gap over 0.5%"](docs/images/2-condition-change.png)
 
 ## How the CoinGecko API is used
 
@@ -77,7 +79,7 @@ Measured effect on the sample (docs/v3-coingecko.md): without CoinGecko no optio
 compared set changes, and the smallest qualifying JUP sale among checked amounts is 2,000 instead of
 1,570.03 JUP (21 % fewer JUP sold with CoinGecko). For tokens that cannot reach the target it changes nothing.
 
-![Missing price (injected on purpose): JUP could cover the target but its price is missing, so it is "Not enough data to assess" — never a pass](docs/images/3-missing-price.png)
+![Missing price (removed on purpose): JUP could cover the target but has no reference price, so it is "Can't tell" — never a pass](docs/images/3-missing-price.png)
 
 Price data by [CoinGecko](https://www.coingecko.com).
 
@@ -104,7 +106,7 @@ Price data by [CoinGecko](https://www.coingecko.com).
   independent alternatives — never added together, never "the best sale".
 - A passing row is a quote condition at a time, not an executed trade or a guarantee.
 
-![Refresh after a balance change: the selected amount is now above the limit and is invalidated](docs/images/4-refresh.png)
+![Refresh after a balance change: the picked amount is now over the 50 % max; the list is re-checked against the new balances](docs/images/4-refresh.png)
 
 ## Data modes
 
