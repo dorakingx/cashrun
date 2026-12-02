@@ -1,0 +1,701 @@
+{
+  "schema": 1,
+  "code": "cashrun",
+  "title": "CashRun",
+  "goal": "Compare single-asset partial-sale quotes on Solana to reach a total USDC target while keeping chosen holdings, with reasons and limits (Long Tail — Trading & Financial Markets)",
+  "kind": [
+    "web"
+  ],
+  "hackathon": true,
+  "updated": "2026-12-02T14:55:00+09:00",
+  "status": "awaiting_review",
+  "headline": {
+    "en": "Phase 1 done: SPEC, official rules (re-checked today, no conflicts) and API facts are written; commits are local only. Approve Phase 2 (design) and decide D1 (GitHub repo) and D2 (Jupiter key).",
+    "ja": "Phase 1完了：SPEC、公式条件（本日再確認・矛盾なし）、API事実を文書化。コミットはローカルのみ。Phase 2（設計）の承認と、D1（GitHubリポジトリ）・D2（Jupiterキー）のご判断をお願いします。"
+  },
+  "current_phase": "brief",
+  "phases": [
+    {
+      "id": "brief",
+      "name": {
+        "ja": "要件・ルール確認",
+        "en": "Brief & rules"
+      },
+      "status": "awaiting_review",
+      "gate_date": "2026-12-02",
+      "summary": {
+        "en": "SPEC.md, docs/rules.md, docs/sources.md, docs/status.md",
+        "ja": "SPEC.md・docs/rules.md・docs/sources.md・docs/status.md"
+      }
+    },
+    {
+      "id": "design",
+      "name": {
+        "ja": "設計",
+        "en": "Design"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "build",
+      "name": {
+        "ja": "実装",
+        "en": "Build"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "verify",
+      "name": {
+        "ja": "検証・QA",
+        "en": "Verify & QA"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "ship",
+      "name": {
+        "ja": "デモ・提出／リリース",
+        "en": "Demo & submit / release"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "post",
+      "name": {
+        "ja": "提出後・運用",
+        "en": "After submission"
+      },
+      "status": "pending"
+    }
+  ],
+  "deadlines": [
+    {
+      "label": {
+        "en": "Project submission",
+        "ja": "作品提出"
+      },
+      "at": "2026-12-16T08:59:00+09:00",
+      "original": "by 15 December 2026, 23:59 UTC",
+      "source": "https://tally.so/r/4arjxO",
+      "confirmed": true
+    },
+    {
+      "label": {
+        "en": "Free API claim (already have key)",
+        "ja": "無料API申請（キー受領済み）"
+      },
+      "at": "2026-12-13T08:59:00+09:00",
+      "original": "by 12 Dec, 23:59 UTC",
+      "source": "https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/",
+      "confirmed": true
+    }
+  ],
+  "links": [
+    {
+      "kind": "rules",
+      "label": "Trading & Financial Markets listing",
+      "url": "https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/"
+    },
+    {
+      "kind": "rules",
+      "label": "Long Tail",
+      "url": "https://superteam.fun/earn/hackathon/long-tail"
+    },
+    {
+      "kind": "docs",
+      "label": "Builder Kit",
+      "url": "https://faint-thicket-5vqq.here.now/index.html"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "status": "open",
+      "title": {
+        "en": "Create the GitHub repository",
+        "ja": "GitHubリポジトリの作成"
+      },
+      "context": {
+        "en": "Commits are local only. The rules need a public repo at submission; until then it should be private. Creating it is an external action, so I need owner, name and visibility confirmed.",
+        "ja": "コミットはローカルのみです。提出時には公開リポジトリが必要ですが、それまでは非公開が妥当です。作成は外部操作のため、所有者・名前・可視性の確認が必要です。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Create private dorakingx/cashrun now and push at each phase end",
+            "ja": "非公開の dorakingx/cashrun を今作成し、各フェーズ終了時にpush"
+          },
+          "tradeoff": {
+            "en": "Off-machine backup and history from day 1; still private until you approve going public.",
+            "ja": "初日からバックアップと履歴。公開は別途承認まで非公開のまま。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Stay local until the Build phase",
+            "ja": "Build フェーズまでローカルのみ"
+          },
+          "tradeoff": {
+            "en": "Nothing external yet; no backup if this machine fails.",
+            "ja": "外部操作なし。端末故障時のバックアップなし。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "high",
+      "rationale": {
+        "en": "Cheap, reversible, keeps the evidence trail; visibility stays private.",
+        "ja": "低コストで可逆、証拠履歴を残せ、非公開のまま。"
+      },
+      "changes_answer": {
+        "en": "A different owner or repo name.",
+        "ja": "別の所有者・リポジトリ名を使う場合。"
+      }
+    },
+    {
+      "id": "D2",
+      "status": "open",
+      "title": {
+        "en": "Jupiter API key tier",
+        "ja": "JupiterのAPIキー区分"
+      },
+      "context": {
+        "en": "Up to 9 quotes per comparison. Keyless is 0.5 req/s (≥18 s, quotes age while waiting); a free key is 1 req/s (≥9 s). A key needs an account you create; I will not create accounts or handle the key value.",
+        "ja": "比較1回あたり最大9件の見積。キーなしは0.5 req/s（18秒以上、待つ間に見積が古くなる）、無料キーは1 req/s（9秒以上）。キーにはご本人のアカウント作成が必要で、こちらでは作成・キー値の取り扱いをしません。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "You create a free Jupiter key and store it in the Keychain as JUPITER_API_KEY",
+            "ja": "無料Jupiterキーを作成し、KeychainにJUPITER_API_KEYとして保存していただく"
+          },
+          "tradeoff": {
+            "en": "Half the wait; one more manual step for you.",
+            "ja": "待ち時間が半分。ご本人の手作業が1つ増える。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Keyless only",
+            "ja": "キーなしのみ"
+          },
+          "tradeoff": {
+            "en": "No setup; slower comparisons, fewer amounts may fit the freshness window.",
+            "ja": "設定不要。比較が遅く、鮮度内に収まる数量が減る可能性。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "Freshness matters for the pass/fail display; 1 req/s keeps 9 quotes inside a 30 s window.",
+        "ja": "合否表示には鮮度が重要で、1 req/sなら9件を30秒枠内に収められる。"
+      },
+      "changes_answer": {
+        "en": "If Phase 3 measurements show keyless is fast enough with fewer amounts.",
+        "ja": "Phase 3の実測で、数量を減らせばキーなしで十分と分かった場合。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "en": "New local repository created (no existing CashRun project found); GitHub repo not created.",
+      "ja": "新規ローカルリポジトリを作成（既存CashRunなし）。GitHubリポジトリは未作成。"
+    },
+    {
+      "en": "Official pages re-read: no conflict with the handover. New details: Analyst = 500k calls / 500 RPM, attribution text \"Data by Coingecko API\", an excluded-countries list exists.",
+      "ja": "公式ページを再確認：引継ぎ内容と矛盾なし。新規情報：Analyst=50万コール/500RPM、帰属表記「Data by Coingecko API」、対象外国リストの存在。"
+    },
+    {
+      "en": "CoinGecko Analyst key email arrived today (04:59 UTC); the key is not yet in the Keychain.",
+      "ja": "CoinGecko Analystキーのメールが本日到着（04:59 UTC）。キーは未だKeychainに未登録。"
+    },
+    {
+      "en": "Canonical USDC mint verified on-chain: 6 decimals, classic SPL Token program.",
+      "ja": "正規USDC mintをオンチェーンで照合：decimals 6、通常SPL Tokenプログラム。"
+    }
+  ],
+  "risks": [
+    {
+      "severity": "high",
+      "blocker": false,
+      "text": {
+        "en": "No live CoinGecko or Jupiter request made yet; the meaning of L (fee inclusion in outAmount) is unconfirmed.",
+        "ja": "CoinGecko・Jupiterへの実リクエストは未実施。L（outAmountの手数料包含）の意味は未確認。"
+      },
+      "mitigation": {
+        "en": "First step of Phase 3: small live reads on 2–3 assets; if meanings don't line up, narrow scope instead of faking values.",
+        "ja": "Phase 3冒頭で2〜3資産の小さな実読取り。意味が揃わなければ値を偽らず対応範囲を絞る。"
+      }
+    },
+    {
+      "severity": "medium",
+      "blocker": false,
+      "text": {
+        "en": "CoinGecko key not in the Keychain yet.",
+        "ja": "CoinGeckoキーがKeychain未登録。"
+      },
+      "mitigation": {
+        "en": "You store it (service COINGECKO_API_KEY); recorded snapshots let design/build proceed meanwhile.",
+        "ja": "ご本人が保存（service COINGECKO_API_KEY）。それまでは記録済みsnapshotで設計・実装を進行可。"
+      }
+    },
+    {
+      "severity": "medium",
+      "blocker": false,
+      "text": {
+        "en": "AI voice, video language, repo-public timing and edits after submission are not stated in the rules.",
+        "ja": "AI音声、動画言語、リポジトリ公開時期、提出後の編集可否が公式に未記載。"
+      },
+      "mitigation": {
+        "en": "Kept as open items; decide in Phase 5 (own voice is the safe fallback).",
+        "ja": "未決事項として保持し、Phase 5で判断（本人録音が安全な代替）。"
+      }
+    },
+    {
+      "severity": "low",
+      "blocker": false,
+      "text": {
+        "en": "Free Analyst access ends 31 Dec 2026; the live demo stops working with live data after that.",
+        "ja": "無料Analystアクセスは2026年12月31日終了。以後ライブデータでのデモは停止。"
+      },
+      "mitigation": {
+        "en": "Ship a recorded-snapshot mode clearly labelled as such.",
+        "ja": "明示ラベル付きの記録済みsnapshotモードを用意。"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-02T14:40:00+09:00",
+      "kind": "check",
+      "label": "Official pages S1–S5 fetched (HTTP 200)",
+      "value": "docs/rules.md"
+    },
+    {
+      "date": "2026-12-02T14:44:00+09:00",
+      "kind": "command",
+      "label": "USDC mint getAccountInfo (finalized, slot 476455879)",
+      "value": "decimals 6, owner TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "url": "https://solscan.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    {
+      "date": "2026-12-02T14:45:00+09:00",
+      "kind": "check",
+      "label": "GitHub dorakingx/cashrun",
+      "value": "does not exist"
+    },
+    {
+      "date": "2026-12-02T14:45:00+09:00",
+      "kind": "check",
+      "label": "Keychain items (names only)",
+      "value": "COINGECKO_API_KEY absent; JUPITER_API_KEY absent"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "b-rules",
+      "phase": "brief",
+      "item": {
+        "ja": "公式ルール・審査基準・提出物を公式ページ（＋メール）で確認し docs/ に記録",
+        "en": "Official rules, judging criteria and deliverables read from the official page (+ email) and recorded in docs/"
+      },
+      "status": "pass",
+      "evidence": "docs/rules.md — S1–S6 read 2026-12-02 14:40 JST",
+      "required": true
+    },
+    {
+      "id": "b-deadline",
+      "phase": "brief",
+      "item": {
+        "ja": "締切を原文のタイムゾーンと JST の両方で確認",
+        "en": "Deadline confirmed in its original time zone and in JST"
+      },
+      "status": "pass",
+      "evidence": "15 Dec 2026 23:59 UTC = 2026-12-16 08:59 JST (Tally form + listing)",
+      "required": true
+    },
+    {
+      "id": "b-unknowns",
+      "phase": "brief",
+      "item": {
+        "ja": "未確定事項（AI音声・既存コード・公開範囲など）を一覧化",
+        "en": "Open questions listed (AI voice, prior code, visibility, …)"
+      },
+      "status": "pass",
+      "evidence": "docs/rules.md 'Not stated' + docs/status.md open items (U1–U3, T1–T5)",
+      "required": true
+    },
+    {
+      "id": "b-user",
+      "phase": "brief",
+      "item": {
+        "ja": "誰の・どの問題を解くか 1 段落で合意",
+        "en": "One paragraph agreed: which user, which problem"
+      },
+      "status": "pass",
+      "evidence": "SPEC.md §2",
+      "required": true
+    },
+    {
+      "id": "b-done",
+      "phase": "brief",
+      "item": {
+        "ja": "完成の定義（受け入れ条件）を SPEC.md に記述",
+        "en": "Definition of done (acceptance criteria) written in SPEC.md"
+      },
+      "status": "pass",
+      "evidence": "SPEC.md §6 AC1–AC15",
+      "required": true
+    },
+    {
+      "id": "b-scope",
+      "phase": "brief",
+      "item": {
+        "ja": "やらないことを明記（スコープ外）",
+        "en": "Out-of-scope list written"
+      },
+      "status": "pass",
+      "evidence": "SPEC.md §8",
+      "required": true
+    },
+    {
+      "id": "d-arch",
+      "phase": "design",
+      "item": {
+        "ja": "構成図とデータの流れ（docs/architecture.md）",
+        "en": "Architecture and data flow (docs/architecture.md)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "d-tasks",
+      "phase": "design",
+      "item": {
+        "ja": "小さく検証できるタスクに分解し、各タスクの合格条件を記述",
+        "en": "Work split into small tasks, each with a pass/fail check"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "d-verify-cmds",
+      "phase": "design",
+      "item": {
+        "ja": "テスト・型・lint・ビルドのコマンドを CLAUDE.md / README に記述",
+        "en": "Test, typecheck, lint and build commands written in CLAUDE.md / README"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "d-benchmark",
+      "phase": "design",
+      "item": {
+        "ja": "比較・評価があるなら、初回実行前にホールドアウト評価セットを固定してコミット",
+        "en": "If results are compared or scored: held-out benchmark frozen and committed before the first run"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": false
+    },
+    {
+      "id": "k-repo",
+      "phase": "build",
+      "item": {
+        "ja": "GitHub の owner/remote を確認、新規リポジトリは private",
+        "en": "GitHub owner/remote confirmed; new repositories private"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "k-secrets",
+      "phase": "build",
+      "item": {
+        "ja": "秘密情報がリポジトリ・履歴に無い（.gitignore、スキャン）",
+        "en": "No secrets in the repo or its history (.gitignore, scan)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "k-tests",
+      "phase": "build",
+      "item": {
+        "ja": "主要経路の自動テストが通る",
+        "en": "Automated tests for the main path pass"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "k-e2e",
+      "phase": "build",
+      "item": {
+        "ja": "ブラウザで主要フローを end-to-end 確認（Playwright 等）",
+        "en": "Main flow verified end-to-end in a browser (Playwright etc.)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "v-review",
+      "phase": "verify",
+      "item": {
+        "ja": "会話を見ていない別エージェントが SPEC に照らしてレビュー",
+        "en": "Fresh reviewer (no build context) checked the work against SPEC"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "v-a11y",
+      "phase": "verify",
+      "item": {
+        "ja": "アクセシビリティ簡易チェック（コントラスト、キーボード、200% ズーム、ラベル）",
+        "en": "Accessibility quick pass (contrast, keyboard, 200% zoom, labels)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "v-mobile-width",
+      "phase": "verify",
+      "item": {
+        "ja": "スマホ幅（320–375px）で表示崩れなし",
+        "en": "Phone width (320–375 px) renders without clipping"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "v-perf",
+      "phase": "verify",
+      "item": {
+        "ja": "Core Web Vitals 目安（LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1）",
+        "en": "Core Web Vitals targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": false
+    },
+    {
+      "id": "v-security",
+      "phase": "verify",
+      "item": {
+        "ja": "セキュリティ基本確認（OWASP ASVS L1 相当、依存の脆弱性）",
+        "en": "Security basics (OWASP ASVS L1-level, dependency audit)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "v-benchmark",
+      "phase": "verify",
+      "item": {
+        "ja": "固定した評価セットで結果を報告（負け・引き分けも）",
+        "en": "Results reported on the frozen benchmark (losses and ties included)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": false
+    },
+    {
+      "id": "s-demo",
+      "phase": "ship",
+      "item": {
+        "ja": "ライブデモ URL（ウォレット無しで見られる読み取り専用プレビュー付き）",
+        "en": "Live demo URL (with a no-wallet, read-only preview)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "s-readme",
+      "phase": "ship",
+      "item": {
+        "ja": "README：概要、デモ/動画リンク、構成図、検証済みの実行手順",
+        "en": "README: overview, demo/video links, architecture, verified run steps"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "s-video",
+      "phase": "ship",
+      "item": {
+        "ja": "デモ動画は上限以内、最初の 30 秒で問題とユーザー、字幕は外部 SRT（焼き込みなし）",
+        "en": "Demo video within the limit, problem + user in the first 30 s, captions as external SRT (never burned in)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "s-voice",
+      "phase": "ship",
+      "item": {
+        "ja": "AI 音声はルールで許可、またはユーザー承認がある場合のみ",
+        "en": "AI voice only when the rules allow it or the user approved it"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": false
+    },
+    {
+      "id": "s-links",
+      "phase": "ship",
+      "item": {
+        "ja": "全リンクをログアウト状態で確認（repo・デモ・動画）",
+        "en": "Every link checked logged-out (repo, demo, video)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "s-traction",
+      "phase": "ship",
+      "item": {
+        "ja": "実績の記述は正直（自己テストと明記、水増し・自作自演なし）",
+        "en": "Traction stated honestly (self-tests labelled; no fake users or self-dealing)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "s-submit",
+      "phase": "ship",
+      "item": {
+        "ja": "提出（人の承認後）、入力した全文を docs/ に保存",
+        "en": "Submitted (after the human's approval); exact form text saved in docs/"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "p-monitor",
+      "phase": "post",
+      "item": {
+        "ja": "デモ/本番が動き続けているか定期確認（審査終了まで）",
+        "en": "Demo / production keeps working (checked until judging ends)"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": true
+    },
+    {
+      "id": "p-feedback",
+      "phase": "post",
+      "item": {
+        "ja": "フィードバック・結果を記録し、次の一手を提案",
+        "en": "Feedback and results recorded; next step proposed"
+      },
+      "status": "todo",
+      "evidence": "",
+      "required": false
+    }
+  ],
+  "this_round": {
+    "title": {
+      "en": "Phase 1 — Brief & official rules",
+      "ja": "Phase 1 — 要件・公式条件"
+    },
+    "date": "2026-12-02",
+    "done": [
+      {
+        "en": "Checked for existing CashRun work (none); created local repo",
+        "ja": "既存CashRun作業を確認（なし）、ローカルリポジトリ作成"
+      },
+      {
+        "en": "Re-read 5 official pages + organiser email subject; wrote docs/rules.md with original time zones and JST",
+        "ja": "公式5ページ＋主催者メール件名を確認、原文時間帯とJSTでdocs/rules.mdを作成"
+      },
+      {
+        "en": "Summarised CoinGecko/Jupiter/Circle docs in docs/sources.md; verified USDC mint on-chain",
+        "ja": "CoinGecko/Jupiter/Circle文書をdocs/sources.mdへ整理、USDC mintをオンチェーン照合"
+      },
+      {
+        "en": "Wrote SPEC.md: user, main path, number definitions, 15 acceptance criteria, out of scope",
+        "ja": "SPEC.md作成：対象者、主要経路、数値定義、受入条件15件、対象外"
+      }
+    ],
+    "not_done": [
+      {
+        "en": "No app code, no API contracts file, no live CoinGecko/Jupiter calls",
+        "ja": "アプリコード、API契約ファイル、CoinGecko/Jupiterの実呼出しは未実施"
+      },
+      {
+        "en": "No GitHub repo, no push, no deploy, no submission, no question to organisers",
+        "ja": "GitHubリポジトリ、push、デプロイ、提出、主催者への質問は未実施"
+      },
+      {
+        "en": "Excluded-countries list not read yet",
+        "ja": "対象外国リストは未読"
+      }
+    ]
+  },
+  "next": {
+    "proposal": {
+      "en": "Phase 2 Design: API contracts (docs/api-contracts.md), architecture and domain/state model, price-source choice (T1), freshness and request-coordinator rules, the 12 numeric cases + 3 value tests frozen as fixtures in docs/evaluation.md and committed before any run, verify commands.",
+      "ja": "Phase 2 設計：API契約（docs/api-contracts.md）、構成とdomain・状態モデル、価格ソースの選定（T1）、鮮度とrequest coordinatorの方針、12の数値ケースと3つの価値検証をdocs/evaluation.mdとfixtureに固定して初回実行前にcommit、検証コマンド。"
+    },
+    "needs_from_you": {
+      "en": "Approve Phase 2; answer D1 and D2; store the CoinGecko key from the organiser email in the Keychain (service COINGECKO_API_KEY) before Phase 3.",
+      "ja": "Phase 2の承認、D1・D2の回答、Phase 3までに主催者メールのCoinGeckoキーをKeychain（service名 COINGECKO_API_KEY）へ保存。"
+    },
+    "reply": {
+      "en": "app-studio cashrun: Approved. Proceed to Phase 2 (design). D1 A, D2 A.",
+      "ja": "app-studio cashrun: 承認。Phase 2（設計）へ進んで。D1はA、D2はA。"
+    }
+  },
+  "repo": {
+    "github": "",
+    "visibility": "",
+    "public_approved": false,
+    "pushed": "not-done",
+    "read_only": false
+  },
+  "log": [
+    {
+      "date": "2026-12-02",
+      "phase": "brief",
+      "summary": {
+        "ja": "App Studio を開始",
+        "en": "App Studio project started"
+      },
+      "human": "Compare single-asset partial-sale quotes on Solana to reach a total USDC target while keeping chosen holdings, with reasons and limits (Long Tail — Trading & Financial Markets)"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "brief",
+      "summary": {
+        "en": "Phase 1 written and committed locally; awaiting review",
+        "ja": "Phase 1を作成しローカルcommit、レビュー待ち"
+      },
+      "human": "CashRun_Implementation_Prompt_2026-12-02.md — Phase 1: Brief & official rules"
+    }
+  ]
+}
