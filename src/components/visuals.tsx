@@ -87,7 +87,7 @@ export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; t
     <div className="goalbar" role="img" aria-label={desc}>
       <div className="goal-track">
         <div className="goal-have" style={{ width: `${pct(have)}%` }} />
-        {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }}>{addLabel && <span className="goal-add-lbl">{addLabel}</span>}</div>}
+        {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }}>{addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{addLabel}</span>}</div>}
         {add && <div className={`goal-est ${tone ?? 'unknown'}`} style={{ left: `${pct(have + add.min)}%`, width: `${Math.max(0.5, pct(have + add.exp) - pct(have + add.min))}%` }} />}
         <div className="goal-target" style={{ left: `${pct(target)}%` }} />
       </div>
@@ -99,7 +99,7 @@ export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; t
   );
 }
 
-export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: Status; label: string; selected: boolean; caption?: string };
+export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: Status; label: string; selected: boolean; caption?: string; rep?: boolean };
 
 /** Proceeds bar on one USDC scale shared by every token. Markers = checked amounts placed at the USDC you
  * would get at least; the tick = what is still needed (left of it is short). */
@@ -109,19 +109,19 @@ export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { mar
   const GAP = 11;
   for (let i = 1; i < placed.length; i++) if (placed[i]!.x - placed[i - 1]!.x < GAP) placed[i]!.x = placed[i - 1]!.x + GAP;
   for (let i = placed.length - 1; i >= 0; i--) placed[i]!.x = Math.min(placed[i]!.x, 98 - (placed.length - 1 - i) * GAP);
-  const sel = placed.find((m) => m.selected) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
+  const sel = placed.find((m) => m.selected) ?? placed.find((m) => m.rep) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
     <div className={`pbar${dim ? ' dim' : ''}`}>
       <div className="pbar-track" aria-hidden="true">
-        {sel && <div className={`pbar-fill ${t}`} style={{ width: `${p(sel.at!)}%` }} />}
+        {sel && p(sel.at!) >= 4 && <div className={`pbar-fill ${t}`} style={{ width: `${p(sel.at!)}%` }} />}
         {sel && sel.exp !== null && <div className={`pbar-est ${t}`} style={{ left: `${p(sel.at!)}%`, width: `${Math.max(0.5, p(sel.exp) - p(sel.at!))}%` }} />}
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
         <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}`} style={{ left: `${Math.max(1, m.x)}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
-          {m.selected && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
+          {(m.selected || m.rep) && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>
       ))}
     </div>

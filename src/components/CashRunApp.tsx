@@ -103,6 +103,9 @@ export default function CashRunApp() {
   const plan = useMemo(() => (snap && parsed ? planComparison(snap, prices, parsed) : null), [snap, prices, parsed]);
   const ctx = useMemo(() => (snap && parsed && plan && parsed.G ? { snap, prices, parsed, plan, quotes, slippageBps: settings.slippageBps, nowMs, usdcMint: USDC_MINT } : null), [snap, parsed, plan, prices, quotes, settings.slippageBps, nowMs]);
   const rows = useMemo(() => (ctx ? evaluate(ctx) : []), [ctx]);
+  // verdicts as they were when the quotes were taken — shown faded when quotes are old (never as current)
+  const quoteTime = useMemo(() => { const t = [...quotes.values()].flatMap((q) => (q.ok ? [Date.parse(q.quote.fetchedAt)] : [])); return t.length ? Math.max(...t) : null; }, [quotes]);
+  const rowsThen = useMemo(() => (ctx && quoteTime ? evaluate({ ...ctx, nowMs: quoteTime }) : []), [ctx, quoteTime]);
 
   const cancelRun = () => { abortRef.current?.abort(); abortRef.current = null; runRef.current++; };
   const noteServer = (m: Mode, st?: string) => { if (st && m === 'live') { const t = Date.parse(st); if (Number.isFinite(t)) setServerOffsetMs(t - Date.now()); } };
@@ -216,7 +219,8 @@ export default function CashRunApp() {
   const T = parsed?.targetRaw ?? null;
   const R = plan?.R ?? null;
   const scale = R !== null && R > 0n ? (R * 16n) / 10n : 1n; // fixed per need: the needed tick sits at 62.5 %
-  const list = [...rows].sort((x, y) => Number(assetStatus(y) === 'ok') - Number(assetStatus(x) === 'ok'));
+  const rank = (st: Status) => (st === 'ok' ? 0 : st === 'kept' || st === 'notcompared' || st === 'nothing' ? 2 : 1);
+  const list = [...rows].sort((x, y) => rank(assetStatus(x)) - rank(assetStatus(y)));
   const anyStale = rows.some((a) => assetStatus(a) === 'stale');
   const selS = selRow ? rowStatus(selRow) : null;
   const selQ = selRow?.result?.ok ? selRow.result.quote : null;
@@ -227,12 +231,15 @@ export default function CashRunApp() {
   const errs = parsed?.errors ?? [];
   const nWays = new Set(answers.map((x) => x.a.mint)).size;
   const Rtxt = R !== null ? usdS(R, 'ceil') : '';
-  const heading = busy ? 'Checking' : anyStale ? 'Old quotes' : nWays ? `${nWays} way${nWays > 1 ? 's' : ''} to cover ${Rtxt}` : rows.length && plan?.status === 'needs-usdc' ? `None cover ${Rtxt}` : '';
+  const heading = busy ? 'Checking' : anyStale ? 'Old quotes' : nWays ? `${nWays} way${nWays > 1 ? 's' : ''}` : rows.length && plan?.status === 'needs-usdc' ? 'None work' : '';
+  const noneWork = !busy && !anyStale && nWays === 0 && rows.length > 0 && plan?.status === 'needs-usdc';
   const rulesBlock = rows.some((a) => ['short', 'price', 'rules', 'kept', 'nothing'].includes(assetStatus(a)));
   const customRules = share !== DEFAULT_RULE.maxSharePct || settings.gapPct !== DEFAULT_SETTINGS.gapPct || settings.slippageBps !== DEFAULT_SETTINGS.slippageBps || Object.values(settings.rules).some((r) => r.keep || r.minKeep !== '0' || r.maxAmount !== '');
 
+  const repOf = (a: AssetRow) => { const ok = a.rows.filter((r) => rowStatus(r) === 'ok').sort((x, y) => (x.amount < y.amount ? -1 : 1))[0]; return (ok ?? [...a.rows].reverse().find((r) => r.Leff != null))?.amount.toString(); };
   const markersFor = (a: AssetRow): Marker[] => a.rows.map((r) => ({
     key: r.amount.toString(), at: r.Leff ?? null, exp: r.result?.ok ? BigInt(r.result.quote.outRaw) : null, s: rowStatus(r), selected: sel?.mint === a.mint && sel.amount === r.amount.toString(),
+    rep: sel?.mint === a.mint ? false : repOf(a) === r.amount.toString(),
     caption: r.Leff != null ? `≥${usd(r.Leff, 'floor', 0)}` : undefined,
     label: `Select selling ${exact(r.amount, a.decimals)} ${a.symbol}: ${STATUS[rowStatus(r)].word}${r.Leff != null ? `, at least ${usd(r.Leff, 'floor')} USDC` : ''}`,
   }));
@@ -241,15 +248,11 @@ export default function CashRunApp() {
     const best = a.rows.filter((r) => rowStatus(r) === 'ok').sort((x, y) => (x.amount < y.amount ? -1 : 1))[0];
     const show = selHere ?? best;
     if (s === 'ok' && show) return `${approx(show.amount, a.decimals)} ${a.symbol}`;
-    if (s === 'short') { const m = [...a.rows].reverse().find((r) => r.Leff != null); return m ? `Max gives ≥${usd(m.Leff!, 'floor', 0)}` : 'Too small'; }
-    if (s === 'price') return `Gap over ${settings.gapPct}%`;
-    if (s === 'unknown') return a.rows.some((r) => r.assessment?.price.status === 'unknown') ? 'No ref price' : 'Data incomplete';
-    if (s === 'failed') { const f = a.rows.find((r) => r.result && !r.result.ok)?.result; return f && !f.ok ? (f.code === 'no-route' ? 'No route' : 'Quote failed') : 'Quote failed'; }
-    if (s === 'stale') return '';
-    if (s === 'kept') return '';
-    if (s === 'notcompared') return '3 per run';
-    if (s === 'nothing') return 'Rules leave none';
-    if (s === 'pending') return 'Checking';
+    if (s === 'short') { const m = [...a.rows].reverse().find((r) => r.Leff != null); return m && R !== null ? `${usdS(R - m.Leff!, 'ceil')} short` : ''; }
+    if (s === 'price') return `gap over ${settings.gapPct}%`;
+    if (s === 'unknown') return a.rows.some((r) => r.assessment?.price.status === 'unknown') ? 'no ref price' : 'data incomplete';
+    if (s === 'failed') { const f = a.rows.find((r) => r.result && !r.result.ok)?.result; return f && !f.ok && f.code === 'no-route' ? 'no route' : ''; }
+    if (s === 'notcompared') return 'limit 3';
     return '';
   };
 
@@ -299,7 +302,7 @@ export default function CashRunApp() {
                   <div className="big" data-testid="still-needed">{plan?.status === 'usdc-unknown' ? 'USDC unknown' : R === 0n ? 'Target reached' : R != null ? <>{Rtxt}<small> USDC to go</small></> : '—'}</div>
                   <span className="sr" data-testid="available">{C === null ? 'unknown' : usdS(C, 'floor')}</span>
                 </div>
-                {C !== null && T !== null && <GoalBar have={C} target={T} add={goalAdd} tone={goalTone} addLabel={goalAdd && selAsset ? `+${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol}` : undefined} />}
+                {C !== null && T !== null && <GoalBar have={C} target={T} add={goalAdd} tone={goalTone} addLabel={goalAdd && selAsset ? `+≥${usd(goalAdd.min, 'floor', 0)} from ${selAsset.symbol}` : undefined} />}
               </section>
 
               <section className="section" aria-labelledby="ans-h">
@@ -312,17 +315,23 @@ export default function CashRunApp() {
                     </button>
                   </div>
                 </div>
-                {before?.invalid && <p className="notice" data-testid="refresh-notice"><Timer size={15} aria-hidden="true" /> Refreshed: {before.was} is now over your {share}% limit.</p>}
+                {before?.invalid && <p className="notice" data-testid="refresh-notice"><Timer size={15} aria-hidden="true" /> Refreshed — your {before.was} pick is now over the {share}% max.</p>}
                 {!busy && errs.length > 0 && <div className="error" role="alert">{errs[0]!.message} <button className="link" onClick={openRules}>Fix</button></div>}
                 {!busy && plan?.status === 'target-held' && <div className="empty"><Badge s="ok" big /> You already hold the target.</div>}
-                {list.length > 0 && R !== null && R > 0n && <div className="lane" aria-hidden="true"><span /><span /><span /><div className="lane-bar"><span className="lane-need" style={{ left: '62.5%' }}>{Rtxt} needed</span></div></div>}
+                {list.length > 0 && R !== null && R > 0n && <div className="lane" aria-hidden="true"><span /><span /><div className="lane-bar"><span className="lane-need" style={{ left: '62.5%' }}>{Rtxt} needed</span></div></div>}
                 <ul className="tokens">
-                  {list.map((a) => { const s = busy && a.rows.some((r) => !r.result) ? 'pending' : assetStatus(a); return (
-                    <li key={a.mint} className={`token ${STATUS[s].tone}${sel?.mint === a.mint ? ' sel' : ''}`} data-testid={`asset-${a.symbol}`}>
-                      <TokenCoin mint={a.mint} symbol={a.symbol} size={32} />
-                      <span className="tk-name"><b>{a.symbol}</b><span className="hint">{subFor(a, s)}</span></span>
-                      {s === 'stale' && anyStale ? <span /> : <Badge s={s} />}
-                      <div className="tk-bar">{s === 'pending' ? <div className="shimmer" aria-hidden="true" /> : a.rows.some((r) => r.result) ? <ProceedsBar markers={markersFor(a)} need={R} scale={scale} onPick={(k) => pick(a.mint, BigInt(k))} dim={s === 'stale'} /> : null}</div>
+                  {list.map((a) => {
+                    const now = busy && a.rows.some((r) => !r.result) ? 'pending' : assetStatus(a);
+                    const then = rowsThen.find((x) => x.mint === a.mint);
+                    const was: Status | null = now === 'stale' && then ? assetStatus(then) : null;
+                    const shown: Status = now;
+                    const showRow = was && then ? then : a;
+                    const sub = was ? `was ${STATUS[was].word.toLowerCase()}` : subFor(showRow, shown);
+                    return (
+                    <li key={a.mint} className={`token ${STATUS[shown].tone}${now === 'stale' ? ' old' : ''}${sel?.mint === a.mint ? ' sel' : ''}`} data-testid={`asset-${a.symbol}`}>
+                      <span className="tk-coin"><TokenCoin mint={a.mint} symbol={a.symbol} size={32} />{now === 'stale' && <span className="clock-badge" aria-hidden="true"><Timer size={12} /></span>}</span>
+                      <span className="tk-name"><b>{a.symbol}</b><span className={`tk-status ${STATUS[shown].tone}`} title={STATUS[shown].long}><StatusIcon s={shown} size={13} />{STATUS[shown].word}{sub ? <span className="tk-sub"> · {sub}</span> : null}<span className="sr">. {now === 'stale' ? `Old quote; this was the result at ${time(new Date(quoteTime ?? 0).toISOString())}. ` : ''}{STATUS[shown].long}</span></span></span>
+                      <div className="tk-bar">{now === 'pending' ? <div className="shimmer" aria-hidden="true" /> : showRow.rows.some((r) => r.result) ? <ProceedsBar markers={was ? markersFor(showRow).map((m) => ({ ...m, s: 'stale' as Status, label: `${m.label} (old quote)` })) : markersFor(showRow)} need={R} scale={scale} onPick={(k) => pick(a.mint, BigInt(k))} dim={now === 'stale'} /> : null}</div>
                     </li>
                   ); })}
                 </ul>
@@ -330,7 +339,8 @@ export default function CashRunApp() {
               </section>
             </div>
 
-            <aside className={`detail card${sheet ? ' open' : ''}${selRow ? '' : ' none'}`} aria-labelledby="det-h">
+            <aside className={`detail card${sheet ? ' open' : ''}${selRow || noneWork ? '' : ' none'}`} aria-labelledby="det-h">
+              {!selRow && noneWork && rulesBlock && <div className="peek nw"><NoMatchArt /><button className="primary" onClick={openRules}><SlidersHorizontal size={16} aria-hidden="true" /> Loosen rules</button></div>}
               {selRow && selAsset && selS && (
                 <button className="peek" onClick={() => setSheet(true)} aria-label={`Open the selected sale: ${STATUS[selS].word}`}>
                   <TokenCoin mint={selAsset.mint} symbol={selAsset.symbol} size={28} /><span className="peek-amt">{approx(selRow.amount, selAsset.decimals)} {selAsset.symbol} → <b>≥{selRow.Leff != null ? usd(selRow.Leff, 'floor', 0) : '—'}</b></span><Badge s={selS} /><ChevronUp size={18} aria-hidden="true" />
@@ -341,7 +351,7 @@ export default function CashRunApp() {
                 <Detail a={selAsset} row={selRow} s={selS!} R={R} G={parsed?.G ?? null} prices={prices} snap={snap} nowMs={nowMs} busy={!!busy} before={before} onRefresh={() => (anyStale ? recheck() : void refresh())} mode={mode} notUsed={notUsed} stale={anyStale} />
               ) : busy ? (
                 <div className="shimmer tall" role="status" aria-label="Checking" />
-              ) : nWays === 0 && rows.length > 0 && plan?.status === 'needs-usdc' && !anyStale ? (
+              ) : noneWork ? (
                 <div className="empty"><NoMatchArt />{rulesBlock && <button onClick={openRules}><SlidersHorizontal size={16} aria-hidden="true" /> Loosen rules</button>}<About snap={snap} mode={mode} notUsed={notUsed} /></div>
               ) : (
                 <div className="empty"><MousePointerClick size={28} aria-hidden="true" /><p>Tap a dot to see that sale</p><About snap={snap} mode={mode} notUsed={notUsed} /></div>
@@ -429,23 +439,25 @@ function Detail({ a, row, s, R, G, prices, snap, nowMs, busy, before, onRefresh,
   const rate = q ? rawToDecimal(BigInt(q.outRaw), USDC_DECIMALS).div(rawToDecimal(row.amount, a.decimals)) : null;
   const tone = (st?: string) => (stale ? 'stale' : st === 'pass' ? 'ok' : st === 'fail' ? 'bad' : 'unknown');
   const Rt = R !== null ? usdS(R, 'ceil') : '';
-  const verdict = s === 'ok' ? `Covers ${Rt}` : s === 'short' && shortBy !== null ? `Short by ${usdS(shortBy, 'ceil')}` : STATUS[s].word;
+  void Rt;
+  const verdict = s === 'ok' ? 'Covers it' : s === 'short' && shortBy !== null ? `${usdS(shortBy, 'ceil')} short` : STATUS[s].word;
   return (
     <div className="stack" data-testid="trade">
+      <div className={`verdict ${STATUS[s].tone}`} data-testid="verdict"><StatusIcon s={s} size={22} /><span>{verdict}</span><span className="sr">. {STATUS[s].long}. Still needed {Rt} USDC.</span></div>
+      <p className="estimate">Estimate · not advice</p>
       <div className={`swap${stale ? ' dim' : ''}`} role="group" aria-label="Swap">
-        <div className="swap-row"><span className="swap-k">You sell</span><span className="swap-v"><TokenCoin mint={a.mint} symbol={a.symbol} /><b>{approx(row.amount, a.decimals)}</b> {a.symbol}</span><span className="hint">{pctOf(row.amount, a.B)}%</span></div>
+        <div className="swap-row"><span className="swap-k">You sell</span><span className="swap-v"><TokenCoin mint={a.mint} symbol={a.symbol} /><b>{approx(row.amount, a.decimals)}</b> {a.symbol}<span className="hint">{pctOf(row.amount, a.B)}% of {a.symbol}</span></span></div>
         <div className="swap-mid" aria-hidden="true"><ArrowDown size={18} /></div>
-        <div className="swap-row"><span className="swap-k">You get</span><span className="swap-v"><UsdcCoin /><b>{row.Leff != null ? `≥ ${usd(row.Leff, 'floor')}` : '—'}</b> USDC</span><span className="hint">{q ? `≈ ${usd(BigInt(q.outRaw))}` : row.result && !row.result.ok ? FAILURE_TEXT[row.result.code] ?? row.result.message : 'no quote'}</span></div>
+        <div className="swap-row"><span className="swap-k">You get</span><span className="swap-v"><UsdcCoin /><b>{row.Leff != null ? `≥ ${usd(row.Leff, 'floor')}` : '—'}</b> USDC<span className="hint">{q ? `≈ ${usd(BigInt(q.outRaw))}` : row.result && !row.result.ok ? FAILURE_TEXT[row.result.code] ?? row.result.message : 'no quote'}</span></span></div>
       </div>
-      <div className={`verdict ${STATUS[s].tone}`} data-testid="verdict"><StatusIcon s={s} size={22} /><span>{verdict}</span><span className="sr">. {STATUS[s].long}</span></div>
       {as && (
         <ul className="tri" aria-label="Checks">
-          <li className={tone(as.holding.status)} title={as.holding.reason}><ShieldCheck size={18} aria-hidden="true" /><span>Rules</span><span className="sr">: {as.holding.status}. {as.holding.reason}</span></li>
-          <li className={tone(as.price.status)} title={as.price.reason}><Scale size={18} aria-hidden="true" /><span>{as.gMinimum ? `−${gapPct(as.gMinimum)} vs ref` : 'No ref price'}</span><span className="sr">: {as.price.status}. Gap on the minimum vs CoinGecko {gapPct(as.gMinimum)}, limit {G ? `${G.mul(100).toFixed(2)}%` : '?'}</span></li>
+          <li className={tone(as.holding.status)} title={as.holding.reason}><ShieldCheck size={18} aria-hidden="true" /><span>In rules</span><span className="sr">: {as.holding.status}. {as.holding.reason}</span></li>
+          <li className={tone(as.price.status)} title={as.price.reason}><Scale size={18} aria-hidden="true" /><span>{as.gMinimum ? `−${gapPct(as.gMinimum)} vs CoinGecko · max ${G ? G.mul(100).toString() : '?'}%` : 'No CoinGecko price'}</span><span className="sr">: {as.price.status}. Gap on the minimum vs CoinGecko {gapPct(as.gMinimum)}, limit {G ? `${G.mul(100).toFixed(2)}%` : '?'}</span></li>
         </ul>
       )}
       <div className="row between nowrap">
-        <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null ? (age > FRESH_LIMIT_S.quote ? 'old' : `${age}s`) : ''}{before && <span className="sr" data-testid="refresh-diff">Refreshed; was {STATUS[before.s].word}{before.invalid ? '; invalidated' : ''}</span>}</span>
+        <span className="fresh" title={q ? `Quote fetched ${time(q.fetchedAt)}` : ''}>{age !== null && <FreshRing age={age} limit={FRESH_LIMIT_S.quote} />}{age !== null && age <= FRESH_LIMIT_S.quote ? `${age}s` : ''}{before && <span className="sr" data-testid="refresh-diff">Refreshed; was {STATUS[before.s].word}{before.invalid ? '; invalidated' : ''}</span>}</span>
         {rate && <span className="rate">1 {a.symbol} ≈ {rate.toSignificantDigits(4).toString()} USDC</span>}
         <button className={listStale ? 'ghost' : 'primary'} onClick={onRefresh} disabled={busy} aria-label="Refresh this quote"><RotateCw size={16} aria-hidden="true" /> Refresh</button>
       </div>
