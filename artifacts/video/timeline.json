@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-02T06:53:37.639Z",
+ "recordedAt": "2026-12-02T07:41:43.218Z",
  "viewport": "1920x1080",
  "deviceScaleFactor": 1,
  "zoom": 1.25,
@@ -8,7 +8,7 @@
   {
    "id": "s1-problem",
    "start": 0,
-   "end": 14.003,
+   "end": 14.001,
    "actions": [],
    "planned_min_seconds": 14,
    "mode": "Explanation",
@@ -16,15 +16,15 @@
   },
   {
    "id": "s2-open",
-   "start": 14.003,
-   "end": 30.008,
+   "start": 14.001,
+   "end": 30.005,
    "actions": [
     {
-     "at": 17.385,
-     "what": "Open sample"
+     "at": 19.825,
+     "what": "Try the sample"
     },
     {
-     "at": 17.485,
+     "at": 20.019,
      "what": "point at USDC to go"
     }
    ],
@@ -34,12 +34,16 @@
   },
   {
    "id": "s3-compare",
-   "start": 30.008,
-   "end": 52.012,
+   "start": 30.005,
+   "end": 52.01,
    "actions": [
     {
-     "at": 36.657,
-     "what": "Compare options"
+     "at": 33.67,
+     "what": "open rules"
+    },
+    {
+     "at": 39.7,
+     "what": "close rules"
     }
    ],
    "planned_min_seconds": 22,
@@ -48,16 +52,16 @@
   },
   {
    "id": "s4-reasons",
-   "start": 52.012,
-   "end": 86.016,
+   "start": 52.01,
+   "end": 86.013,
    "actions": [
     {
-     "at": 52.052,
-     "what": "point at JUP dots"
+     "at": 52.05,
+     "what": "point at JUP markers"
     },
     {
-     "at": 63.786,
-     "what": "tap first green JUP dot"
+     "at": 63.736,
+     "what": "select first JUP marker"
     }
    ],
    "planned_min_seconds": 34,
@@ -66,36 +70,28 @@
   },
   {
    "id": "s5-change",
-   "start": 86.016,
-   "end": 110.018,
+   "start": 86.013,
+   "end": 110.017,
    "actions": [
     {
-     "at": 86.611,
-     "what": "Edit rules"
+     "at": 86.603,
+     "what": "open rules"
     },
     {
-     "at": 86.691,
-     "what": "gap 2 → 0.5"
+     "at": 87.211,
+     "what": "gap 0.5%"
     },
     {
-     "at": 87.287,
-     "what": "Done"
+     "at": 87.846,
+     "what": "Apply"
     },
     {
-     "at": 87.887,
-     "what": "Compare options"
+     "at": 93.636,
+     "what": "keep JUP"
     },
     {
-     "at": 93.069,
-     "what": "gap back to 2"
-    },
-    {
-     "at": 93.67,
-     "what": "Keep all JUP"
-    },
-    {
-     "at": 94.269,
-     "what": "Compare options"
+     "at": 94.255,
+     "what": "Apply"
     }
    ],
    "planned_min_seconds": 24,
@@ -104,19 +100,19 @@
   },
   {
    "id": "s6-unknown",
-   "start": 110.018,
+   "start": 110.017,
    "end": 128.019,
    "actions": [
     {
-     "at": 110.637,
+     "at": 110.602,
      "what": "Start over"
     },
     {
-     "at": 110.668,
-     "what": "open injected sample"
+     "at": 110.633,
+     "what": "open price-removed sample"
     },
     {
-     "at": 117.52,
+     "at": 117.523,
      "what": "advance recording clock 60 s"
     }
    ],
@@ -127,10 +123,10 @@
   {
    "id": "s7-refresh",
    "start": 128.019,
-   "end": 144.021,
+   "end": 144.024,
    "actions": [
     {
-     "at": 128.785,
+     "at": 128.817,
      "what": "Refresh this quote"
     }
    ],
@@ -140,8 +136,8 @@
   },
   {
    "id": "s8-data",
-   "start": 144.021,
-   "end": 157.023,
+   "start": 144.024,
+   "end": 157.025,
    "actions": [],
    "planned_min_seconds": 13,
    "mode": "Explanation",
@@ -149,8 +145,8 @@
   },
   {
    "id": "s9-close",
-   "start": 157.023,
-   "end": 165.025,
+   "start": 157.025,
+   "end": 165.03,
    "actions": [],
    "planned_min_seconds": 8,
    "mode": "Explanation",

@@ -108,8 +108,8 @@ test('record demo', async ({ browser }) => {
   await decorate('App recording · Recorded snapshot · synthetic wallet');
   await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
   await click(page, page.getByRole('button', { name: 'Refresh this quote' }), 'Refresh this quote');
-  await expect(page.getByTestId('verdict')).toContainText('Over 50%');
-  await page.getByTestId('verdict').hover();
+  await expect(page.getByTestId('refresh-notice')).toBeVisible();
+  await page.getByTestId('refresh-notice').hover();
   await fill('s7-refresh');
 
   // s8 data map

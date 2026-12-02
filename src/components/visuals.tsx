@@ -1,7 +1,7 @@
 // Visual language for CashRun: one icon set (Lucide, ISC licence), coin badges, bars on a shared USDC scale,
 // a swap card, a freshness ring. Every picture has a text alternative; status = icon + colour + short word.
 import Decimal from 'decimal.js';
-import { Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, RotateCw, TriangleAlert, X } from 'lucide-react';
+import { Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, TriangleAlert, X } from 'lucide-react';
 import { rawToDecimal } from '@/domain/amounts';
 import { USDC_DECIMALS } from '@/domain/assets';
 
@@ -16,7 +16,7 @@ export const STATUS: Record<Status, { word: string; long: string; tone: Tone }> 
   unknown: { word: "Can't tell", long: 'Not enough data to assess', tone: 'unknown' },
   stale: { word: 'Old quote', long: 'Needs a fresh quote: data are older than the freshness limit', tone: 'stale' },
   kept: { word: 'Kept', long: 'Excluded by your settings: you keep all of it', tone: 'idle' },
-  notcompared: { word: 'Skipped', long: 'Not compared in this run: only 3 tokens are compared per run', tone: 'idle' },
+  notcompared: { word: 'Not checked', long: 'Not compared in this run: only 3 tokens are compared per run', tone: 'idle' },
   nothing: { word: 'Nothing to sell', long: 'Your rules leave nothing to sell', tone: 'idle' },
   fix: { word: 'Fix rule', long: 'This token’s rule has an error', tone: 'bad' },
   pending: { word: 'Checking', long: 'Not checked yet', tone: 'idle' },
@@ -29,7 +29,7 @@ export function StatusIcon({ s, size = 16 }: { s: Status; size?: number }) {
     case 'ok': return <Check {...p} />;
     case 'short': case 'price': case 'rules': return <X {...p} />;
     case 'unknown': return <CircleHelp {...p} />;
-    case 'stale': return <RotateCw {...p} />;
+    case 'stale': return <Clock3 {...p} />;
     case 'kept': return <Lock {...p} />;
     case 'notcompared': return <CircleSlash {...p} />;
     case 'nothing': return <Ban {...p} />;
@@ -79,7 +79,7 @@ export function UsdcCoin({ size = 36 }: { size?: number }) {
 }
 
 /** Goal bar (Monzo-style), labelled directly: have, the selected sale (if any), the finish flag. */
-export function GoalBar({ have, target, add, tone }: { have: bigint; target: bigint; add?: { min: bigint; exp: bigint } | null; tone?: Tone }) {
+export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; target: bigint; add?: { min: bigint; exp: bigint } | null; tone?: Tone; addLabel?: string }) {
   const top = [target, have + (add?.exp ?? 0n)].reduce((m, x) => (x > m ? x : m), 1n) * 104n / 100n;
   const pct = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(top, 0)).mul(100).toNumber()));
   const desc = `You have ${usd(have, 'floor', 0)} of ${usd(target, 'round', 0)} USDC.` + (add ? ` The selected sale adds at least ${usd(add.min, 'floor', 0)}, about ${usd(add.exp, 'round', 0)} — ${tone === 'ok' ? 'reaches the target' : tone === 'bad' ? 'does not reach the target' : 'not confirmed'}.` : '');
@@ -87,13 +87,13 @@ export function GoalBar({ have, target, add, tone }: { have: bigint; target: big
     <div className="goalbar" role="img" aria-label={desc}>
       <div className="goal-track">
         <div className="goal-have" style={{ width: `${pct(have)}%` }} />
-        {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }} />}
+        {add && <div className={`goal-add ${tone ?? 'unknown'}`} style={{ left: `${pct(have)}%`, width: `${pct(have + add.min) - pct(have)}%` }}>{addLabel && <span className="goal-add-lbl">{addLabel}</span>}</div>}
         {add && <div className={`goal-est ${tone ?? 'unknown'}`} style={{ left: `${pct(have + add.min)}%`, width: `${Math.max(0.5, pct(have + add.exp) - pct(have + add.min))}%` }} />}
         <div className="goal-target" style={{ left: `${pct(target)}%` }} />
       </div>
       <div className="goal-scale" aria-hidden="true">
-        <span>0</span>
-        <span className="goal-flag" style={{ left: `${pct(target)}%` }}>🏁 {usd(target, 'round', 0)}</span>
+        <span>{usd(have, 'floor', 0)} held</span>
+        <span className="goal-flag" style={{ left: `${pct(target)}%` }}>🏁 {usd(target, 'round', 0)} target</span>
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: St
 
 /** Proceeds bar on one USDC scale shared by every token. Markers = checked amounts placed at the USDC you
  * would get at least; the tick = what is still needed (left of it is short). */
-export function ProceedsBar({ markers, need, scale, onPick, needLabel }: { markers: Marker[]; need: bigint | null; scale: bigint; onPick: (k: string) => void; needLabel?: string }) {
+export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { markers: Marker[]; need: bigint | null; scale: bigint; onPick: (k: string) => void; dim?: boolean }) {
   const p = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(scale > 0n ? scale : 1n, 0)).mul(100).toNumber()));
   const placed = markers.filter((m) => m.at !== null).map((m) => ({ ...m, x: p(m.at!) })).sort((a, b) => a.x - b.x);
   const GAP = 11;
@@ -112,11 +112,11 @@ export function ProceedsBar({ markers, need, scale, onPick, needLabel }: { marke
   const sel = placed.find((m) => m.selected) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
-    <div className="pbar">
+    <div className={`pbar${dim ? ' dim' : ''}`}>
       <div className="pbar-track" aria-hidden="true">
         {sel && <div className={`pbar-fill ${t}`} style={{ width: `${p(sel.at!)}%` }} />}
         {sel && sel.exp !== null && <div className={`pbar-est ${t}`} style={{ left: `${p(sel.at!)}%`, width: `${Math.max(0.5, p(sel.exp) - p(sel.at!))}%` }} />}
-        {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }}>{needLabel && <span className="need-tag">{needLabel}</span>}</div>}
+        {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
         <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}`} style={{ left: `${Math.max(1, m.x)}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>

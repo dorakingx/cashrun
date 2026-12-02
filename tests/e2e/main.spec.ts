@@ -22,8 +22,8 @@ test('main path: one answer, picture first, numbers folded', async ({ page }) =>
   await expect(page.getByTestId('available')).toHaveText('125');
   await expect(token(page, 'JUP')).toContainText('Meets rules');
   await expect(token(page, 'wSOL')).toContainText('Too small');
-  await expect(token(page, 'BONK')).toContainText('Skipped');
-  if ((page.viewportSize()?.width ?? 1440) <= 900) await token(page, 'JUP').getByRole('button', { name: /JUP: Meets rules/ }).first().click();
+  await expect(token(page, 'BONK')).toContainText('Not checked');
+  if ((page.viewportSize()?.width ?? 1440) <= 900) await page.getByRole('button', { name: /Open the selected sale/ }).click();
   const trade = page.getByTestId('trade'); // first working option is pre-selected (desktop) / opens as a sheet (phone)
   await expect(trade).toContainText('You sell');
   await expect(trade).toContainText('Covers 375');
@@ -44,7 +44,7 @@ test('keeping a token excludes it and brings the next one in', async ({ page }) 
   await sample(page);
   await rules(page, () => page.getByRole('dialog').getByText('JUP', { exact: true }).click());
   await expect(token(page, 'JUP')).toContainText('Kept');
-  await expect(token(page, 'BONK')).not.toContainText('Skipped');
+  await expect(token(page, 'BONK')).not.toContainText('Not checked');
 });
 
 test("missing price is \"can't tell\", never a pass", async ({ page }) => {
@@ -58,9 +58,7 @@ test('refresh invalidates an amount above the new limit', async ({ page }) => {
   await sample(page);
   await token(page, 'JUP').getByRole('button', { name: /JUP: Meets rules/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();
-  const diff = page.getByTestId('refresh-diff');
-  await expect(diff).toContainText('was');
-  await expect(page.getByTestId('verdict')).toContainText('Over 50% limit');
+  await expect(page.getByTestId('refresh-notice')).toContainText('now over your 50% limit');
   await expect(page.getByTestId('still-needed')).toContainText('360 USDC to go');
 });
 
@@ -69,8 +67,8 @@ test('stale quotes lose their pass', async ({ page }) => {
   await page.getByRole('button', { name: 'Try the sample' }).click();
   await expect(token(page, 'JUP')).toContainText('Meets rules');
   await page.getByRole('button', { name: /let 60 seconds pass/ }).click();
-  await expect(token(page, 'JUP')).toContainText('Old quote');
   await expect(page.getByRole('heading', { name: 'Old quotes' })).toBeVisible();
+  await expect(token(page, 'JUP')).not.toContainText('Meets rules');
 });
 
 test('invalid address is explained and kept', async ({ page }) => {
