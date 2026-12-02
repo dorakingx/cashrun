@@ -144,6 +144,10 @@ test('no checked amount is ever drawn on the wrong side of the needed line', asy
     return n;
   });
   expect(bad).toBe(0);
+  // the needed line itself is visible in every checked row
+  const lines = await page.locator('.pbar .pbar-need').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 10; }));
+  expect(lines.length).toBeGreaterThan(0);
+  expect(lines.every(Boolean)).toBe(true);
 });
 
 test('a missing price never shows a rules pass chip', async ({ page }) => {

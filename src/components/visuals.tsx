@@ -92,17 +92,17 @@ export function GoalBar({ have, target, add, tone, addLabel, ghost }: { have: bi
   const desc = `You have ${usd(have, 'floor', 0)} of ${usd(target, 'round', 0)} USDC.` + (add ? ` The selected sale adds at least ${usd(add.min, 'floor', 0)}, about ${usd(add.exp, 'round', 0)} — ${tone === 'ok' ? 'reaches the target' : tone === 'bad' ? 'does not reach the target' : 'not confirmed'}.` : '');
   const r = 26; const c = 2 * Math.PI * r;
   const h = frac(have); const extra = add ? frac(have + add.min) - h : ghost != null ? frac(have + ghost) - h : 0;
-  const arc = (from: number, len: number, cls: string) => len > 0 && <circle className={cls} cx="32" cy="32" r={r} fill="none" strokeWidth="9" strokeDasharray={`${len * c} ${c}`} strokeDashoffset={-from * c} transform="rotate(-90 32 32)" />;
+  const arc = (from: number, len: number, cls: string, w = 9) => len > 0 && <circle className={cls} cx="32" cy="32" r={r} fill="none" strokeWidth={w} strokeDasharray={`${len * c} ${c}`} strokeDashoffset={-from * c} transform="rotate(-90 32 32)" />;
   return (
     <div className="goalbar ring" role="img" aria-label={desc}>
       <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r={r} fill="none" strokeWidth="9" className="goal-rest" />
         {arc(0, h, 'goal-have')}
-        {arc(h, extra, add ? `goal-add ${tone ?? 'unknown'}` : 'goal-ghost')}
+        {arc(h, extra, add ? `goal-add ${tone ?? 'unknown'}` : 'goal-ghost', add && tone !== 'unknown' ? 9 : 3)}
       </svg>
       <div className="goal-legend" aria-hidden="true">
         <span><i className="sw have" />{usd(have, 'floor', 0)} held · target {usd(target, 'round', 0)}</span>
-        {addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{tone === 'ok' ? <Check size={18} strokeWidth={3} /> : tone === 'bad' ? <X size={18} strokeWidth={3} /> : <CircleHelp size={18} />}{addLabel}</span>}
+        {addLabel && <span className={`goal-add-lbl ${tone ?? ''}`}>{tone === 'ok' ? <Check size={18} strokeWidth={3} /> : tone === 'bad' ? <X size={18} strokeWidth={3} /> : tone === 'warn' ? <ArrowUpToLine size={18} /> : tone === 'stale' ? <Clock3 size={18} /> : <CircleHelp size={18} />}{addLabel}</span>}
       </div>
     </div>
   );

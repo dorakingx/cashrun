@@ -462,3 +462,11 @@ details.numbers > summary { min-height: 44px; display: flex; align-items: center
 @media (max-width: 900px) { .det-top { position: absolute; right: 8px; top: 8px; min-height: 0; } .detail .sheet-close { position: static; } }
 .mk.minor { z-index: 5; }
 @media (max-width: 380px) { .hide-xs { display: none; } }
+/* v4.4 */
+.pbar-track .pbar-need { z-index: 1; top: -16px; bottom: -16px; width: 0; border-left: 2px solid var(--ink); background: none; box-shadow: none; }
+.mk.minor.muted::before { display: none; }
+circle.goal-add.unknown { stroke-opacity: 1; }
+.goal-legend .goal-add-lbl.warn { color: var(--warn); } .goal-legend .goal-add-lbl.stale { color: var(--stale); }
+.fit-prev.warn { background: var(--warn-soft); color: var(--warn); }
+.swap.dim .coin { filter: grayscale(1); }
+.rules-chip .rules-changed { display: inline-block !important; }
