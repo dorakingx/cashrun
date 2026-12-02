@@ -1,7 +1,7 @@
 // Visual language for CashRun: one icon set (Lucide, ISC licence), coin badges, bars on a shared USDC scale,
 // a swap card, a freshness ring. Every picture has a text alternative; status = icon + colour + short word.
 import Decimal from 'decimal.js';
-import { Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, Minus, TriangleAlert, X } from 'lucide-react';
+import { ArrowUpToLine, Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, Minus, TriangleAlert, X } from 'lucide-react';
 import { rawToDecimal } from '@/domain/amounts';
 import { USDC_DECIMALS } from '@/domain/assets';
 
@@ -33,7 +33,8 @@ export function StatusIcon({ s, size = 16 }: { s: Status; size?: number }) {
     case 'almost': return <Minus {...p} />;
     case 'unknown': return <CircleHelp {...p} />;
     case 'stale': return <Clock3 {...p} />;
-    case 'kept': case 'overmax': return <Lock {...p} />;
+    case 'kept': return <Lock {...p} />;
+    case 'overmax': return <ArrowUpToLine {...p} />;
     case 'notcompared': return <CircleSlash {...p} />;
     case 'nothing': return <Ban {...p} />;
     case 'fix': case 'failed': return <TriangleAlert {...p} />;
@@ -84,7 +85,7 @@ export function UsdcCoin({ size = 36 }: { size?: number }) {
 
 /** Goal bar (Monzo-style), labelled directly: have, the selected sale (if any), the finish flag. */
 export function GoalBar({ have, target, add, tone, addLabel }: { have: bigint; target: bigint; add?: { min: bigint; exp: bigint } | null; tone?: Tone; addLabel?: string }) {
-  const top = [target, have + (add?.exp ?? 0n)].reduce((m, x) => (x > m ? x : m), 1n) * 104n / 100n;
+  const top = (target > 0n ? target : 1n) * 13n / 10n; // fixed scale: the target always sits at the same place
   const pct = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(top, 0)).mul(100).toNumber()));
   const desc = `You have ${usd(have, 'floor', 0)} of ${usd(target, 'round', 0)} USDC.` + (add ? ` The selected sale adds at least ${usd(add.min, 'floor', 0)}, about ${usd(add.exp, 'round', 0)} — ${tone === 'ok' ? 'reaches the target' : tone === 'bad' ? 'does not reach the target' : 'not confirmed'}.` : '');
   return (
@@ -108,23 +109,23 @@ export type Marker = { key: string; at: bigint | null; exp: bigint | null; s: St
  * would get at least; the tick = what is still needed (left of it is short). */
 export function ProceedsBar({ markers, need, scale, onPick, dim = false }: { markers: Marker[]; need: bigint | null; scale: bigint; onPick: (k: string) => void; dim?: boolean }) {
   const p = (v: bigint) => Math.max(0, Math.min(100, rawToDecimal(v, 0).div(rawToDecimal(scale > 0n ? scale : 1n, 0)).mul(100).toNumber()));
-  const placed = markers.filter((m) => m.at !== null).map((m) => ({ ...m, x: p(m.at!) })).sort((a, b) => a.x - b.x);
-  const GAP = 11;
-  for (let i = 1; i < placed.length; i++) if (placed[i]!.x - placed[i - 1]!.x < GAP) placed[i]!.x = placed[i - 1]!.x + GAP;
-  for (let i = placed.length - 1; i >= 0; i--) placed[i]!.x = Math.min(placed[i]!.x, 98 - (placed.length - 1 - i) * GAP);
+  const placed = markers.filter((m) => m.at !== null).map((m) => ({ ...m, x: p(m.at!), lane: 0 })).sort((a, b) => a.x - b.x);
+  const GAP = 6; // closer than this → stack the next marker below instead of moving it sideways (x stays exact)
+  for (let i = 1; i < placed.length; i++) if (placed[i]!.x - placed[i - 1]!.x < GAP) placed[i]!.lane = placed[i - 1]!.lane === 0 ? 1 : 0;
   const sel = placed.find((m) => m.selected) ?? placed.find((m) => m.rep) ?? [...placed].reverse().find((m) => m.s === 'ok') ?? placed[placed.length - 1];
+  const stacked = placed.some((m) => m.lane);
   const t = sel ? STATUS[sel.s].tone : 'idle';
   return (
-    <div className={`pbar${dim ? ' dim' : ''}`}>
+    <div className={`pbar${dim ? ' dim' : ''}${stacked ? ' stacked' : ''}`}>
       <div className="pbar-track" aria-hidden="true">
         {sel && p(sel.at!) >= 4 && <div className={`pbar-fill ${t}`} style={{ width: `${p(sel.at!)}%` }} />}
         {sel && sel.exp !== null && <div className={`pbar-est ${t}`} style={{ left: `${p(sel.at!)}%`, width: `${Math.max(0.5, p(sel.exp) - p(sel.at!))}%` }} />}
         {need !== null && <div className="pbar-need" style={{ left: `${p(need)}%` }} />}
       </div>
       {placed.map((m) => (
-        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${!m.selected && !m.rep ? ' minor' : ''}`} style={{ left: `${Math.max(1, m.x)}%` }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
+        <button key={m.key} type="button" className={`mk ${STATUS[m.s].tone}${m.selected ? ' sel' : ''}${m.muted ? ' muted' : ''}${!m.selected && !m.rep ? ' minor' : ''}`} style={{ left: `${Math.max(1, Math.min(99, m.x))}%`, top: m.lane ? 30 : undefined }} onClick={() => onPick(m.key)} aria-pressed={m.selected} aria-label={m.label} title={m.label}>
           <StatusIcon s={m.s} size={14} />
-          {(m.selected || m.rep) && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
+          {(m.selected || m.rep || m.muted) && m.caption && <span className="mk-cap" aria-hidden="true">{m.caption}</span>}
         </button>
       ))}
     </div>
@@ -167,5 +168,16 @@ export function HeroArt() {
       <line x1="296" x2="296" y1="34" y2="84" stroke="var(--ink)" strokeWidth="3" />
       <text x="298" y="32" fontSize="18">🏁</text>
     </svg>
+  );
+}
+
+/** Share of a holding before → after against the max-sell cap. */
+export function ShareBar({ before, after, cap }: { before: number; after: number; cap: number }) {
+  const x = (v: number) => Math.max(0, Math.min(100, v));
+  return (
+    <div className="sharebar" role="img" aria-label={`Share of your holding: ${before}% before, ${after}% now; your max is ${cap}%`}>
+      <div className="sb-track"><div className="sb-before" style={{ width: `${x(before)}%` }} /><div className={`sb-after${after > cap ? ' over' : ''}`} style={{ width: `${x(after)}%` }} /><div className="sb-cap" style={{ left: `${x(cap)}%` }} /></div>
+      <div className="sb-lbl" aria-hidden="true"><span>{before}% → <b>{after}%</b></span><span>max {cap}%</span></div>
+    </div>
   );
 }

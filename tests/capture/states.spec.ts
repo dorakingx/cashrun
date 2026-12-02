@@ -8,13 +8,12 @@ fs.mkdirSync(dir, { recursive: true });
 async function sample(page: Page, which = 'Try the sample') {
   await page.getByRole('button', { name: which }).click();
   await expect(page.getByTestId('mode-label')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes|confirm/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Your tokens|Old quotes/ })).toBeVisible();
 }
 
 for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
   for (const scheme of ['light', 'dark'] as const) {
     test(`states ${w} ${scheme}`, async ({ browser }) => {
-      if (scheme === 'dark' && w === 390) test.skip();
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, deviceScaleFactor: 1 });
       const page = await ctx.newPage();
       const shot = (name: string, full = w === 390) => page.screenshot({ path: `${dir}/${w}-${scheme}-${name}.jpg`, type: 'jpeg', quality: 72, fullPage: full });
@@ -48,7 +47,7 @@ for (const [w, h] of [[1440, 1000], [390, 844]] as const) {
       if (w === 390) await page.waitForTimeout(300);
       await page.getByRole('button', { name: 'Refresh this quote' }).click();
       await expect(page.getByTestId('refresh-diff')).toBeVisible();
-      await expect(page.getByRole('heading', { name: /covers it|No token covers it|confirm/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Your tokens|Old quotes/ })).toBeVisible();
       await page.waitForTimeout(400);
       await shot('08-refresh', false);
       await ctx.close();

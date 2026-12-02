@@ -78,7 +78,7 @@ test('record demo', async ({ browser }) => {
   await click(page, page.getByRole('button', { name: /^Rules:/ }), 'open rules');
   await click(page, page.getByRole('dialog').getByRole('button', { name: '0.5%' }).first(), 'gap 0.5%');
   await click(page, page.getByRole('dialog').getByRole('button', { name: 'Apply' }), 'Apply');
-  await expect(page.getByRole('heading', { name: /No token covers it/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /bar stops before the flag/ }).or(page.locator('.empty')).first()).toBeVisible();
   await page.getByTestId('asset-JUP').hover(); await pause(5000);
   await page.getByRole('button', { name: /^Rules:/ }).click();
   await page.getByRole('dialog').getByRole('button', { name: '2%' }).click();

@@ -311,3 +311,25 @@ dialog.rules .seg { background: var(--bg); }
 .pbar-fill.stale { background: var(--stale); }
 .fresh { white-space: nowrap; }
 @media (max-width: 900px) { main { padding-bottom: 200px; } }
+/* v3.7 */
+.pbar.stacked { height: 72px; } .pbar.stacked .mk-cap { display: none; } .pbar.stacked .mk.sel .mk-cap { display: block; top: 31px; }
+.sharebar { display: flex; flex-direction: column; gap: 4px; }
+.sb-track { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.sb-before { position: absolute; inset: 0 auto 0 0; background: var(--idle); opacity: .35; border-radius: 6px 0 0 6px; }
+.sb-after { position: absolute; top: 3px; bottom: 3px; left: 0; background: var(--ok); border-radius: 4px; } .sb-after.over { background: var(--stale); }
+.sb-cap { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.sb-lbl { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); } .sb-lbl b { color: var(--stale); }
+.changed { margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.keep:focus-within { outline: none; } .keep:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.token.old .tk-coin svg { opacity: .55; } .token.old .mk-cap { color: var(--muted); }
+.peek.old .peek-amt { color: var(--muted); }
+.pbar-track { border: 1px solid var(--line); }
+.pbar-need { z-index: 3; width: 3px; background: linear-gradient(to bottom, var(--ink) 0 11px, transparent 11px 45px, var(--ink) 45px); }
+@media (prefers-color-scheme: dark) { .coin { filter: brightness(1.45) saturate(1.1); } :root { --line: #3b4740; } }
+@media (max-width: 560px) {
+  dialog.rules { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 20px 20px 0 0; max-height: 90vh; }
+}
+.peek-main { display: flex; flex: 1; align-items: center; gap: 8px; border: 0; background: none; padding: 4px; min-height: 52px; justify-content: space-between; width: 100%; }
+@media (max-width: 900px) { .detail:not(.open) .peek { flex-direction: column; align-items: stretch; padding: 0; min-height: 0; } }
+.pbar-need { z-index: 3; width: 2px; margin-left: -1px; top: -10px; bottom: -10px; background: var(--ink); box-shadow: 0 0 0 1px var(--surface); }
+.pbar.stacked .pbar-need { bottom: 12px; }
