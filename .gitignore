@@ -27,3 +27,6 @@ artifacts/ui/*/*.jpg
 
 # Vercel local link
 .vercel
+
+# generated narration audio (regenerate with scripts/audio/tts.mjs)
+artifacts/audio/scenes/

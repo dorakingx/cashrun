@@ -1,0 +1,36 @@
+{
+  "attempts": [
+    {
+      "scene": "all",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "e1e39b3d45833cb0",
+      "attempt": 1,
+      "at": "2026-12-02T09:54:59.360Z",
+      "http": 200,
+      "ms": 32877,
+      "status": "completed",
+      "audioBlocks": [
+        {
+          "mime": "audio/wav",
+          "bytes": 5889200
+        }
+      ]
+    }
+  ],
+  "scenes": {
+    "all": {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "textHash": "e1e39b3d45833cb0",
+      "container": "wav",
+      "format": 1,
+      "channels": 1,
+      "rate": 24000,
+      "bits": 16,
+      "seconds": 122.53,
+      "generatedAt": "2026-12-02T09:54:59.360Z"
+    }
+  },
+  "updated": "2026-12-02T09:55:32.832Z"
+}

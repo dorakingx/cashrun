@@ -1,0 +1,53 @@
+{
+ "source": "all.wav (one TTS request)",
+ "cuts": [
+  {
+   "after": "s1-problem",
+   "expected": 10.78,
+   "cut": 9.6,
+   "pause": 1.14
+  },
+  {
+   "after": "s2-open",
+   "expected": 24.04,
+   "cut": 24.84,
+   "pause": 0.6
+  },
+  {
+   "after": "s3-compare",
+   "expected": 41.52,
+   "cut": 40.24,
+   "pause": 0.6
+  },
+  {
+   "after": "s4-reasons",
+   "expected": 64.2,
+   "cut": 65.44,
+   "pause": 0.68
+  },
+  {
+   "after": "s5-change",
+   "expected": 75.35,
+   "cut": 76.52,
+   "pause": 0.99
+  },
+  {
+   "after": "s6-unknown",
+   "expected": 89.82,
+   "cut": 90.68,
+   "pause": 0.83
+  },
+  {
+   "after": "s7-refresh",
+   "expected": 100.67,
+   "cut": 100.93,
+   "pause": 1.0
+  },
+  {
+   "after": "s8-data",
+   "expected": 114.68,
+   "cut": 114.35,
+   "pause": 0.88
+  }
+ ]
+}

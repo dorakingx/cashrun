@@ -1,6 +1,6 @@
 # Demo script (generated from docs/demo-scenes.json, v3)
 
-Narration audio: **not produced** (AI voice is not covered by the official rules; decision pending). Planned total: 165 s (limit 180 s).
+Narration: **AI voice, Gemini TTS** (`gemini-3.8-flash-tts`, voice Kore), owner decision 2026-12-02 (D6); disclosed on the end card. Narrated cut: 169.3 s (limit 180 s), −16.0 LUFS, external SRT (34 cues). Pipeline: `scripts/audio/tts.mjs all` → `split.py` → `verify.mjs` → record → `scripts/assemble_narrated.py`.
 
 | # | Scene | Mode / data | Min s | Narration text | Action → result |
 |---|---|---|---|---|---|

@@ -1,0 +1,42 @@
+{
+ "voice": "Kore",
+ "style": "Read in a calm, clear, warm tone for a product demo, at a moderate pace with natural pauses. Leave a clear two-second pause between paragraphs.",
+ "scenes": [
+  {
+   "id": "s1-problem",
+   "text": "You get paid in several Solana tokens, but the bill is in USDC. Which token should you sell, and how much, while keeping what you want to keep?"
+  },
+  {
+   "id": "s2-open",
+   "text": "CashRun asks one question: how much USDC do you need? This sample is a made-up wallet with real market data recorded on December 2nd. You hold 125 USDC, so 375 are still to go."
+  },
+  {
+   "id": "s3-compare",
+   "text": "Your rules sit behind one button: sell at most half of each token, accept at most a two percent gap to the CoinGecko price, and half a percent slippage. CashRun asks Jupiter for up to three amounts per token. Quotes only, no wallet."
+  },
+  {
+   "id": "s4-reasons",
+   "text": "Each token is one row. Dots show what each checked amount gives you at least, against the line you need. JUP's dots pass. wSOL and JTO stay far short. Tap a dot: sell about 1,570 JUP and get at least 376.3 USDC. It covers the target, stays within your max share, and the price is close to CoinGecko's."
+  },
+  {
+   "id": "s5-change",
+   "text": "Change one rule. With a half-percent price gap, JUP no longer qualifies, and the row says why. Keep all JUP instead, and the next token is compared."
+  },
+  {
+   "id": "s6-unknown",
+   "text": "Missing data never counts as zero. Here JUP's price is removed on purpose: CashRun can't confirm a fair price, so it says can't tell. And when time passes, quotes expire and ask for a refresh."
+  },
+  {
+   "id": "s7-refresh",
+   "text": "Refresh re-reads balances and the price. In this recording 1,000 JUP moved out, so the selected amount is now over the limit and is invalidated."
+  },
+  {
+   "id": "s8-data",
+   "text": "CoinGecko prices decide the price check, the amounts checked and which tokens are compared. Solana RPC confirms the real USDC and token details. Jupiter gives quotes, never transactions."
+  },
+  {
+   "id": "s9-close",
+   "text": "CashRun. Compare token sales to reach a USDC target, with reasons and limits. Read-only, no signing."
+  }
+ ]
+}

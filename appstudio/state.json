@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T18:49:46+09:00",
+  "updated": "2026-12-02T19:02:24+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "Live demo is up at cashrun.vercel.app (live CoinGecko Analyst prices verified) and the repo is public. Next: D6 — narration for the video, then upload and submission.",
-    "ja": "ライブデモを cashrun.vercel.app で公開（CoinGecko Analyst価格をライブ確認済み）、リポジトリも公開済み。次はD6：動画のナレーション、その後アップロードと提出。"
+    "en": "Narrated demo video ready (2:49, Gemini AI voice disclosed, English SRT); live demo and public repo are up. Next: D7 — upload the video.",
+    "ja": "ナレーション付きデモ動画が完成（2分49秒、Gemini AI音声を明記、英語SRT）。ライブデモと公開リポジトリも稼働中。次はD7：動画のアップロード。"
   },
   "current_phase": "verify",
   "phases": [
@@ -381,7 +381,7 @@
     },
     {
       "id": "D6",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "P3 — narration for the demo video",
         "ja": "P3 — デモ動画のナレーション"
@@ -435,11 +435,74 @@
         "en": "B if you are happy to record; C if you want AI narration and an answer from the organisers first.",
         "ja": "録音してよければB、AIナレーションを使いたく主催者の回答を先に得たいならC。"
       },
+      "decision": "geminiのai音声、ナレーションあり（今後も特に指定がない限りこの方式）",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "D7",
+      "status": "open",
+      "title": {
+        "en": "P4 — upload the demo video",
+        "ja": "P4 — デモ動画のアップロード"
+      },
+      "context": {
+        "en": "The narrated video (2:49, 1920×1080, English SRT, AI narration disclosed) is ready locally. The submission needs a video link. Uploading is an external action and needs your OK; it goes to your own YouTube account.",
+        "ja": "ナレーション付き動画（2分49秒、1920×1080、英語SRT、AI音声を明記）はローカルで完成しています。提出には動画リンクが必要です。アップロードは外部操作のため承認が必要で、あなたのYouTubeアカウントに上げます。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "YouTube, Unlisted, English SRT as the caption track, AI narration noted in the description",
+            "ja": "YouTubeに限定公開、英語SRTを字幕トラックに登録、説明欄にAI音声を明記"
+          },
+          "tradeoff": {
+            "en": "Judges can watch via the link; not listed in search.",
+            "ja": "リンクで審査員が視聴可能。検索には出ない。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "YouTube, Public (same settings)",
+            "ja": "YouTubeに公開（設定は同じ）"
+          },
+          "tradeoff": {
+            "en": "Discoverable; anyone can find it.",
+            "ja": "誰でも見つけられる。"
+          }
+        },
+        {
+          "label": "C",
+          "text": {
+            "en": "You upload it yourself; I give you the file, title, description and SRT",
+            "ja": "アップロードはご本人。ファイル・タイトル・説明文・SRTをお渡し"
+          },
+          "tradeoff": {
+            "en": "Nothing done on your account by me.",
+            "ja": "私がアカウント上で操作しない。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "Unlisted is the usual choice for hackathon demos and keeps the video reachable from the submission only.",
+        "ja": "ハッカソンのデモでは限定公開が一般的で、提出からのみ到達できる。"
+      },
+      "changes_answer": {
+        "en": "B if you want the video discoverable; C if you prefer to do account actions yourself.",
+        "ja": "見つけてほしいならB、アカウント操作をご自身で行いたいならC。"
+      },
       "decision": "",
       "decided": ""
     }
   ],
   "changes": [
+    {
+      "en": "Skill: demo videos are narrated with Gemini TTS by default; new references/demo-video.md (audio-first timing, one-request TTS + split + verify, two-pass loudnorm, SRT rules, recording pitfalls) and templates in assets/video/",
+      "ja": "スキル：デモ動画は既定でGemini TTSナレーション。references/demo-video.md（音声先行のタイミング、1リクエストTTS＋分割＋検証、2パス音量正規化、SRT規則、録画の落とし穴）とassets/video/のテンプレートを追加"
+    },
     {
       "en": "Skill: Keychain key dialog; UI/UX rules from research and benchmark apps; UI quality loop (independent critique until all criteria ≥ 4)",
       "ja": "スキル：Keychainキー保存ダイアログ、調査とベンチマークに基づくUI/UXルール、UI品質ループ（全項目4以上まで独立批評）"
@@ -482,24 +545,24 @@
       "severity": "low",
       "blocker": false,
       "text": {
-        "en": "AI narration is not covered by the official rules.",
-        "ja": "AIナレーションは公式ルールに記載なし。"
-      },
-      "mitigation": {
-        "en": "Video ships with captions (external SRT); narration only after your decision.",
-        "ja": "字幕（外部SRT）で納品、ナレーションは判断後。"
-      }
-    },
-    {
-      "severity": "low",
-      "blocker": false,
-      "text": {
         "en": "Free Analyst access ends 31 Dec 2026.",
         "ja": "無料Analystアクセスは2026年12月31日まで。"
       },
       "mitigation": {
         "en": "Recorded sample mode keeps working.",
         "ja": "記録済みサンプルは継続動作。"
+      }
+    },
+    {
+      "severity": "low",
+      "blocker": false,
+      "text": {
+        "en": "The rules do not mention AI voice; the narration is AI (your decision D6).",
+        "ja": "ルールにAI音声の記載なし。ナレーションはAI音声（D6のご判断）。"
+      },
+      "mitigation": {
+        "en": "Disclosed on the end card, README and submission; a silent master with the same SRT is kept as a fallback.",
+        "ja": "エンドカード・README・提出文で明記。同じSRT付きの無音版を予備として保持。"
       }
     }
   ],
@@ -616,6 +679,15 @@
         "ja": "クライアントJSのキー漏えい検査（CG-形式、ヘッダー名、環境変数名）"
       },
       "value": "0 findings"
+    },
+    {
+      "date": "2026-12-02T19:02:24+09:00",
+      "kind": "video",
+      "label": {
+        "en": "Narrated demo video (Gemini TTS, one request; split verified by transcription 9/9)",
+        "ja": "ナレーション付きデモ動画（Gemini TTS 1リクエスト、分割を文字起こしで9/9確認）"
+      },
+      "value": "2:49 · −16.0 LUFS · 34 cues"
     }
   ],
   "checklist": [
@@ -868,8 +940,11 @@
         "ja": "デモ動画は上限以内、最初の 30 秒で問題とユーザー、字幕は外部 SRT（焼き込みなし）",
         "en": "Demo video within the limit, problem + user in the first 30 s, captions as external SRT (never burned in)"
       },
-      "status": "todo",
-      "evidence": "pipeline works (165 s, 1920×1080, SRT); re-record after final UI; no narration (AI voice not covered by rules)",
+      "status": "pass",
+      "evidence": {
+        "en": "2:49 narrated cut, −16.0 LUFS / −1.8 dBTP, external SRT 34 cues, no burned-in captions (artifacts/video/qc/narrated-report.json)",
+        "ja": "ナレーション付き2分49秒、−16.0 LUFS / −1.8 dBTP、外部SRT 34キュー、焼き込みなし"
+      },
       "required": true
     },
     {
@@ -879,8 +954,11 @@
         "ja": "AI 音声はルールで許可、またはユーザー承認がある場合のみ",
         "en": "AI voice only when the rules allow it or the user approved it"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": {
+        "en": "Gemini TTS (gemini-3.8-flash-tts, Kore) by owner decision D6; disclosed on the end card, README and submission text",
+        "ja": "D6のご判断でGemini TTS（gemini-3.8-flash-tts、Kore）。エンドカード・README・提出文で明記"
+      },
       "required": false
     },
     {
@@ -968,16 +1046,16 @@
   },
   "next": {
     "proposal": {
-      "en": "After D6: P4 upload the video (YouTube, with the SRT as a caption track) and P5 submit on Superteam Earn — each asked separately.",
-      "ja": "D6の後：P4 動画のアップロード（YouTube、SRTを字幕トラックとして登録）、P5 Superteam Earnでの提出 — それぞれ個別に確認します。"
+      "en": "After D7: upload, check playback and captions logged out, then P5 — submit on Superteam Earn with docs/submission-form.md (asked separately).",
+      "ja": "D7の後：アップロードし、ログアウト状態で再生と字幕を確認。その後P5：docs/submission-form.mdでSuperteam Earnに提出（別途確認）。"
     },
     "needs_from_you": {
-      "en": "Answer D6 (P3).",
-      "ja": "D6（P3）への回答。"
+      "en": "Answer D7 (P4).",
+      "ja": "D7（P4）への回答。"
     },
     "reply": {
-      "en": "app-studio cashrun: D6 A",
-      "ja": "app-studio cashrun: D6 は A で進めて"
+      "en": "app-studio cashrun: D7 A",
+      "ja": "app-studio cashrun: D7 は A で進めて"
     }
   },
   "repo": {
@@ -1069,6 +1147,15 @@
         "ja": "D5=A：cashrun.vercel.appにデプロイ（キーはご本人が設定）、ライブ確認済み。D6（ナレーション）を提示"
       },
       "human": "D5 A: Vercel + key"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "ship",
+      "summary": {
+        "en": "D6: Gemini AI narration (default for future videos); narrated cut built and verified; skill updated with demo-video research; D7 (upload) opened",
+        "ja": "D6：Gemini AIナレーション（今後の既定）。ナレーション版を作成・検証。デモ動画の調査をスキルに反映。D7（アップロード）を提示"
+      },
+      "human": "geminiのai音声、ナレーションあり / 基本的に特に指定がない限りこのようにしてデモ動画を作って / claudeで作るデモ動画についてネットで調べて、そのノウハウをスキルに反映して"
     }
   ]
 }

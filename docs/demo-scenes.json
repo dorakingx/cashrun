@@ -15,13 +15,14 @@
    "evidence": "SPEC.md §2",
    "criterion": "Usefulness",
    "data": "none",
-   "mode": "Explanation"
+   "mode": "Explanation",
+   "voice_seconds": 9.6
   },
   {
    "id": "s2-open",
    "kind": "app",
    "source": "production build, sample mode",
-   "min_seconds": 16,
+   "min_seconds": 16.8,
    "text": "CashRun asks one question: how much USDC do you need? This sample is a made-up wallet with real market data recorded on December 2nd. You hold 125 USDC, so 375 are still to go.",
    "point": "total target vs still needed; data label",
    "action": "click Open sample",
@@ -29,7 +30,8 @@
    "evidence": "fixtures/sample/recording.json",
    "criterion": "Execution",
    "data": "Recorded snapshot · synthetic wallet",
-   "mode": "App recording"
+   "mode": "App recording",
+   "voice_seconds": 15.24
   },
   {
    "id": "s3-compare",
@@ -43,21 +45,23 @@
    "evidence": "src/domain/plan.ts",
    "criterion": "Solana integration",
    "data": "Recorded snapshot · synthetic wallet",
-   "mode": "App recording"
+   "mode": "App recording",
+   "voice_seconds": 15.4
   },
   {
    "id": "s4-reasons",
    "kind": "app",
    "source": "production build, sample mode",
    "min_seconds": 34,
-   "text": "Each token is one row. Dots show what each checked amount gives you at least, against the line you need. JUP's dots pass. wSOL and JTO stay far short. Tap a dot: sell about 1,570 JUP, get at least 376.30 USDC. It covers the target, stays within your max share, and the price is close to CoinGecko's.",
+   "text": "Each token is one row. Dots show what each checked amount gives you at least, against the line you need. JUP's dots pass. wSOL and JTO stay far short. Tap a dot: sell about 1,570 JUP and get at least 376.3 USDC. It covers the target, stays within your max share, and the price is close to CoinGecko's.",
    "point": "minimum output decides; reasons per row",
    "action": "tap the first green JUP dot",
    "result": "at least 376.30 USDC; three checks",
    "evidence": "docs/v1-hand-check.md",
    "criterion": "Numbers right",
    "data": "Recorded snapshot · synthetic wallet",
-   "mode": "App recording"
+   "mode": "App recording",
+   "voice_seconds": 25.2
   },
   {
    "id": "s5-change",
@@ -71,7 +75,8 @@
    "evidence": "tests/e2e/main.spec.ts",
    "criterion": "UX and demo",
    "data": "Recorded snapshot · synthetic wallet",
-   "mode": "App recording"
+   "mode": "App recording",
+   "voice_seconds": 11.08
   },
   {
    "id": "s6-unknown",
@@ -85,7 +90,8 @@
    "evidence": "fixtures/eval/cases.json N07 N10",
    "criterion": "Risk handled",
    "data": "Recorded snapshot · injected missing price",
-   "mode": "App recording"
+   "mode": "App recording",
+   "voice_seconds": 14.16
   },
   {
    "id": "s7-refresh",
@@ -99,13 +105,14 @@
    "evidence": "src/domain/refresh.ts",
    "criterion": "Numbers right",
    "data": "Recorded snapshot · synthetic wallet",
-   "mode": "App recording"
+   "mode": "App recording",
+   "voice_seconds": 10.25
   },
   {
    "id": "s8-data",
    "kind": "explanation",
    "source": "data map card (recording context only)",
-   "min_seconds": 13,
+   "min_seconds": 15.0,
    "text": "CoinGecko prices decide the price check, the amounts checked and which tokens are compared. Solana RPC confirms the real USDC and token details. Jupiter gives quotes, never transactions.",
    "point": "what each data source decides",
    "action": "none",
@@ -113,13 +120,14 @@
    "evidence": "docs/v3-coingecko.md",
    "criterion": "CoinGecko data at work",
    "data": "none",
-   "mode": "Explanation"
+   "mode": "Explanation",
+   "voice_seconds": 13.42
   },
   {
    "id": "s9-close",
    "kind": "explanation",
    "source": "closing card (recording context only)",
-   "min_seconds": 8,
+   "min_seconds": 9.5,
    "text": "CashRun. Compare token sales to reach a USDC target, with reasons and limits. Read-only, no signing.",
    "point": "one-line value and scope",
    "action": "none",
@@ -127,7 +135,13 @@
    "evidence": "README.md",
    "criterion": "UX and demo",
    "data": "none",
-   "mode": "Explanation"
+   "mode": "Explanation",
+   "voice_seconds": 7.86
   }
- ]
+ ],
+ "narration": {
+  "voice": "Gemini TTS (gemini-3.8-flash-tts, voice Kore)",
+  "disclosure": "AI-generated narration",
+  "captions": "external SRT"
+ }
 }

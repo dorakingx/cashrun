@@ -1,0 +1,15 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "at": "2026-12-02T09:56:27.069Z",
+ "transcripts": [
+  "You get paid in several Solana tokens, but the bill is in USDC. Which token should you sell, and how much, while keeping what you want to keep?",
+  "CashRun asks one question: How much USDC do you need? This sample is a made-up wallet with real market data recorded on December 2nd. You hold 125 USDC, so 375 are still to go.",
+  "Your rules sit behind one button: sell at most half of each token, except at most a 2% gap to the CoinGecko price, and half a percent slippage. CashRun asks Jupiter for up to three amounts per token. Quotes only, no wallet.",
+  "Each token is one row. Dots show what each checked amount gives you at least against the line you need. JUP's dots pass, WSOLE and JTO stay far short. Tap a dot: sell about 1,570 JUP and get at least 376.3 USDC. It covers the target, stays within your max share, and the price is close to CoinGecko's.",
+  "Change one rule: with a half% price gap, JUP no longer qualifies, and the row says why. Keep all JUP instead, and the next token is compared.",
+  "Missing data never counts as zero. Here, JUP's price is removed on purpose. CashRun can't confirm a fair price, so it says can't tell. And when time passes, quotes expire and ask for a refresh.",
+  "Refresh rereads balances and the price. In this recording, 1,000 JUP moved out, so the selected amount is now over the limit and is invalidated.",
+  "CoinGecko prices decide the price check, the amounts checked, and which tokens are compared. Solana RPC confirms the real USDC and token details. Jupiter gives quotes, never transactions.",
+  "CashRun: compare token sales to reach a USDC target with reasons and limits. Read only, no signing."
+ ]
+}

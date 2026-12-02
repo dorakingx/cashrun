@@ -124,12 +124,12 @@ test('record demo', async ({ browser }) => {
 
   // s9 close
   begin('s9-close');
-  await card(`<div style="font-size:60px;font-weight:800">CashRun</div><div style="font-size:34px;margin-top:20px">Compare token sales to reach a USDC target — with reasons and limits.</div><div style="font-size:26px;margin-top:24px;color:#4f5b54">Read-only · no wallet connection · no signing · Long Tail, Trading &amp; Financial Markets</div>`, 'Explanation');
+  await card(`<div style="font-size:60px;font-weight:800">CashRun</div><div style="font-size:34px;margin-top:20px">Compare token sales to reach a USDC target — with reasons and limits.</div><div style="font-size:30px;margin-top:28px;font-weight:700;color:#1c5d99">cashrun.vercel.app</div><div style="font-size:26px;margin-top:18px;color:#4f5b54">Read-only · no wallet connection · no signing · Long Tail, Trading &amp; Financial Markets</div><div style="font-size:20px;margin-top:28px;color:#4f5b54">Narration: AI voice (Gemini TTS)</div>`, 'Explanation');
   await fill('s9-close');
   cur!.end = now();
 
   const video = page.video();
   await ctx.close();
   await video!.saveAs('artifacts/video/cashrun.raw.webm');
-  fs.writeFileSync('artifacts/video/timeline.json', JSON.stringify({ recordedAt: new Date(t0).toISOString(), viewport: '1920x1080', deviceScaleFactor: 1, zoom: 1.25, narration: 'none (pending decision on AI voice)', scenes: marks.map((m) => ({ ...m, planned_min_seconds: S[m.id]!.min_seconds, mode: S[m.id]!.mode, data: S[m.id]!.data })) }, null, 1));
+  fs.writeFileSync('artifacts/video/timeline.json', JSON.stringify({ recordedAt: new Date(t0).toISOString(), viewport: '1920x1080', deviceScaleFactor: 1, zoom: 1.25, narration: 'Gemini TTS, added in scripts/assemble_narrated.py', scenes: marks.map((m) => ({ ...m, planned_min_seconds: S[m.id]!.min_seconds, mode: S[m.id]!.mode, data: S[m.id]!.data })) }, null, 1));
 });

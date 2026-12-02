@@ -1,0 +1,109 @@
+{
+ "file": "artifacts/video/cashrun.narrated.mp4",
+ "duration_s": 169.3,
+ "limit_s": 180,
+ "within_limit": true,
+ "video": [
+  {
+   "codec": "h264",
+   "size": "1920x1080",
+   "fps": "30/1"
+  }
+ ],
+ "audio": [
+  {
+   "codec": "aac",
+   "rate": "48000",
+   "channels": 2
+  }
+ ],
+ "loudness": {
+  "integrated_LUFS": "-16.04",
+  "true_peak_dBTP": "-1.78",
+  "target": "-16 LUFS, <= -1.5 dBTP"
+ },
+ "subtitle_streams_in_mp4": 0,
+ "srt": {
+  "cues": 34,
+  "ordered_non_overlapping_within_duration": true,
+  "max_chars": 83
+ },
+ "narration": "AI voice, Gemini TTS (gemini-3.8-flash-tts, Kore); disclosed on the end card",
+ "scenes": [
+  {
+   "id": "s1-problem",
+   "editStart": 0.0,
+   "editEnd": 14.003,
+   "voice": 9.6,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s2-open",
+   "editStart": 14.003,
+   "editEnd": 30.807,
+   "voice": 15.24,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s3-compare",
+   "editStart": 30.807,
+   "editEnd": 52.812,
+   "voice": 15.4,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s4-reasons",
+   "editStart": 52.812,
+   "editEnd": 86.815,
+   "voice": 25.2,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s5-change",
+   "editStart": 86.815,
+   "editEnd": 110.822,
+   "voice": 11.08,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s6-unknown",
+   "editStart": 110.822,
+   "editEnd": 128.825,
+   "voice": 14.16,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s7-refresh",
+   "editStart": 128.825,
+   "editEnd": 144.829,
+   "voice": 10.25,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s8-data",
+   "editStart": 144.829,
+   "editEnd": 159.83,
+   "voice": 13.42,
+   "heldLastFrame": 0.0
+  },
+  {
+   "id": "s9-close",
+   "editStart": 159.83,
+   "editEnd": 169.334,
+   "voice": 7.857,
+   "heldLastFrame": 0.0
+  }
+ ],
+ "loudnorm_pass1": {
+  "input_i": "-17.62",
+  "input_tp": "-1.11",
+  "input_lra": "5.20",
+  "input_thresh": "-28.16",
+  "output_i": "-16.56",
+  "output_tp": "-1.50",
+  "output_lra": "5.20",
+  "output_thresh": "-27.14",
+  "normalization_type": "dynamic",
+  "target_offset": "0.56"
+ }
+}
