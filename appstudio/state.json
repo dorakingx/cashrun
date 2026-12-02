@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T21:27:39+09:00",
-  "status": "awaiting_review",
+  "updated": "2026-12-02T21:33:28+09:00",
+  "status": "in_progress",
   "headline": {
-    "en": "Submitted on Superteam Earn (2 Dec). Live demo, public repo and public video are up. Next: keep the demo alive until results on 22 Dec (D9).",
-    "ja": "Superteam Earnに提出しました（12/2）。ライブデモ・公開リポジトリ・公開動画は稼働中。次は12/22の結果発表までデモを維持（D9）。"
+    "en": "Submitted and frozen until results on 22 Dec. A read-only health check runs daily (demo page, sample API, live CoinGecko prices, repo, video); nothing is pushed or redeployed.",
+    "ja": "提出済み、12/22の結果発表まで凍結。読み取りのみのヘルスチェック（デモ、サンプルAPI、CoinGeckoライブ価格、リポジトリ、動画）を毎日実行。push・再デプロイはしません。"
   },
   "current_phase": "post",
   "phases": [
@@ -562,7 +562,7 @@
     },
     {
       "id": "D9",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "After submission: what to do until results (22 Dec)",
         "ja": "提出後：結果発表（12/22）までの方針"
@@ -605,8 +605,8 @@
         "en": "B if you have a specific improvement in mind.",
         "ja": "具体的な改善案があればB。"
       },
-      "decision": "",
-      "decided": ""
+      "decision": "D9 A: freeze",
+      "decided": "2026-12-02"
     }
   ],
   "changes": [
@@ -818,6 +818,15 @@
         "ja": "Superteam Earnで提出（ご本人が送信）。応募数 13→14"
       },
       "url": "https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/"
+    },
+    {
+      "date": "2026-12-02T21:33:28+09:00",
+      "kind": "check",
+      "label": {
+        "en": "Health check: demo 200, sample API ok, live prices via Analyst key, repo 200, video oEmbed 200",
+        "ja": "ヘルスチェック：デモ200、サンプルAPI正常、Analystキーでライブ価格、リポジトリ200、動画oEmbed 200"
+      },
+      "value": "ok"
     }
   ],
   "checklist": [
@@ -1141,7 +1150,10 @@
         "en": "Demo / production keeps working (checked until judging ends)"
       },
       "status": "todo",
-      "evidence": "",
+      "evidence": {
+        "en": "Daily scripts/healthcheck.sh until 22 Dec (scheduled task cashrun-daily-health)",
+        "ja": "12/22まで毎日 scripts/healthcheck.sh（定期タスク cashrun-daily-health）"
+      },
       "required": true
     },
     {
@@ -1185,16 +1197,16 @@
   },
   "next": {
     "proposal": {
-      "en": "Monitor until results on 22 Dec; record the result and feedback.",
-      "ja": "12/22の結果発表まで監視し、結果とフィードバックを記録。"
+      "en": "Daily health check until 22 Dec; after the announcement, record the result and feedback and decide what to keep running (the Analyst key ends 31 Dec).",
+      "ja": "12/22まで毎日ヘルスチェック。発表後に結果とフィードバックを記録し、何を残すか判断（Analystキーは12/31まで）。"
     },
     "needs_from_you": {
-      "en": "Answer D9.",
-      "ja": "D9への回答。"
+      "en": "Nothing now. Keep the Claude app open for the daily check (a missed run happens at next launch).",
+      "ja": "今はありません。毎日のチェックのためClaudeアプリを開いておいてください（閉じていた場合は次回起動時に実行）。"
     },
     "reply": {
-      "en": "app-studio cashrun: D9 A",
-      "ja": "app-studio cashrun: D9 は A で進めて"
+      "en": "app-studio cashrun: status",
+      "ja": "app-studio cashrun: status"
     }
   },
   "repo": {
@@ -1313,6 +1325,15 @@
         "ja": "D8：フォームは私が入力し、確認チェックと送信はご本人"
       },
       "human": "Xも@dorakingxyzです / Submitted"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "post",
+      "summary": {
+        "en": "D9 = A: frozen; daily read-only health check scheduled",
+        "ja": "D9=A：凍結。読み取りのみの毎日ヘルスチェックを設定"
+      },
+      "human": "D9 A: freeze"
     }
   ]
 }
