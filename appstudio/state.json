@@ -7,13 +7,13 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T15:10:00+09:00",
+  "updated": "2026-12-02T16:05:00+09:00",
   "status": "in_progress",
   "headline": {
-    "en": "Running Phases 2–5 automatically as instructed; will stop before anything public (repo visibility, deploy, video upload, submission).",
-    "ja": "指示によりPhase 2〜5を自動実行中。公開系（リポジトリ公開・デプロイ・動画アップロード・提出）の手前で止めます。"
+    "en": "Built and tested (97 unit, 28 E2E); independent review fixed; UI redesigned picture-first. Now studying top apps' UI to push icons/illustrations further, then demo video.",
+    "ja": "実装・テスト済み（ユニット97、E2E 28）、独立レビュー指摘を修正、UIを図中心に再設計。優れたアプリのUIを調査してアイコン・イラスト化をさらに進め、その後デモ動画。"
   },
-  "current_phase": "design",
+  "current_phase": "verify",
   "phases": [
     {
       "id": "brief",
@@ -34,7 +34,8 @@
         "ja": "設計",
         "en": "Design"
       },
-      "status": "in_progress"
+      "status": "approved",
+      "gate_date": "2026-12-02"
     },
     {
       "id": "build",
@@ -42,7 +43,8 @@
         "ja": "実装",
         "en": "Build"
       },
-      "status": "pending"
+      "status": "approved",
+      "gate_date": "2026-12-02"
     },
     {
       "id": "verify",
@@ -50,7 +52,7 @@
         "ja": "検証・QA",
         "en": "Verify & QA"
       },
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "ship",
@@ -82,6 +84,11 @@
     }
   ],
   "links": [
+    {
+      "kind": "repo",
+      "label": "dorakingx/cashrun (private)",
+      "url": "https://github.com/dorakingx/cashrun"
+    },
     {
       "kind": "rules",
       "label": "Trading & Financial Markets listing",
@@ -289,6 +296,32 @@
       "kind": "check",
       "label": "Keychain items (names only)",
       "value": "COINGECKO_API_KEY absent; JUPITER_API_KEY absent"
+    },
+    {
+      "date": "2026-12-02T15:00:00+09:00",
+      "kind": "commit",
+      "label": "Design frozen (API contracts, eval cases)",
+      "value": "926f202",
+      "url": "https://github.com/dorakingx/cashrun/commit/926f202"
+    },
+    {
+      "date": "2026-12-02T15:21:52+09:00",
+      "kind": "check",
+      "label": "Live smoke with Analyst key: 60 holdings, 3/3 prices, quotes OK",
+      "value": "2.4 s"
+    },
+    {
+      "date": "2026-12-02T16:00:00+09:00",
+      "kind": "test",
+      "label": "vitest / Playwright",
+      "value": "97/97 · 28/28"
+    },
+    {
+      "date": "2026-12-02T16:00:00+09:00",
+      "kind": "commit",
+      "label": "Picture-first UI + review fixes",
+      "value": "9b93c16",
+      "url": "https://github.com/dorakingx/cashrun/commit/9b93c16"
     }
   ],
   "checklist": [
@@ -365,8 +398,8 @@
         "ja": "構成図とデータの流れ（docs/architecture.md）",
         "en": "Architecture and data flow (docs/architecture.md)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "docs/architecture.md",
       "required": true
     },
     {
@@ -376,8 +409,8 @@
         "ja": "小さく検証できるタスクに分解し、各タスクの合格条件を記述",
         "en": "Work split into small tasks, each with a pass/fail check"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "docs/tasks.md",
       "required": true
     },
     {
@@ -387,8 +420,8 @@
         "ja": "テスト・型・lint・ビルドのコマンドを CLAUDE.md / README に記述",
         "en": "Test, typecheck, lint and build commands written in CLAUDE.md / README"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "CLAUDE.md + README (lint, typecheck, test, build, e2e, smoke:live)",
       "required": true
     },
     {
@@ -398,8 +431,8 @@
         "ja": "比較・評価があるなら、初回実行前にホールドアウト評価セットを固定してコミット",
         "en": "If results are compared or scored: held-out benchmark frozen and committed before the first run"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "fixtures/eval/cases.json frozen in 926f202 before first run",
       "required": false
     },
     {
@@ -409,8 +442,8 @@
         "ja": "GitHub の owner/remote を確認、新規リポジトリは private",
         "en": "GitHub owner/remote confirmed; new repositories private"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "dorakingx/cashrun PRIVATE, push verified",
       "required": true
     },
     {
@@ -420,8 +453,8 @@
         "ja": "秘密情報がリポジトリ・履歴に無い（.gitignore、スキャン）",
         "en": "No secrets in the repo or its history (.gitignore, scan)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "diff scans clean; keys only from Keychain; client bundle has no key names",
       "required": true
     },
     {
@@ -431,8 +464,8 @@
         "ja": "主要経路の自動テストが通る",
         "en": "Automated tests for the main path pass"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "vitest 97/97",
       "required": true
     },
     {
@@ -442,8 +475,8 @@
         "ja": "ブラウザで主要フローを end-to-end 確認（Playwright 等）",
         "en": "Main flow verified end-to-end in a browser (Playwright etc.)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "Playwright 28/28 (desktop + Pixel 7)",
       "required": true
     },
     {
@@ -453,8 +486,8 @@
         "ja": "会話を見ていない別エージェントが SPEC に照らしてレビュー",
         "en": "Fresh reviewer (no build context) checked the work against SPEC"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "separate agent: 0 false passes on bad data; 5 major + 7 minor fixed with regression tests",
       "required": true
     },
     {
@@ -464,8 +497,8 @@
         "ja": "アクセシビリティ簡易チェック（コントラスト、キーボード、200% ズーム、ラベル）",
         "en": "Accessibility quick pass (contrast, keyboard, 200% zoom, labels)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "axe: 0 serious/critical (start, result, rules open)",
       "required": true
     },
     {
@@ -475,8 +508,8 @@
         "ja": "スマホ幅（320–375px）で表示崩れなし",
         "en": "Phone width (320–375 px) renders without clipping"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "no horizontal scroll at 320/390/768/1440 (E2E)",
       "required": true
     },
     {
@@ -508,8 +541,8 @@
         "ja": "固定した評価セットで結果を報告（負け・引き分けも）",
         "en": "Results reported on the frozen benchmark (losses and ties included)"
       },
-      "status": "todo",
-      "evidence": "",
+      "status": "pass",
+      "evidence": "V1 5/5 match independent Python; V3 documented",
       "required": false
     },
     {
@@ -636,10 +669,11 @@
     }
   },
   "repo": {
-    "github": "",
-    "visibility": "",
+    "github": "dorakingx/cashrun",
+    "visibility": "private",
     "public_approved": false,
-    "pushed": "not-done",
+    "pushed": "verified",
+    "head": "b44114d",
     "read_only": false
   },
   "log": [
@@ -669,6 +703,15 @@
         "ja": "Phase 1承認、Phase 2〜5を実行"
       },
       "human": "全て自動で実行して"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "verify",
+      "summary": {
+        "en": "UI redesign requested twice: picture-first, research-based; skill updated",
+        "ja": "UI再設計の指示（図中心・調査に基づく）、スキル更新"
+      },
+      "human": "できる限りアイコン、イラストなどで文字でない情報で表現するようにスキルと、今回のプロダクトを更新して"
     }
   ]
 }

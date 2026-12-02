@@ -48,15 +48,13 @@ test('record demo', async ({ browser }) => {
   await page.goto('/'); await decorate('App recording · Recorded snapshot · synthetic wallet');
   await pause(2500);
   await click(page, page.getByRole('button', { name: 'Open sample' }), 'Open sample');
-  await expect(page.getByTestId('still-needed')).toHaveText('375 USDC');
-  await page.getByTestId('available').hover(); await pause(3000);
-  await page.getByTestId('still-needed').hover(); act('point at Still needed');
+  await expect(page.getByTestId('still-needed')).toHaveText('375.00 USDC to go');
+  await page.getByTestId('still-needed').hover(); act('point at USDC to go');
   await fill('s2-open');
 
   // s3 rules + compare
   begin('s3-compare');
-  await page.getByLabel(/Max gap vs reference price/).hover(); await pause(3500);
-  await page.getByLabel('Max share to sell (%)').first().hover(); await pause(3500);
+  await page.getByLabel('Your rules').hover(); await pause(6000);
   await click(page, page.getByRole('button', { name: 'Compare options' }), 'Compare options');
   await expect(page.getByTestId('asset-JUP')).toContainText('Quote meets your conditions');
   await page.getByTestId('asset-JUP').hover();
@@ -64,22 +62,26 @@ test('record demo', async ({ browser }) => {
 
   // s4 reasons + select
   begin('s4-reasons');
-  await page.getByTestId('asset-JUP').getByText('Minimum output is below the USDC still needed').hover(); act('point at first-row reason'); await pause(7000);
-  await page.getByTestId('asset-wSOL').scrollIntoViewIfNeeded(); await page.getByTestId('asset-wSOL').hover(); await pause(4000);
+  await page.getByTestId('asset-JUP').locator('.track-wrap').hover(); act('point at JUP dots'); await pause(5000);
+  await page.getByTestId('asset-wSOL').hover(); await pause(3500);
+  await page.getByTestId('asset-JTO').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JTO').hover(); await pause(2500);
   await page.getByTestId('asset-JUP').scrollIntoViewIfNeeded();
-  await click(page, page.getByTestId('asset-JUP').getByRole('button', { name: /Select 1,776/ }), 'Select 1,776.91 JUP');
-  await expect(page.getByRole('complementary')).toContainText('Quote meets your conditions');
-  await page.getByRole('complementary').getByText('Gap on L / on Q').hover(); await pause(4000);
-  await page.getByRole('complementary').getByText('SOL costs').hover();
+  await click(page, page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: meets/ }).first(), 'tap first green JUP dot');
+  await expect(page.getByTestId('trade')).toContainText('Quote meets your conditions');
+  await page.getByTestId('trade').locator('.trade').hover(); await pause(5000);
+  await page.getByTestId('trade').locator('.checks').hover();
   await fill('s4-reasons');
 
-  // s5 condition change
+  // s5 rule change
   begin('s5-change');
-  const gap = page.getByLabel(/Max gap vs reference price/);
-  await gap.scrollIntoViewIfNeeded(); await gap.hover(); await gap.fill('0.5'); act('gap 2 → 0.5');
+  await click(page, page.getByRole('button', { name: 'Edit rules' }), 'Edit rules');
+  const gap = page.getByLabel('Max price gap vs CoinGecko (%)');
+  await gap.hover(); await gap.fill('0.5'); act('gap 2 → 0.5');
+  await click(page, page.getByRole('button', { name: 'Done' }), 'Done');
+  await click(page, page.getByRole('button', { name: 'Compare options' }), 'Compare options');
   await expect(page.getByTestId('asset-JUP')).toContainText('No match among the checked amounts');
-  await page.getByTestId('asset-JUP').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JUP').hover(); await pause(6000);
-  await gap.scrollIntoViewIfNeeded(); await gap.fill('2'); act('gap back to 2');
+  await page.getByTestId('asset-JUP').hover(); await pause(5000);
+  await page.getByRole('button', { name: 'Edit rules' }).click(); await gap.fill('2'); await page.getByRole('button', { name: 'Done' }).click(); act('gap back to 2');
   await click(page, page.getByRole('checkbox', { name: 'Keep all JUP (do not sell)' }), 'Keep all JUP');
   await click(page, page.getByRole('button', { name: 'Compare options' }), 'Compare options');
   await page.getByTestId('asset-BONK').scrollIntoViewIfNeeded(); await page.getByTestId('asset-BONK').hover();
@@ -87,16 +89,16 @@ test('record demo', async ({ browser }) => {
 
   // s6 unknown + stale
   begin('s6-unknown');
+  await page.getByRole('button', { name: 'Start over' }).scrollIntoViewIfNeeded();
   await click(page, page.getByRole('button', { name: 'Start over' }), 'Start over');
   await page.getByRole('button', { name: 'Sample with a missing price (injected)' }).click(); act('open injected sample');
   await decorate('App recording · Recorded snapshot · injected missing price');
   await page.getByRole('checkbox', { name: 'Keep all wSOL (do not sell)' }).click();
   await page.getByRole('button', { name: 'Compare options' }).click();
-  await expect(page.getByTestId('asset-BONK')).toContainText('No usable reference price');
-  await page.getByTestId('asset-BONK').scrollIntoViewIfNeeded(); await page.getByTestId('asset-BONK').hover(); await pause(5000);
-  await click(page, page.getByRole('button', { name: 'Let 60 s pass on the recording clock' }), 'advance recording clock 60 s');
-  await expect(page.getByTestId('asset-JUP')).toContainText('Needs a fresh quote');
-  await page.getByTestId('asset-JUP').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JUP').hover();
+  await expect(page.getByTestId('asset-JUP')).toContainText('Not enough data to assess');
+  await page.getByTestId('asset-JUP').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JUP').hover(); await pause(6000);
+  await click(page, page.getByRole('button', { name: /Let 60 s pass/ }), 'advance recording clock 60 s');
+  await page.getByTestId('asset-JTO').scrollIntoViewIfNeeded(); await page.getByTestId('asset-JTO').hover();
   await fill('s6-unknown');
 
   // s7 refresh
@@ -105,7 +107,7 @@ test('record demo', async ({ browser }) => {
   await page.getByRole('button', { name: 'Open sample' }).click();
   await decorate('App recording · Recorded snapshot · synthetic wallet');
   await page.getByRole('button', { name: 'Compare options' }).click();
-  await page.getByTestId('asset-JUP').getByRole('button', { name: /Select 1,776/ }).click();
+  await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: meets/ }).nth(1).click();
   await click(page, page.getByRole('button', { name: 'Refresh this quote' }), 'Refresh this quote');
   await expect(page.getByTestId('refresh-diff')).toContainText('Invalidated');
   await page.getByTestId('refresh-diff').scrollIntoViewIfNeeded(); await page.getByTestId('refresh-diff').hover();

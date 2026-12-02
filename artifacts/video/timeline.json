@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-02T06:26:45.391Z",
+ "recordedAt": "2026-12-02T06:53:37.639Z",
  "viewport": "1920x1080",
  "deviceScaleFactor": 1,
  "zoom": 1.25,
@@ -8,7 +8,7 @@
   {
    "id": "s1-problem",
    "start": 0,
-   "end": 14.005,
+   "end": 14.003,
    "actions": [],
    "planned_min_seconds": 14,
    "mode": "Explanation",
@@ -16,73 +16,85 @@
   },
   {
    "id": "s2-open",
-   "start": 14.005,
-   "end": 32.009,
+   "start": 14.003,
+   "end": 30.008,
    "actions": [
     {
-     "at": 17.321,
+     "at": 17.385,
      "what": "Open sample"
     },
     {
-     "at": 20.511,
-     "what": "point at Still needed"
+     "at": 17.485,
+     "what": "point at USDC to go"
     }
    ],
-   "planned_min_seconds": 18,
+   "planned_min_seconds": 16,
    "mode": "App recording",
    "data": "Recorded snapshot · synthetic wallet"
   },
   {
    "id": "s3-compare",
-   "start": 32.009,
-   "end": 62.014,
+   "start": 30.008,
+   "end": 52.012,
    "actions": [
     {
-     "at": 39.68,
+     "at": 36.657,
      "what": "Compare options"
     }
    ],
-   "planned_min_seconds": 30,
+   "planned_min_seconds": 22,
    "mode": "App recording",
    "data": "Recorded snapshot · synthetic wallet"
   },
   {
    "id": "s4-reasons",
-   "start": 62.014,
-   "end": 94.015,
+   "start": 52.012,
+   "end": 86.016,
    "actions": [
     {
-     "at": 62.057,
-     "what": "point at first-row reason"
+     "at": 52.052,
+     "what": "point at JUP dots"
     },
     {
-     "at": 73.771,
-     "what": "Select 1,776.91 JUP"
+     "at": 63.786,
+     "what": "tap first green JUP dot"
     }
    ],
-   "planned_min_seconds": 32,
+   "planned_min_seconds": 34,
    "mode": "App recording",
    "data": "Recorded snapshot · synthetic wallet"
   },
   {
    "id": "s5-change",
-   "start": 94.015,
-   "end": 118.02,
+   "start": 86.016,
+   "end": 110.018,
    "actions": [
     {
-     "at": 94.14,
+     "at": 86.611,
+     "what": "Edit rules"
+    },
+    {
+     "at": 86.691,
      "what": "gap 2 → 0.5"
     },
     {
-     "at": 100.246,
+     "at": 87.287,
+     "what": "Done"
+    },
+    {
+     "at": 87.887,
+     "what": "Compare options"
+    },
+    {
+     "at": 93.069,
      "what": "gap back to 2"
     },
     {
-     "at": 100.844,
+     "at": 93.67,
      "what": "Keep all JUP"
     },
     {
-     "at": 101.443,
+     "at": 94.269,
      "what": "Compare options"
     }
    ],
@@ -92,33 +104,33 @@
   },
   {
    "id": "s6-unknown",
-   "start": 118.021,
-   "end": 134.022,
+   "start": 110.018,
+   "end": 128.019,
    "actions": [
     {
-     "at": 118.609,
+     "at": 110.637,
      "what": "Start over"
     },
     {
-     "at": 118.641,
+     "at": 110.668,
      "what": "open injected sample"
     },
     {
-     "at": 124.428,
+     "at": 117.52,
      "what": "advance recording clock 60 s"
     }
    ],
-   "planned_min_seconds": 16,
+   "planned_min_seconds": 18,
    "mode": "App recording",
    "data": "Recorded snapshot · injected missing price"
   },
   {
    "id": "s7-refresh",
-   "start": 134.022,
-   "end": 150.022,
+   "start": 128.019,
+   "end": 144.021,
    "actions": [
     {
-     "at": 134.809,
+     "at": 128.785,
      "what": "Refresh this quote"
     }
    ],
@@ -128,17 +140,17 @@
   },
   {
    "id": "s8-data",
-   "start": 150.022,
-   "end": 162.027,
+   "start": 144.021,
+   "end": 157.023,
    "actions": [],
-   "planned_min_seconds": 12,
+   "planned_min_seconds": 13,
    "mode": "Explanation",
    "data": "none"
   },
   {
    "id": "s9-close",
-   "start": 162.027,
-   "end": 170.028,
+   "start": 157.023,
+   "end": 165.025,
    "actions": [],
    "planned_min_seconds": 8,
    "mode": "Explanation",

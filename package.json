@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "decimal.js": "10.6.0",
+    "lucide-react": "0.544.0",
     "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",

@@ -1,14 +1,14 @@
 # CashRun — status
 
-Code: `cashrun` · Updated: 2026-12-02 14:50 JST · Phase: **1 Brief & official rules — awaiting review**
+Code: `cashrun` · Updated: 2026-12-02 16:20 JST · Phase: **Phases 2–5 running automatically (owner: "全て自動で実行して")**
 
 ## Where things are
 
 | Track | State |
 |---|---|
-| Production | Phase 1 docs written (SPEC.md, docs/rules.md, docs/sources.md, this file). No app code. |
-| Quality checks | none yet (nothing to test) |
-| GitHub sync | **not done** — local repository only; no GitHub repo exists for `cashrun` (checked `dorakingx/cashrun`: absent) |
+| Production | App built (Next.js 15.5): domain, adapters, shared queue, API routes, recorded sample, picture-first UI. UI quality loop running. |
+| Quality checks | vitest 97/97, Playwright 28/28 (desktop + Pixel 7, axe, widths), V1 5/5, independent review fixed |
+| GitHub sync | private `dorakingx/cashrun`, pushed and verified. Note: commit 9b93c16 briefly contained ~34 MB of intermediate video (no secrets); untracked in b44114d, still in history |
 | Publishing / deploy | not done, not approved |
 | Submission | not done, not approved |
 | Dashboard | App Studio hub, project `cashrun` |
@@ -29,9 +29,9 @@ Code: `cashrun` · Updated: 2026-12-02 14:50 JST · Phase: **1 Brief & official 
 
 | ID | Item | Why it matters | Options | Recommendation | Waiting for |
 |---|---|---|---|---|---|
-| D1 | Create GitHub repo | rules need a public repo at submission; commits are local only now | A: private `dorakingx/cashrun` now, push each phase · B: local only until Build | A | human |
-| D2 | Jupiter key tier | 9 quotes take ≥ 18 s keyless vs ≥ 9 s with a free key; quotes age while waiting | A: free key (human creates it, stores in Keychain) · B: keyless only | A | human |
-| H1 | Store CoinGecko key in Keychain | needed for any live CoinGecko request in Phase 3 | service `COINGECKO_API_KEY`, account = macOS user | — | human action |
+| D1 (decided A) | Create GitHub repo | rules need a public repo at submission; commits are local only now | A: private `dorakingx/cashrun` now, push each phase · B: local only until Build | A | human |
+| D2 (decided: keyless until a key exists) | Jupiter key tier | 9 quotes take ≥ 18 s keyless vs ≥ 9 s with a free key; quotes age while waiting | A: free key (human creates it, stores in Keychain) · B: keyless only | A | human |
+| H1 (done) | Store CoinGecko key in Keychain | needed for any live CoinGecko request in Phase 3 | service `COINGECKO_API_KEY`, account = macOS user | — | human action |
 | U1 | AI voice / AI use rules | not stated; Phase 5 narration | ask organisers (needs approval) or record own voice | decide in Phase 5 | later |
 | U2 | Excluded-countries list | eligibility | read the linked CoinGecko list | check in Phase 2 | agent |
 | U3 | Repo public timing, edits after submit, other hackathons, IP | not stated | — | keep listed; re-check before submission | later |
@@ -51,8 +51,20 @@ Code: `cashrun` · Updated: 2026-12-02 14:50 JST · Phase: **1 Brief & official 
 App code, API contracts file, live API calls to CoinGecko/Jupiter, user tests, video, repo
 creation, push, deploy, submission, questions to organisers.
 
+## Pending owner decisions before anything public
+
+| ID | Decision |
+|---|---|
+| P1 | Make `dorakingx/cashrun` public (required by the rules) — optionally rewrite history first to drop the 34 MB video blobs (force push) |
+| P2 | Deploy the live demo (e.g. Vercel) with the CoinGecko key as a server env var; the free Analyst access ends 31 Dec 2026 |
+| P3 | Narration: AI voice (Gemini TTS) is not covered by the rules — ask the organisers, record your own voice, or ship captions only |
+| P4 | Upload the video (YouTube unlisted/public) with the external SRT |
+| P5 | Submit on Superteam Earn with docs/submission-form.md |
+
 ## Change log
 
 - 2026-12-02 Phase 1: environment checked, official pages re-read (no conflict with the
   handover; new details: Analyst 500k calls/500 RPM, attribution wording, excluded-countries
   list), API docs summarised, canonical USDC mint verified on-chain, SPEC drafted.
+- 2026-12-02 Phases 2–3: design frozen (926f202), live probes, app built, sample recorded (Analyst key), tests.
+- 2026-12-02 Phase 4: independent review (12 findings) fixed; V1/V3 done; UI redesigned picture-first after owner request; skill updated (key dialog, UI/UX rules, UI quality loop).
