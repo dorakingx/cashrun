@@ -5,11 +5,12 @@ import { Ban, Check, CircleHelp, CircleSlash, Clock3, Lock, Minus, TriangleAlert
 import { rawToDecimal } from '@/domain/amounts';
 import { USDC_DECIMALS } from '@/domain/assets';
 
-export type Status = 'ok' | 'almost' | 'short' | 'price' | 'rules' | 'unknown' | 'stale' | 'kept' | 'notcompared' | 'nothing' | 'fix' | 'pending' | 'failed';
+export type Status = 'ok' | 'overmax' | 'almost' | 'short' | 'price' | 'rules' | 'unknown' | 'stale' | 'kept' | 'notcompared' | 'nothing' | 'fix' | 'pending' | 'failed';
 export type Tone = 'ok' | 'bad' | 'unknown' | 'stale' | 'idle';
 
 export const STATUS: Record<Status, { word: string; long: string; tone: Tone }> = {
   ok: { word: 'Covers it', long: 'Quote meets your conditions', tone: 'ok' },
+  overmax: { word: 'Over max', long: 'Over your max sell: this amount breaks your holding rule now', tone: 'stale' },
   almost: { word: 'Almost', long: 'No match among the checked amounts: the minimum is just below what is still needed', tone: 'stale' },
   short: { word: 'Too small', long: 'No match among the checked amounts: the minimum is below what is still needed', tone: 'bad' },
   price: { word: 'Price too low', long: 'No match among the checked amounts: the gap to the CoinGecko price is above your limit', tone: 'bad' },
@@ -32,7 +33,7 @@ export function StatusIcon({ s, size = 16 }: { s: Status; size?: number }) {
     case 'almost': return <Minus {...p} />;
     case 'unknown': return <CircleHelp {...p} />;
     case 'stale': return <Clock3 {...p} />;
-    case 'kept': return <Lock {...p} />;
+    case 'kept': case 'overmax': return <Lock {...p} />;
     case 'notcompared': return <CircleSlash {...p} />;
     case 'nothing': return <Ban {...p} />;
     case 'fix': case 'failed': return <TriangleAlert {...p} />;
@@ -59,14 +60,15 @@ export const usd = (raw: bigint, mode: keyof typeof RM = 'round', dp = 2) => {
 
 function hue(mint: string): number { let h = 0; for (let i = 0; i < mint.length; i++) h = (h * 31 + mint.charCodeAt(i)) % 360; return h; }
 
+const PALETTE: Record<string, string> = { JUP: '#0f8f7e', JTO: '#2f5d3a', BONK: '#d9822b', wSOL: '#6c3fc4', PYTH: '#7a3db8', WIF: '#a8743a', RAY: '#3657c9', W: '#222' };
 export function TokenCoin({ mint, symbol, size = 36 }: { mint: string; symbol: string; size?: number }) {
-  const h = hue(mint);
-  const letter = symbol.replace(/[^A-Za-z]/g, '').slice(0, 1).toUpperCase() || '?';
+  const fill = PALETTE[symbol] ?? `hsl(${hue(mint)} 55% 42%)`;
+  const label = symbol.replace(/[^A-Za-z]/g, '').slice(0, 2).replace(/^(.)(.)$/, (_, a: string, b: string) => a.toUpperCase() + b.toLowerCase()) || '?';
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="coin">
-      <circle cx="20" cy="20" r="20" fill={`hsl(${h} 58% 44%)`} />
+      <circle cx="20" cy="20" r="20" fill={fill} />
       <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="1.5" />
-      <text x="20" y="26.5" textAnchor="middle" fontSize="18" fontWeight="800" fill="#fff" fontFamily="-apple-system, sans-serif">{letter}</text>
+      <text x="20" y="25.5" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="-apple-system, sans-serif">{label}</text>
     </svg>
   );
 }

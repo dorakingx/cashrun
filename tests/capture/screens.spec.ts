@@ -5,7 +5,7 @@ test.use({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
 async function rules(page: Page, fn: () => Promise<void>) {
   await page.getByRole('button', { name: /^Rules:/ }).click(); await fn();
   await page.getByRole('dialog').getByRole('button', { name: 'Apply' }).click();
-  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes|confirm/ })).toBeVisible();
 }
 test('README images', async ({ page }) => {
   await page.goto('/?demo=1');
@@ -25,6 +25,6 @@ test('README images', async ({ page }) => {
   await page.getByTestId('asset-JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();
   await expect(page.getByTestId('refresh-diff')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /covers it|No token covers it/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|confirm/ })).toBeVisible();
   await shot(page, '4-refresh');
 });

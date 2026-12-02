@@ -5,14 +5,14 @@ async function sample(page: Page, which: 'Try the sample' | 'Sample · no price'
   await page.goto(which === 'Try the sample' ? '/' : '/?demo=1');
   await page.getByRole('button', { name: which }).click();
   await expect(page.getByTestId('mode-label')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes|confirm/ })).toBeVisible();
 }
 const token = (page: Page, sym: string) => page.getByTestId(`asset-${sym}`);
 async function rules(page: Page, fn: () => Promise<void>) {
   await page.getByRole('button', { name: /^Rules:/ }).click();
   await fn();
   await page.getByRole('dialog').getByRole('button', { name: 'Apply' }).click();
-  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /covers it|No token covers it|Old quotes|confirm/ })).toBeVisible();
 }
 
 test('main path: one answer, picture first, numbers folded', async ({ page }) => {
@@ -52,6 +52,10 @@ test("missing price is \"can't tell\", never a pass", async ({ page }) => {
   await rules(page, () => page.getByRole('dialog').getByText('wSOL', { exact: true }).click());
   await expect(token(page, 'JUP')).toContainText("Can't tell");
   await expect(token(page, 'JUP').getByRole('button', { name: /Covers it/ })).toHaveCount(0);
+  // never shown as impossible: the heading says it cannot be confirmed
+  await expect(page.getByRole('heading', { name: 'Can’t confirm a sale' })).toBeVisible();
+  await expect(page.getByTestId('verdict')).toContainText('Can’t confirm');
+  await expect(page.locator('.goal-add.ok')).toHaveCount(0); // an unconfirmed sale is never drawn as a pass
 });
 
 test('refresh invalidates an amount above the new limit', async ({ page }) => {
@@ -59,6 +63,7 @@ test('refresh invalidates an amount above the new limit', async ({ page }) => {
   await token(page, 'JUP').getByRole('button', { name: /JUP: Covers it/ }).nth(1).click();
   await page.getByRole('button', { name: 'Refresh this quote' }).click();
   await expect(page.getByTestId('verdict')).toContainText('Over your max sell');
+  await expect(token(page, 'JUP')).toContainText('Over max');
   await expect(page.getByTestId('still-needed')).toContainText('360 USDC to go');
 });
 

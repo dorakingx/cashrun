@@ -1,95 +1,95 @@
 1
-00:00:00,300 --> 00:00:08,053
+00:00:00,300 --> 00:00:08,047
 You get paid in several Solana tokens, but the bill is in USDC. Which token should
 
 2
-00:00:08,103 --> 00:00:13,763
+00:00:08,097 --> 00:00:13,752
 you sell, and how much, while keeping what you want to keep?
 
 3
-00:00:14,313 --> 00:00:21,214
+00:00:14,302 --> 00:00:21,202
 CashRun asks one question: how much USDC do you need? This sample is a made-up
 
 4
-00:00:21,264 --> 00:00:28,699
+00:00:21,252 --> 00:00:28,687
 wallet with real market data recorded on December 2nd. You hold 125 USDC, so 375 are
 
 5
-00:00:28,749 --> 00:00:29,768
+00:00:28,737 --> 00:00:29,756
 still to go.
 
 6
-00:00:30,318 --> 00:00:38,029
+00:00:30,306 --> 00:00:38,016
 Your rules sit behind one button: sell at most half of each token, accept at most a
 
 7
-00:00:38,079 --> 00:00:45,603
+00:00:38,066 --> 00:00:45,589
 two percent gap to the CoinGecko price, and half a percent slippage. CashRun asks
 
 8
-00:00:45,653 --> 00:00:51,775
+00:00:45,639 --> 00:00:51,759
 Jupiter for up to three amounts per token. Quotes only, no wallet.
 
 9
-00:00:52,325 --> 00:01:01,589
+00:00:52,309 --> 00:01:01,572
 Each token is one row. Dots show what each checked amount gives you at least,
 
 10
-00:01:01,639 --> 00:01:11,629
+00:01:01,622 --> 00:01:11,611
 against the line you need. JUP's dots pass. wSOL and JTO stay far short. Tap a dot:
 
 11
-00:01:11,679 --> 00:01:21,426
+00:01:11,661 --> 00:01:21,408
 sell about 1,570 JUP, get at least 376.30 USDC, and three checks turn green: your
 
 12
-00:01:21,476 --> 00:01:25,781
+00:01:21,458 --> 00:01:25,762
 rules, the target, and a fair price.
 
 13
-00:01:26,331 --> 00:01:39,712
+00:01:26,312 --> 00:01:39,693
 Change one rule. With a half-percent price gap, JUP no longer qualifies, and the row
 
 14
-00:01:39,762 --> 00:01:49,785
+00:01:39,743 --> 00:01:49,766
 says why. Keep all JUP instead, and the next token is compared.
 
 15
-00:01:50,335 --> 00:01:57,839
+00:01:50,316 --> 00:01:57,820
 Missing data never counts as zero. Here JUP's price is removed on purpose: CashRun
 
 16
-00:01:57,889 --> 00:02:05,117
+00:01:57,870 --> 00:02:05,098
 can't confirm a fair price, so it says can't tell. And when time passes, quotes
 
 17
-00:02:05,167 --> 00:02:07,789
+00:02:05,148 --> 00:02:07,770
 expire and ask for a refresh.
 
 18
-00:02:08,339 --> 00:02:17,179
+00:02:08,320 --> 00:02:17,160
 Refresh re-reads balances and the price. In this recording 1,000 JUP moved out, so
 
 19
-00:02:17,229 --> 00:02:23,793
+00:02:17,210 --> 00:02:23,773
 the selected amount is now over the limit and is invalidated.
 
 20
-00:02:24,344 --> 00:02:29,802
+00:02:24,323 --> 00:02:29,777
 CoinGecko prices decide the price check, the amounts checked and which tokens are
 
 21
-00:02:29,852 --> 00:02:35,514
+00:02:29,827 --> 00:02:35,485
 compared. Solana RPC confirms the real USDC and token details. Jupiter gives quotes,
 
 22
-00:02:35,564 --> 00:02:36,806
+00:02:35,535 --> 00:02:36,776
 never transactions.
 
 23
-00:02:37,356 --> 00:02:43,143
+00:02:37,326 --> 00:02:43,123
 CashRun. Compare token sales to reach a USDC target, with reasons and limits.
 
 24
-00:02:43,193 --> 00:02:44,811
+00:02:43,173 --> 00:02:44,793
 Read-only, no signing.

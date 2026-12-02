@@ -303,3 +303,11 @@ dialog.rules .seg { background: var(--bg); }
   .detail:not(.open) .peek.nw button { white-space: nowrap; min-height: 44px; }
 }
 @media (max-width: 900px) { .detail:not(.open) .peek.nw .tk-status { white-space: nowrap; overflow: visible; } .detail:not(.open) .peek.nw { gap: 12px; } }
+/* v3.6 */
+.cause { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); margin: -8px 0 0; }
+.empty .cause { margin: 0; }
+.tri li.idle { color: var(--idle); background: var(--idle-soft); }
+.mk.minor { width: 24px; height: 24px; margin-left: -12px; top: 4px; } .mk.minor svg { width: 12px; height: 12px; }
+.pbar-fill.stale { background: var(--stale); }
+.fresh { white-space: nowrap; }
+@media (max-width: 900px) { main { padding-bottom: 200px; } }
