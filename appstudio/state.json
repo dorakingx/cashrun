@@ -7,11 +7,11 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T19:02:24+09:00",
+  "updated": "2026-12-02T19:36:51+09:00",
   "status": "awaiting_review",
   "headline": {
-    "en": "Narrated demo video ready (2:49, Gemini AI voice disclosed, English SRT); live demo and public repo are up. Next: D7 — upload the video.",
-    "ja": "ナレーション付きデモ動画が完成（2分49秒、Gemini AI音声を明記、英語SRT）。ライブデモと公開リポジトリも稼働中。次はD7：動画のアップロード。"
+    "en": "Video is public on YouTube, demo live at cashrun.vercel.app, repo public. Only the submission is left: D8.",
+    "ja": "動画をYouTubeで公開、デモは cashrun.vercel.app で稼働、リポジトリも公開済み。残るは提出のみ：D8。"
   },
   "current_phase": "verify",
   "phases": [
@@ -88,6 +88,11 @@
       "kind": "demo",
       "label": "cashrun.vercel.app",
       "url": "https://cashrun.vercel.app"
+    },
+    {
+      "kind": "video",
+      "label": "YouTube (2:49, EN captions)",
+      "url": "https://youtu.be/D2NpHgKo63o"
     },
     {
       "kind": "repo",
@@ -440,7 +445,7 @@
     },
     {
       "id": "D7",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "P4 — upload the demo video",
         "ja": "P4 — デモ動画のアップロード"
@@ -493,6 +498,54 @@
       "changes_answer": {
         "en": "B if you want the video discoverable; C if you prefer to do account actions yourself.",
         "ja": "見つけてほしいならB、アカウント操作をご自身で行いたいならC。"
+      },
+      "decision": "youtubeを公開して（Public）",
+      "decided": "2026-12-02"
+    },
+    {
+      "id": "D8",
+      "status": "open",
+      "title": {
+        "en": "P5 — submit on Superteam Earn",
+        "ja": "P5 — Superteam Earnで提出"
+      },
+      "context": {
+        "en": "Everything the form asks for is ready: public repo, live demo, public video, and the text in docs/submission-form.md (one-liner, description, how CoinGecko is used, verification). Deadline: 15 Dec 2026 23:59 UTC (16 Dec 08:59 JST). Submitting sends the entry to the organisers under your account.",
+        "ja": "フォームに必要なものは揃っています：公開リポジトリ、ライブデモ、公開動画、docs/submission-form.md の文面（一言説明、説明、CoinGeckoの使い方、検証）。締切：2026年12月15日23:59 UTC（12月16日08:59 JST）。提出はあなたのアカウントで主催者に送られます。"
+      },
+      "options": [
+        {
+          "label": "A",
+          "text": {
+            "en": "Submit now with docs/submission-form.md; I fill the form in your browser and stop before the final Submit for your look, then submit on your word",
+            "ja": "docs/submission-form.mdで今提出。私がブラウザでフォームを入力し、最終送信の直前で止めて確認いただいてから送信"
+          },
+          "tradeoff": {
+            "en": "Entry is in early; edits may still be possible before the deadline (check the form).",
+            "ja": "早めに提出できる。締切前の編集可否はフォームで確認。"
+          }
+        },
+        {
+          "label": "B",
+          "text": {
+            "en": "Wait and improve first; submit closer to the deadline",
+            "ja": "改善してから締切近くに提出"
+          },
+          "tradeoff": {
+            "en": "More time; risk of last-minute problems.",
+            "ja": "時間は増えるが、直前のトラブルのリスク。"
+          }
+        }
+      ],
+      "recommendation": "A",
+      "confidence": "medium",
+      "rationale": {
+        "en": "All deliverables are verified; an early entry removes deadline risk.",
+        "ja": "成果物は検証済みで、早期提出で締切リスクをなくせます。"
+      },
+      "changes_answer": {
+        "en": "B if you want to change the product or video first.",
+        "ja": "プロダクトや動画を先に変えたいならB。"
       },
       "decision": "",
       "decided": ""
@@ -688,6 +741,16 @@
         "ja": "ナレーション付きデモ動画（Gemini TTS 1リクエスト、分割を文字起こしで9/9確認）"
       },
       "value": "2:49 · −16.0 LUFS · 34 cues"
+    },
+    {
+      "date": "2026-12-02T19:36:51+09:00",
+      "kind": "video",
+      "label": {
+        "en": "Demo video public on YouTube; English caption track; checks no issues; oEmbed logged out OK",
+        "ja": "デモ動画をYouTubeで公開。英語字幕トラック、チェック問題なし、ログアウト状態のoEmbed確認"
+      },
+      "value": "2:49",
+      "url": "https://youtu.be/D2NpHgKo63o"
     }
   ],
   "checklist": [
@@ -1046,16 +1109,16 @@
   },
   "next": {
     "proposal": {
-      "en": "After D7: upload, check playback and captions logged out, then P5 — submit on Superteam Earn with docs/submission-form.md (asked separately).",
-      "ja": "D7の後：アップロードし、ログアウト状態で再生と字幕を確認。その後P5：docs/submission-form.mdでSuperteam Earnに提出（別途確認）。"
+      "en": "After D8: fill the Superteam Earn form, stop before the final submit for your check, submit on your word, save the exact text in docs/.",
+      "ja": "D8の後：Superteam Earnのフォームを入力し、最終送信前に確認いただき、了承後に送信。入力した全文をdocs/に保存。"
     },
     "needs_from_you": {
-      "en": "Answer D7 (P4).",
-      "ja": "D7（P4）への回答。"
+      "en": "Answer D8 (P5).",
+      "ja": "D8（P5）への回答。"
     },
     "reply": {
-      "en": "app-studio cashrun: D7 A",
-      "ja": "app-studio cashrun: D7 は A で進めて"
+      "en": "app-studio cashrun: D8 A",
+      "ja": "app-studio cashrun: D8 は A で進めて"
     }
   },
   "repo": {
@@ -1156,6 +1219,15 @@
         "ja": "D6：Gemini AIナレーション（今後の既定）。ナレーション版を作成・検証。デモ動画の調査をスキルに反映。D7（アップロード）を提示"
       },
       "human": "geminiのai音声、ナレーションあり / 基本的に特に指定がない限りこのようにしてデモ動画を作って / claudeで作るデモ動画についてネットで調べて、そのノウハウをスキルに反映して"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "ship",
+      "summary": {
+        "en": "D7: video published on YouTube (Public) via Brave; D8 (submission) opened",
+        "ja": "D7：Brave経由でYouTubeに公開。D8（提出）を提示"
+      },
+      "human": "youtubeを公開して / braveブラウザを操作して"
     }
   ]
 }

@@ -6,7 +6,7 @@ qualifies, fails, or cannot be judged.** Read-only: no wallet connection, no sig
 
 **Live demo: https://cashrun.vercel.app** — press "Try the sample" for a recorded snapshot (synthetic wallet, real
 recorded market data), or paste any public Solana address for live CoinGecko prices and Jupiter quotes.
-Demo video: 2:49 with English captions (SRT); narration is an AI voice (Gemini TTS).
+**Demo video: https://youtu.be/D2NpHgKo63o** (2:49, English captions; narration is an AI voice, Gemini TTS).
 
 ![Result: 375 USDC to go. JUP meets your rules (green ✓ markers past the 375 needed line); wSOL and JTO are too small; the panel shows You sell 1,570 JUP → You get ≥ 376.30 USDC, 39% · max 50%, −0.66% vs CoinGecko](docs/images/1-compare.png)
 

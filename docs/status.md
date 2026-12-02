@@ -58,7 +58,7 @@ creation, push, deploy, submission, questions to organisers.
 | P1 (done) | Repo made public 2026-12-02, history as is (D4 A) |
 | P2 (done) | Deployed to https://cashrun.vercel.app; key set by the owner as a sensitive Vercel env var; Analyst access ends 31 Dec 2026 |
 | P3 (done) | Narration: Gemini TTS AI voice (owner decision D6, 2026-12-02; default for future demo videos); disclosed |
-| P4 | Upload the video (YouTube unlisted/public) with the external SRT |
+| P4 (done) | Video public on YouTube: https://youtu.be/D2NpHgKo63o (English caption track, AI narration disclosed; checks: no issues) |
 | P5 | Submit on Superteam Earn with docs/submission-form.md |
 
 ## Change log
