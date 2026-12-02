@@ -1,0 +1,116 @@
+{
+  "_doc": "Frozen evaluation cases N01-N12 (Phase 2, before any evaluation run). Expected values computed by hand (docs/evaluation.md). Synthetic inputs: not market data, not a real wallet. Raw amounts are smallest-unit decimal strings. Do not edit expectations to make tests pass; add a dated note instead.",
+  "frozen": "2026-12-02",
+  "usdc": {"mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "decimals": 6},
+  "N01_identity": {
+    "holdings": [
+      {"network": "solana", "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "symbol": "USDC", "raw": "125000000", "decimals": 6},
+      {"network": "solana", "mint": "FakeUSDCxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "symbol": "USDC", "raw": "1000000000", "decimals": 6},
+      {"network": "eth", "mint": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "symbol": "USDC", "raw": "5000000", "decimals": 6}
+    ],
+    "expect": {"C": "125000000"}
+  },
+  "N02_parse": [
+    {"input": "0.000000001", "decimals": 9, "expect": "1"},
+    {"input": "0.0000000001", "decimals": 9, "error": "too-many-decimals"},
+    {"input": "1e3", "decimals": 9, "error": "invalid-format"},
+    {"input": "", "decimals": 9, "error": "empty"},
+    {"input": "-1", "decimals": 9, "error": "invalid-format"},
+    {"input": "NaN", "decimals": 6, "error": "invalid-format"},
+    {"input": "1111111111111111111111111111111111111111111111111111111111111111111111", "decimals": 6, "error": "too-long"},
+    {"input": "12345678901234567890.123456789", "decimals": 9, "expect": "12345678901234567890123456789"},
+    {"input": "1,000", "decimals": 6, "error": "invalid-format"}
+  ],
+  "N02_qmax": [
+    {"B": "9007199254740993", "H": "0", "f": "0.5", "A": null, "expect": "4503599627370496"},
+    {"B": "9007199254740993", "H": "1", "f": "1", "A": null, "expect": "9007199254740992"},
+    {"B": "10", "H": "0", "f": "0.333333", "A": null, "expect": "3"},
+    {"B": "1000000", "H": "200000", "f": "0.5", "A": "300000", "expect": "300000"}
+  ],
+  "N02_q0": [
+    {"R": "375", "pUsdc": "1", "pI": "100", "decimals": 9, "expect": "3750000000"},
+    {"R": "1", "pUsdc": "1", "pI": "3", "decimals": 6, "expect": "333334"},
+    {"R": "375", "pUsdc": "0.9998", "pI": "100", "decimals": 6, "expect": "3749250"}
+  ],
+  "N02_amountSet": [
+    {"q0": "3750000", "qMax": "5000000", "expect": ["3750000", "4375000", "5000000"]},
+    {"q0": "6000000", "qMax": "5000000", "expect": ["5000000"]},
+    {"q0": null, "qMax": "5000001", "expect": ["2500000", "5000001"]},
+    {"q0": null, "qMax": "1", "expect": ["1"]},
+    {"q0": null, "qMax": "0", "expect": []},
+    {"q0": "5000000", "qMax": "5000000", "expect": ["5000000"]}
+  ],
+  "N03_attributes": [
+    {"program": "token-2022", "extensions": ["transferFeeConfig"], "state": "initialized", "decimals": 6, "supply": "1000000000", "verifiedMint": true, "expect": "unsupported"},
+    {"program": "token-2022", "extensions": ["scaledUiAmountConfig"], "state": "initialized", "decimals": 6, "supply": "1000000000", "verifiedMint": true, "expect": "unsupported"},
+    {"program": "spl-token", "extensions": [], "state": "frozen", "decimals": 6, "supply": "1000000000", "verifiedMint": true, "expect": "frozen"},
+    {"program": "spl-token", "extensions": [], "state": "initialized", "decimals": 0, "supply": "1", "verifiedMint": false, "expect": "unsupported"},
+    {"program": "spl-token", "extensions": [], "state": "initialized", "decimals": 6, "supply": "1000000000", "verifiedMint": false, "expect": "unsupported"},
+    {"program": "spl-token", "extensions": [], "state": "initialized", "decimals": 6, "supply": "1000000000", "verifiedMint": true, "expect": "supported"}
+  ],
+  "N04_target": [
+    {"T": "125", "C": "125000000", "expect": {"R": "0", "status": "target-held", "quotes": 0}},
+    {"T": "100", "C": "125000000", "expect": {"R": "0", "status": "target-held", "quotes": 0}},
+    {"T": "500", "C": null, "expect": {"R": null, "status": "usdc-unknown"}},
+    {"T": "500", "C": "125000000", "expect": {"R": "375000000", "status": "needs-usdc"}}
+  ],
+  "N05_holding": [
+    {"B": "1000", "H": "1001", "f": "0.5", "A": null, "error": "keep-exceeds-balance"},
+    {"B": "1000", "H": "0", "f": "1.2", "A": null, "error": "share-out-of-range"},
+    {"B": "1000", "H": "0", "f": "-0.1", "A": null, "error": "share-out-of-range"},
+    {"B": "1000", "H": "0", "f": "0.5", "A": null, "keep": true, "expect": {"qMax": "0", "state": "excluded", "quotes": 0}},
+    {"B": "1000000", "H": "200000", "f": "0.5", "A": "300000", "q": "300001", "expect": {"holding": "fail"}}
+  ],
+  "assessBase": {"R": "375000000", "q": "4000000", "assetDecimals": 6, "pI": "100", "pUsdc": "1", "feeNetConfirmed": true, "fresh": true},
+  "N06_minimum": [
+    {"Q": "380000000", "L": "374000000", "G": "0.10", "expect": {"target": "fail", "price": "pass", "overall": "does-not-meet", "gMinimum": "0.065"}},
+    {"Q": "380000000", "L": null, "G": "0.10", "expect": {"target": "unknown", "overall": "insufficient-data", "reason": "minimum-output-missing"}},
+    {"Q": "375000000", "L": "376000000", "G": "0.10", "expect": {"overall": "insufficient-data", "reason": "invalid-response"}}
+  ],
+  "N07_gap": [
+    {"Q": "380000000", "L": "376000000", "G": "0.055", "expect": {"target": "pass", "price": "fail", "overall": "does-not-meet", "gMinimum": "0.06", "gExpected": "0.05"}},
+    {"Q": "380000000", "L": "378000000", "G": "0.055", "expect": {"target": "pass", "price": "pass", "overall": "meets-quote-conditions", "gMinimum": "0.055"}},
+    {"Q": "380000000", "L": "378000000", "G": "0.055", "pUsdc": null, "expect": {"target": "pass", "price": "unknown", "overall": "insufficient-data"}},
+    {"Q": "380000000", "L": "378000000", "G": "0.055", "pI": "0", "expect": {"price": "unknown", "overall": "insufficient-data"}},
+    {"Q": "420000000", "L": "410000000", "G": "0.01", "expect": {"price": "pass", "gMinimum": "-0.025", "overall": "meets-quote-conditions"}},
+    {"Q": "380000000", "L": "378000000", "G": "1", "expect": {"error": "gap-limit-out-of-range"}}
+  ],
+  "N08_fees": [
+    {"Q": "380000000", "L": "378000000", "G": "0.055", "feeNetConfirmed": false, "expect": {"target": "unknown", "overall": "insufficient-data", "reason": "fee-inclusion-unconfirmed"}},
+    {"Q": "380000000", "L": "378000000", "G": "0.055", "platformFee": "380000", "expect": {"L_used": "378000000", "overall": "meets-quote-conditions"}},
+    {"Q": "380000000", "L": "378000000", "G": "0.055", "lamports": {"signature": 5000, "prioritization": null, "rent": null}, "expect": {"solCosts": "partly-unknown", "allIn": false}}
+  ],
+  "N09_errors": [
+    {"provider": "jupiter", "status": 400, "body": {"error": "No routes found"}, "expect": {"code": "no-route", "retry": false}},
+    {"provider": "jupiter", "status": 429, "expect": {"code": "rate-limited", "retry": true}},
+    {"provider": "jupiter", "timeout": true, "expect": {"code": "timeout", "retry": true}},
+    {"provider": "jupiter", "status": 503, "expect": {"code": "upstream-error", "retry": true}},
+    {"provider": "coingecko", "status": 401, "expect": {"code": "auth", "retry": false}},
+    {"provider": "coingecko", "status": 200, "priceNull": true, "expect": {"code": "price-missing", "retry": false}}
+  ],
+  "N10_freshness": [
+    {"kind": "quote", "ageSeconds": 31, "expect": "stale"},
+    {"kind": "balance", "ageSeconds": 29, "expect": "fresh"},
+    {"kind": "price", "ageSeconds": 121, "expect": "stale"},
+    {"kind": "price", "ageSeconds": 5, "sourceAgeSeconds": 660, "expect": "stale"},
+    {"kind": "price", "ageSeconds": 5, "sourceAgeSeconds": null, "expect": "fresh-fetch-time-only"}
+  ],
+  "N10_refresh": {
+    "old": {"T": "500", "C": "125000000", "B": "10000000", "H": "0", "f": "0.5", "q": "4000000"},
+    "new": {"T": "500", "C": "200000000", "B": "6000000", "H": "0", "f": "0.5"},
+    "expect": {"R_new": "300000000", "qMax_new": "3000000", "state": "invalidated", "reason": "amount-above-new-limit"}
+  },
+  "N11_coverage": {
+    "accounts": [
+      {"pubkey": "Acc1", "mint": "MintA", "raw": "1000"},
+      {"pubkey": "Acc1", "mint": "MintA", "raw": "1000"},
+      {"pubkey": "Acc2", "mint": "MintB", "raw": "1000"},
+      {"pubkey": "Acc3", "mint": "MintB", "raw": "500"}
+    ],
+    "nativeLamports": "2000000000",
+    "wsolRaw": "1000000000",
+    "walletPages": {"fetched": 1, "total": 2},
+    "expect": {"MintA": "1000", "MintB": "1500", "MintB_accounts": 2, "native": "2000000000", "wsol": "1000000000", "nativeCandidate": false, "allHoldings": "partial", "bestAcrossAll": false}
+  },
+  "N12_independence": {"expect": {"sumShown": false, "orderLabelRequired": true}}
+}

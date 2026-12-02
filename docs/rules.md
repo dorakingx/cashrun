@@ -12,6 +12,8 @@ Quotes are short excerpts; the official pages decide. Re-check before submission
 | S3 | https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data | 2026-12-02 | used to cross-check shared rules |
 | S4 | https://tally.so/r/4arjxO | 2026-12-02 | API access form, page 1 of 4 only |
 | S5 | https://faint-thicket-5vqq.here.now/index.html | 2026-12-02 | Builder Kit; demos render via JS |
+| S7 | https://support.coingecko.com/hc/en-us/articles/51759637961881-Excluded-Countries-List | 2026-12-02 | Japan not listed |
+| S8 | https://brand.coingecko.com/resources/attribution-guide | 2026-12-02 | attribution text/logo rules |
 | S6 | Organiser email "Your Coingecko API key for the Long Tail hackathon", received 2026-12-02 04:59 UTC | 2026-12-02 | snippet only read; key not copied anywhere |
 
 ## Facts
@@ -31,9 +33,9 @@ Quotes are short excerpts; the official pages decide. Re-check before submission
 | README | setup steps + `.env.example` (no real keys), "How Coingecko API is used", "How Solana is used", "two to four screenshots or GIFs" | S2 | same |
 | Existing projects | only with a new, clearly separate feature built from 1 Dec, described in README | S2 | same (CashRun is new: first commit 2026-12-02) |
 | Tracks | "One project, one track." | S2 | same |
-| Eligibility | "Open to individuals and teams worldwide"; Superteam Earn terms + CoinGecko regional eligibility (excluded-countries list linked, not read) | S2 | new: excluded-countries list exists |
+| Eligibility | "Open to individuals and teams worldwide"; Superteam Earn terms + CoinGecko regional eligibility. Excluded-countries list (support.coingecko.com, checked 2026-12-02): Japan is **not** listed | S2, S7 | new |
 | Disqualifiers | leaked keys or fabricated results; slides/mock-ups without a working build; Builder Kit recipe "with a new skin" | S2, S5 | same |
-| Attribution | CoinGecko data attributed wherever shown; Builder Kit wording "Data by Coingecko API" | S2, S5 | new: exact wording to use |
+| Attribution | CoinGecko data attributed wherever shown, near the data. Guide text options incl. "Price data by CoinGecko" linking https://www.coingecko.com, and for on-chain data "On-chain data provided by GeckoTerminal"; no implied endorsement | S2, S5, S8 | new: exact wording |
 | Key terms | key for own project only; no sharing, reselling, multiple keys or rate-limit workarounds | S2 | same |
 | Judging | Usefulness · Coingecko data at work · Execution ("a judge can run it from the README") · Solana integration · Design and demo; track lens: "are the numbers right, and is the risk handled?" | S2 | same; **no weights stated** |
 
@@ -48,7 +50,7 @@ Quotes are short excerpts; the official pages decide. Re-check before submission
 ## Not stated on any page (do not assume either way)
 
 - Judging weights or points.
-- Team size limits; the excluded-countries list contents (linked, not yet read).
+- Team size limits.
 - AI usage rules, AI-generated voice/narration, disclosure requirements.
 - Video language, resolution, format beyond the three platforms, minimum length.
 - IP / licence terms for submissions.

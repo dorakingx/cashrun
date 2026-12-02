@@ -7,13 +7,13 @@
     "web"
   ],
   "hackathon": true,
-  "updated": "2026-12-02T14:55:00+09:00",
-  "status": "awaiting_review",
+  "updated": "2026-12-02T15:10:00+09:00",
+  "status": "in_progress",
   "headline": {
-    "en": "Phase 1 done: SPEC, official rules (re-checked today, no conflicts) and API facts are written; commits are local only. Approve Phase 2 (design) and decide D1 (GitHub repo) and D2 (Jupiter key).",
-    "ja": "Phase 1完了：SPEC、公式条件（本日再確認・矛盾なし）、API事実を文書化。コミットはローカルのみ。Phase 2（設計）の承認と、D1（GitHubリポジトリ）・D2（Jupiterキー）のご判断をお願いします。"
+    "en": "Running Phases 2–5 automatically as instructed; will stop before anything public (repo visibility, deploy, video upload, submission).",
+    "ja": "指示によりPhase 2〜5を自動実行中。公開系（リポジトリ公開・デプロイ・動画アップロード・提出）の手前で止めます。"
   },
-  "current_phase": "brief",
+  "current_phase": "design",
   "phases": [
     {
       "id": "brief",
@@ -21,7 +21,7 @@
         "ja": "要件・ルール確認",
         "en": "Brief & rules"
       },
-      "status": "awaiting_review",
+      "status": "approved",
       "gate_date": "2026-12-02",
       "summary": {
         "en": "SPEC.md, docs/rules.md, docs/sources.md, docs/status.md",
@@ -34,7 +34,7 @@
         "ja": "設計",
         "en": "Design"
       },
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "build",
@@ -101,7 +101,7 @@
   "decisions": [
     {
       "id": "D1",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "Create the GitHub repository",
         "ja": "GitHubリポジトリの作成"
@@ -143,11 +143,13 @@
       "changes_answer": {
         "en": "A different owner or repo name.",
         "ja": "別の所有者・リポジトリ名を使う場合。"
-      }
+      },
+      "decided": "2026-12-02",
+      "decision": "全て自動で実行して (→ recommended option; D2: keyless until a key is provided)"
     },
     {
       "id": "D2",
-      "status": "open",
+      "status": "decided",
       "title": {
         "en": "Jupiter API key tier",
         "ja": "JupiterのAPIキー区分"
@@ -189,7 +191,9 @@
       "changes_answer": {
         "en": "If Phase 3 measurements show keyless is fast enough with fewer amounts.",
         "ja": "Phase 3の実測で、数量を減らせばキーなしで十分と分かった場合。"
-      }
+      },
+      "decided": "2026-12-02",
+      "decision": "全て自動で実行して (→ recommended option; D2: keyless until a key is provided)"
     }
   ],
   "changes": [
@@ -610,42 +614,12 @@
   ],
   "this_round": {
     "title": {
-      "en": "Phase 1 — Brief & official rules",
-      "ja": "Phase 1 — 要件・公式条件"
+      "en": "Phases 2–5 (automatic)",
+      "ja": "Phase 2〜5（自動実行）"
     },
     "date": "2026-12-02",
-    "done": [
-      {
-        "en": "Checked for existing CashRun work (none); created local repo",
-        "ja": "既存CashRun作業を確認（なし）、ローカルリポジトリ作成"
-      },
-      {
-        "en": "Re-read 5 official pages + organiser email subject; wrote docs/rules.md with original time zones and JST",
-        "ja": "公式5ページ＋主催者メール件名を確認、原文時間帯とJSTでdocs/rules.mdを作成"
-      },
-      {
-        "en": "Summarised CoinGecko/Jupiter/Circle docs in docs/sources.md; verified USDC mint on-chain",
-        "ja": "CoinGecko/Jupiter/Circle文書をdocs/sources.mdへ整理、USDC mintをオンチェーン照合"
-      },
-      {
-        "en": "Wrote SPEC.md: user, main path, number definitions, 15 acceptance criteria, out of scope",
-        "ja": "SPEC.md作成：対象者、主要経路、数値定義、受入条件15件、対象外"
-      }
-    ],
-    "not_done": [
-      {
-        "en": "No app code, no API contracts file, no live CoinGecko/Jupiter calls",
-        "ja": "アプリコード、API契約ファイル、CoinGecko/Jupiterの実呼出しは未実施"
-      },
-      {
-        "en": "No GitHub repo, no push, no deploy, no submission, no question to organisers",
-        "ja": "GitHubリポジトリ、push、デプロイ、提出、主催者への質問は未実施"
-      },
-      {
-        "en": "Excluded-countries list not read yet",
-        "ja": "対象外国リストは未読"
-      }
-    ]
+    "done": [],
+    "not_done": []
   },
   "next": {
     "proposal": {
@@ -686,6 +660,15 @@
         "ja": "Phase 1を作成しローカルcommit、レビュー待ち"
       },
       "human": "CashRun_Implementation_Prompt_2026-12-02.md — Phase 1: Brief & official rules"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "design",
+      "summary": {
+        "en": "Phase 1 approved implicitly; running Phases 2–5",
+        "ja": "Phase 1承認、Phase 2〜5を実行"
+      },
+      "human": "全て自動で実行して"
     }
   ]
 }
