@@ -281,3 +281,4 @@ dialog.rules .seg { background: var(--bg); }
 @media (min-width: 901px) { .peek.nw { display: none !important; } }
 .pbar-need { z-index: 1; top: -13px; bottom: -13px; box-shadow: none; } .mk { z-index: 2; }
 .swap-mid { display: none; } .swap-row + .swap-mid + .swap-row { border-top: 1px dashed var(--line); }
+@media (max-width: 900px) { .detail .det-top { min-height: 40px; } .det-top .sheet-close { top: 6px; right: 0; } }
