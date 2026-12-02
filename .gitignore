@@ -16,3 +16,8 @@ playwright-report/
 next-env.d.ts
 *.tsbuildinfo
 .env.local
+artifacts/video/raw/
+artifacts/video/*.webm
+artifacts/video/*.mp4
+artifacts/video/qc/frames/
+artifacts/screens/
